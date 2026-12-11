@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DuckSafe Toronto explores housing-location access to duck-viewing areas alongside environmental screening considerations.">
+  <title>DuckSafeTO | Live Near Ducks, Protect Their Habitat</title>
+  <!-- CODG136: Leaflet mapping framework and Turf.js spatial analysis loaded from CDNs. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    /* CODG136: Responsive layout, thematic cartography, and accessible controls. */
+    :root{--ink:#20382f;--muted:#64796c;--forest:#123d31;--green:#247553;--cream:#f7f9f4;--line:#dfe9df;--lake:#4fadc7;--gold:#d6a34b;--hazard:#d9634c}
+    *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e5bd65;outline-offset:2px}
+    header{height:83px;padding:12px 24px;background:var(--forest);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:15px}
+    header h1{font-size:24px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.6px}header p{margin:5px 0 0;color:#c6ddd2;font-size:12px}.heading{display:flex;align-items:center;gap:13px}.duck-emoji{font-size:32px}.tagline{border:1px solid #608777;border-radius:30px;padding:6px 12px;font-size:11px;color:#d7ecdf;white-space:nowrap}
+    .shell{display:grid;grid-template-columns:382px minmax(0,1fr);height:calc(100vh - 83px)}aside{overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:20px 19px 26px;z-index:450}#map{height:100%;width:100%;background:#e5efea}.map-wrap{position:relative;min-height:0}
+    .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#eef3ef;border-radius:12px;padding:4px;gap:4px;margin-bottom:19px}.tab{border:0;background:transparent;border-radius:9px;padding:10px 6px;font-size:12px;font-weight:750;color:#557263}.tab.active{background:#fff;color:var(--green);box-shadow:0 1px 5px #183d2d21}.panel{display:none}.panel.active{display:block}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:850;color:#528469}.panel h2{font-size:23px;line-height:1.18;letter-spacing:-.65px;margin:6px 0 8px}.sub{font-size:13px;color:var(--muted);margin:0 0 15px}.section{font-size:12px;font-weight:800;margin:19px 0 8px}.field{margin:13px 0}.field label{font-weight:750;display:block;font-size:12px;margin-bottom:6px}select{width:100%;border:1px solid #b9cbbd;background:#fff;border-radius:8px;padding:10px;color:var(--ink)}.buttons{display:flex;gap:8px;margin:12px 0}.btn{border:1px solid var(--green);border-radius:9px;background:var(--green);color:#fff;padding:10px 12px;font-weight:750;flex:1}.btn.secondary{background:#fff;color:var(--green);border-color:#b7d0c0}.btn:hover{filter:brightness(.94)}.help{background:#eef6ee;border-left:3px solid #66a984;border-radius:7px;padding:11px 12px;color:#4e6b58;font-size:12px;margin:13px 0}.card{border:1px solid var(--line);border-radius:13px;background:#f9fbf8;padding:14px;margin:12px 0}.card h3{margin:0 0 7px;font-size:15px}.small{font-size:11px;color:var(--muted)}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.stat{border:1px solid #e0e9e0;border-radius:10px;background:#f2f7f1;padding:11px 8px}.stat b{display:block;font-size:22px;line-height:1.05}.stat span{display:block;color:#657a6b;font-size:10px;margin-top:6px}.metric{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0;font-size:12px}.metric strong{text-align:right;max-width:55%;overflow-wrap:anywhere}.metric:last-of-type{border-bottom:0}.heading-sm{font-weight:800;font-size:12px;margin:14px 0 4px}.callout{background:#fff4e9;border:1px solid #e6c4a8;color:#78472c;border-radius:10px;padding:11px;margin:12px 0;font-size:12px}.callout.ok{background:#edf8ef;border-color:#bedec7;color:#2c5d40}.callout strong{display:block;margin-bottom:3px}.warning{color:#9d4f29}.divider{border:0;border-top:1px solid var(--line);margin:17px 0}.layer-control{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid #edf2eb;font-size:12px;cursor:pointer}.layer-control input{margin-top:3px;accent-color:var(--green)}.swatch{display:inline-block;width:11px;height:11px;flex:none;border-radius:3px;margin-top:3px}.layer-control .info{flex:1}.layer-control .info b{display:block}.layer-control .info small{display:block;color:#728679}.links a{display:block;padding:5px 0;color:#276d59;font-size:12px}.loading{color:#777}.map-label{position:absolute;z-index:440;left:60px;top:14px;max-width:385px;right:72px;background:#fffffff2;padding:11px 14px;border:1px solid #e0e9de;border-radius:12px;box-shadow:0 3px 16px #24402d20;pointer-events:none}.map-label b{display:block;font-size:13px}.map-label span{display:block;color:#698074;font-size:11px;margin-top:2px}.legend{position:absolute;z-index:440;bottom:26px;right:14px;background:#fffffff2;border:1px solid #e0e9de;border-radius:12px;padding:10px 13px;font-size:11px;max-width:210px}.legend strong{font-size:12px}.legend-row{display:flex;gap:7px;align-items:center;margin-top:6px}.legend-row .swatch{margin:0}.site-dot{width:28px;height:28px;background:#deb45d;border:2px solid #fff;border-radius:50%;font-size:16px;box-shadow:0 1px 7px #0006;display:flex;align-items:center;justify-content:center}.list-button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center;background:#fff;border:1px solid #e0eae0;border-radius:8px;padding:9px;margin-top:7px;color:var(--ink)}.list-button:hover{background:#eef7ef}.bullet{font-size:11px;color:#6c8274}.leaflet-container{font:inherit}.leaflet-popup-content{font:12px/1.5 system-ui,sans-serif}.footer-note{margin-top:15px;font-size:10px;color:#6b8173}
+    @media(max-width:800px){.shell{grid-template-columns:325px minmax(0,1fr)}}@media(max-width:660px){header{height:73px;padding:10px 13px}header h1{font-size:21px}.tagline{display:none}.shell{display:flex;flex-direction:column;height:auto}.map-wrap{order:-1;height:55vh;min-height:370px}aside{overflow:visible;border:0;padding:16px}.map-label{right:54px;left:55px;top:10px;padding:9px}.legend{bottom:10px;right:7px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="heading"><span class="duck-emoji" aria-hidden="true">🦆</span><div><h1>DuckSafe Toronto</h1><p>Live near ducks. Protect the places they depend on.</p></div></div>
+  <span class="tagline">CODG136 · Toronto only</span>
+</header>
+<div class="shell">
+  <aside>
+    <nav class="tabs" aria-label="Application views">
+      <button class="tab active" data-tab="explore">Explore ducks</button>
+      <button class="tab" data-tab="screen">Check a location</button>
+      <button class="tab" data-tab="sources">Map layers</button>
+    </nav>
+    <!-- Habitat exploration: existing duck-viewing locations are amenities, not verified nesting records. -->
+    <section class="panel active" id="explore">
+      <div class="eyebrow">01 / Nature access</div><h2>Where can you live near ducks?</h2>
+      <p class="sub">Explore curated duck-viewing sites around Toronto. Choose a place on the map to examine nature access and environmental considerations.</p>
+      <div class="stats"><div class="stat"><b id="site-count">—</b><span>Toronto viewing sites</span></div><div class="stat"><b id="esa-count">—</b><span>Mapped ESAs</span></div><div class="stat"><b id="outfall-count">—</b><span>Sewer outfalls</span></div></div>
+      <div class="field"><label for="site-menu">Find a duck-viewing location</label><select id="site-menu"><option value="">Loading sites…</option></select></div>
+      <div class="buttons"><button class="btn secondary" id="city-view">View Toronto</button><button class="btn" id="go-screen">Check a location →</button></div>
+      <div class="help">Click a duck marker to learn about that location, or choose <b>Check a location</b> to evaluate a hypothetical place to live.</div>
+      <div id="explore-output" class="card"><h3>Choose a duck-viewing site</h3><p class="small">Nearby sites are amenities, not a guarantee of duck sightings or public access.</p></div>
+    </section>
+    <!-- Housing workflow: users select a point, not a property parcel; no property boundary dataset required. -->
+    <section class="panel" id="screen">
+      <div class="eyebrow">02 / Housing & habitat</div><h2>Check a place to live</h2>
+      <p class="sub">Click any location inside Toronto to explore access to ducks alongside mapped environmental considerations. No parcel boundaries required.</p>
+      <div class="field"><label for="selection-mode">Selection method</label><select id="selection-mode"><option value="point">Single location (one click)</option><option value="footprint">Hypothetical building footprint (two clicks)</option></select></div>
+      <div class="field"><label for="duck-distance">Preferred straight-line distance to duck viewing</label><select id="duck-distance"><option value="500">Within 500 metres</option><option value="1000" selected>Within 1 kilometre</option><option value="2000">Within 2 kilometres</option></select></div>
+      <div class="field"><label for="environment-radius">Environmental screening distance</label><select id="environment-radius"><option value="100">100 metres</option><option value="250" selected>250 metres</option><option value="500">500 metres</option><option value="1000">1 kilometre</option></select></div>
+      <div class="help" id="map-instruction">Click the map once to select a hypothetical housing location inside Toronto.</div>
+      <div class="buttons"><button class="btn secondary" id="clear-site">Clear selection</button><button class="btn secondary" id="back-explore">Explore ducks</button></div>
+      <div id="screen-output" class="card"><h3>Ready to explore</h3><p class="small">Select a location to calculate duck-viewing proximity and check available environmental layers.</p></div>
+      <p class="footer-note">Proximity is measured as straight-line distance, not a walking route. This is an educational screening map, not a real-estate listing or development approval tool.</p>
+    </section>
+    <!-- Transparency: only successfully loaded layers can support conclusions. -->
+    <section class="panel" id="sources">
+      <div class="eyebrow">03 / Data & limitations</div><h2>Show map layers</h2><p class="sub">Control the map and check whether each GIS dataset loaded successfully.</p>
+      <div id="layer-options"></div><h3 class="section">Data status</h3><div id="data-status"></div>
+      <hr class="divider"><h3 class="section">Sources</h3>
+      <div class="links">
+        <a href="https://github.com/benton2001/DuckSafeTO" target="_blank" rel="noopener noreferrer">DuckSafeTO GitHub GeoJSON datasets</a>
+        <a href="https://services.arcgis.com/ue9rwulIoeLEI9bj/ArcGIS/rest/services/Toronto_City_Boundary/FeatureServer/1" target="_blank" rel="noopener noreferrer">City of Toronto municipal boundary GIS service</a>
+        <a href="https://gis.toronto.ca/arcgis/rest/services/cot_geospatial3/MapServer/16" target="_blank" rel="noopener noreferrer">City of Toronto waterbody GIS service</a>
+      </div>
+      <div class="callout"><strong>What this map cannot establish</strong>Our curated points are potential viewing locations, not verified duck habitat. Sewer outfall proximity is not proof of pollution. Environmentally significant areas and ravine boundaries are not the complete set of development constraints. The map does not assess zoning, flood risk, ownership, housing availability, or regulatory setbacks.</div>
+    </section>
+  </aside>
+  <main class="map-wrap">
+    <div id="map" aria-label="Interactive map of Toronto duck-viewing sites and environmental constraints"></div>
+    <div class="map-label"><b id="map-head">Explore ducks across Toronto</b><span id="map-detail">Select a duck marker or switch to Check a location.</span></div>
+    <div class="legend"><strong>Map key</strong>
+      <div class="legend-row"><i class="swatch" style="background:#d6a34b"></i> Duck-viewing location</div>
+      <div class="legend-row"><i class="swatch" style="background:#388e6b"></i> Environmentally significant area</div>
+      <div class="legend-row"><i class="swatch" style="background:#98bd7d"></i> Ravine / natural feature</div>
+      <div class="legend-row"><i class="swatch" style="background:#4fadc7"></i> Waterbody (loaded near selections)</div>
+      <div class="legend-row"><i class="swatch" style="background:#a16a45"></i> Sewer outfall</div>
+      <div class="legend-row"><i class="swatch" style="background:#e67b4c"></i> Screening area / selected site</div>
+    </div>
+  </main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
+<script>
+"use strict";
+// ==============================================================
+// CODG136: Configure Leaflet, basemap, controls and map data.
+// ==============================================================
+const $ = id => document.getElementById(id);
+const map = L.map("map", { preferCanvas:true }).setView([43.70,-79.39], 11);
+const torontoBounds = L.latLngBounds([43.58,-79.65],[43.86,-79.11]);
+map.setMaxBounds(torontoBounds.pad(.14));
+L.tileLayer("https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_49kb_1_ebffc7d825c9729b8c1399d1",{
+  maxZoom:19, attribution:'&copy; OpenStreetMap contributors &copy; CARTO'
+}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+const groups = {
+  boundary:L.featureGroup().addTo(map),
+  ducks:L.featureGroup().addTo(map),
+  esa:L.featureGroup().addTo(map),
+  ravines:L.featureGroup(),
+  outfalls:L.featureGroup(),
+  water:L.featureGroup().addTo(map),
+  selection:L.featureGroup().addTo(map),
+  highlight:L.featureGroup().addTo(map)
+};
+const settings = {
+  boundary:{label:"City of Toronto boundary",color:"#2b6b50",visible:true},
+  ducks:{label:"Duck-viewing locations",color:"#d6a34b",visible:true},
+  esa:{label:"Environmentally significant areas",color:"#388e6b",visible:true},
+  ravines:{label:"Ravines and natural features",color:"#98bd7d",visible:false},
+  outfalls:{label:"Sewer outfalls",color:"#a16a45",visible:false},
+  water:{label:"Nearby waterbodies (on demand)",color:"#4fadc7",visible:true}
+};
+const state = {tab:"explore",boundary:null,data:{ducks:null,esa:null,ravines:null,outfalls:null,water:null},status:{},siteList:[],selection:null,firstCorner:null,requestNumber:0,waterError:null};
+const fileNames = {
+  ducks:"Duck_Locations_Final.geojson",
+  esa:"Environmentally Significant Areas - 4326.geojson",
+  ravines:"Ravine and Natural Features.geojson",
+  outfalls:"Sewer Outfalls - 4326.geojson"
+};
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
+function nameOf(f){const p=f?.properties||{};return p.name||p.Name||p.NAME||p.Site_Name||p.site_name||p.LOCATION||p.LOCATION_NAME||p.ESA_NAME||p.AREA_NAME||p.WATERBODY_NAME||p.FEATURE_NAME||p.DESCRIPTION||"Unnamed location";}
+function firstPoint(f){return f?.geometry?.type==="Point"&&f.geometry.coordinates.length>=2&&f.geometry.coordinates.every(Number.isFinite);}
+function setStatus(key,message){state.status[key]=message;renderStatuses();}
+function renderStatuses(){
+  $("data-status").innerHTML=Object.keys(settings).map(key=>metric(settings[key].label,state.status[key]||"Not loaded")).join("");
+  document.querySelectorAll("[data-layer-state]").forEach(el=>el.textContent=state.status[el.dataset.layerState]||"Not loaded");
+  $("site-count").textContent=state.data.ducks?.length??"—";
+  $("esa-count").textContent=state.data.esa?.length??"—";
+  $("outfall-count").textContent=state.data.outfalls?.length??"—";
+}
+function metric(label,value){return `<div class="metric"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`;}
+$("layer-options").innerHTML=Object.entries(settings).map(([key,s])=>`<label class="layer-control"><input type="checkbox" data-toggle="${key}" ${s.visible?"checked":""}><i class="swatch" style="background:${s.color}"></i><span class="info"><b>${escapeHtml(s.label)}</b><small data-layer-state="${key}">Not loaded</small></span></label>`).join("");
+document.querySelectorAll("[data-toggle]").forEach(el=>el.addEventListener("change",()=>{const key=el.dataset.toggle;settings[key].visible=el.checked;if(el.checked)groups[key].addTo(map);else map.removeLayer(groups[key]);}));
+renderStatuses();
+function tab(name){
+  state.tab=name;
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===name));
+  $("map-head").textContent=name==="screen"?"Explore housing locations and habitat":name==="sources"?"Data layers & limitations":"Explore ducks across Toronto";
+  $("map-detail").textContent=name==="screen"?"Click a Toronto location to begin a screening.":"Duck-viewing locations are curated, not guaranteed sightings.";
+  state.firstCorner=null;
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+$("go-screen").onclick=()=>tab("screen");$("back-explore").onclick=()=>tab("explore");$("city-view").onclick=()=>map.fitBounds(torontoBounds,{padding:[15,15]});
+// ==============================================================
+// CODG136: Load exact filenames from GitHub Pages / Live Server.
+// Each GeoJSON file is placed next to index.html in the repository.
+// ==============================================================
+async function fetchLocal(name){
+  const res=await fetch("./"+encodeURIComponent(name));
+  if(!res.ok)throw new Error(`HTTP ${res.status}: ${name}`);
+  const data=await res.json();
+  if(data?.type!=="FeatureCollection"||!Array.isArray(data.features))throw new Error("Invalid GeoJSON FeatureCollection");
+  return data.features.filter(f=>f&&f.geometry);
+}
+// Municipal boundary service: enables actual point-in-polygon checks.
+async function fetchBoundary(){
+  setStatus("boundary","Loading municipal boundary…");
+  const bases=[
+    "https://services.arcgis.com/ue9rwulIoeLEI9bj/ArcGIS/rest/services/Toronto_City_Boundary/FeatureServer/1",
+    "https://services.arcgis.com/rGKxabTU9mcXMw7k/ArcGIS/rest/services/TrtBound/FeatureServer/0"
+  ];
+  let lastError;
+  for(const base of bases){
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    try{
+      const res=await fetch(base+"/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson",{signal:controller.signal});
+      if(!res.ok)throw new Error(`HTTP ${res.status}`);
+      const geo=await res.json();
+      if(!Array.isArray(geo.features)||!geo.features.length)throw new Error("Empty boundary response");
+      const features=geo.features.filter(f=>/Polygon/.test(f.geometry?.type||""));
+      if(!features.length)throw new Error("No polygons received");
+      state.boundary=features;
+      L.geoJSON(geo,{interactive:false,style:{color:"#286a55",weight:2.5,fill:false,dashArray:"5 4"}}).addTo(groups.boundary);
+      setStatus("boundary","City boundary loaded");
+      if(state.data.ducks)refreshDuckLayer();
+      return;
+    }catch(err){lastError=err;}
+    finally{clearTimeout(timeout);}
+  }
+  state.boundary=null;
+  setStatus("boundary","Unavailable — selection disabled");
+  $("screen-output").innerHTML='<div class="callout">Municipal boundary could not load. Screening is disabled to avoid analysing locations outside Toronto.</div>';
+  console.error("Boundary:",lastError);
+}
+function inToronto(point){if(!state.boundary)return false;return state.boundary.some(f=>{try{return turf.booleanPointInPolygon(point,f)}catch{return false}});}
+function validTorontoFeature(f){if(!firstPoint(f))return false;return inToronto(f);}
+async function loadGeoJSON(key){
+  setStatus(key,"Loading…");
+  try{
+    const features=await fetchLocal(fileNames[key]);
+    state.data[key]=features;
+    if(key==="ducks"){refreshDuckLayer();}
+    else if(key==="outfalls"){renderOutfalls();}
+    else{renderPolygons(key);}
+    if(key!=="ducks")setStatus(key,`${features.length} features loaded`);
+    if(state.selection)refreshAnalysis();
+  }catch(err){state.data[key]=null;setStatus(key,"Unavailable — not assessed");console.error(`Loading ${key}:`,err);if(state.selection)refreshAnalysis();}
+}
+function renderPolygons(key){
+  groups[key].clearLayers();
+  const features=state.data[key]||[];
+  L.geoJSON({type:"FeatureCollection",features},{renderer:L.canvas({padding:.15}),style:{color:settings[key].color,weight:key==="esa"?1.4:1,fillColor:settings[key].color,fillOpacity:key==="esa"?.22:.13},onEachFeature:(f,layer)=>layer.bindPopup(`<strong>${escapeHtml(settings[key].label)}</strong><br>${escapeHtml(nameOf(f))}`)}).addTo(groups[key]);
+}
+function refreshDuckLayer(){
+  groups.ducks.clearLayers();
+  if(!state.data.ducks)return;
+  const original=state.data.ducks;
+  const usable=original.filter(f=>firstPoint(f)&&(!state.boundary||validTorontoFeature(f)));
+  state.siteList=usable;
+  $("site-menu").innerHTML='<option value="">Choose a duck-viewing site…</option>'+usable.map((f,i)=>`<option value="${i}">${escapeHtml(nameOf(f))}</option>`).join("");
+  usable.forEach((f,i)=>{
+    const [lon,lat]=f.geometry.coordinates;
+    const marker=L.marker([lat,lon],{icon:L.divIcon({className:"",html:'<div class="site-dot">🦆</div>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(groups.ducks);
+    marker.bindPopup(`<strong>${escapeHtml(nameOf(f))}</strong><br><small>Curated location; duck presence and public access not guaranteed.</small>`);
+    marker.on("click",()=>showDuckSite(i));
+  });
+  $("site-count").textContent=usable.length;
+  const excluded=original.length-usable.length;
+  setStatus("ducks",state.boundary?`${usable.length} inside Toronto${excluded?` (${excluded} excluded)`:""}`:`${usable.length} loaded; boundary check pending`);
+}
+function showDuckSite(index){
+  const f=state.siteList[index];if(!f)return;
+  const [lon,lat]=f.geometry.coordinates;
+  tab("explore");map.flyTo([lat,lon],14,{duration:.6});
+  $("site-menu").value=String(index);
+  const distance=Number($("duck-distance").value);
+  const p=turf.point([lon,lat]);
+  const others=nearestDucks(p,4).filter(x=>x.f!==f);
+  $("explore-output").innerHTML=`<h3>🦆 ${escapeHtml(nameOf(f))}</h3><p class="small">Curated potential viewing location (not a confirmed breeding site).</p>${metric("Coordinates",`${lat.toFixed(5)}, ${lon.toFixed(5)}`)}${metric("Other nearby curated sites",others.length?`${others[0].m.toFixed(0)} m to next site`:"None available")}<p class="small">Select <b>Check a location</b>, then click where you might want to live. The ${distance/1000} km preference describes straight-line proximity, not walking access.</p>`;
+}
+$("site-menu").addEventListener("change",e=>{if(e.target.value!=="")showDuckSite(Number(e.target.value));});
+function renderOutfalls(){
+  groups.outfalls.clearLayers();
+  const features=state.data.outfalls||[];
+  L.geoJSON({type:"FeatureCollection",features},{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4,weight:1,color:"#7e543a",fillColor:"#bb8154",fillOpacity:.9}),style:{color:"#b98255",weight:1.5},onEachFeature:(f,l)=>l.bindPopup(`<b>Sewer outfall</b><br>${escapeHtml(nameOf(f))}<br><small>Proximity does not indicate pollution.</small>`)}).addTo(groups.outfalls);
+}
+// ==============================================================
+// CODG136: Retrieve detailed Toronto waterbodies on demand rather
+// than downloading a 24.9 MB city-wide file at page load.
+// ==============================================================
+async function waterNear(subject,metres){
+  const buffer=turf.buffer(subject,(metres+400)/1000,{units:"kilometers"});
+  const [xmin,ymin,xmax,ymax]=turf.bbox(buffer);
+  const params=new URLSearchParams({where:"1=1",outFields:"WATERBODY_NAME,SUBTYPE_DESC",returnGeometry:"true",outSR:"4326",f:"geojson",geometry:JSON.stringify({xmin,ymin,xmax,ymax,spatialReference:{wkid:4326}}),geometryType:"esriGeometryEnvelope",inSR:"4326",spatialRel:"esriSpatialRelIntersects",resultRecordCount:"2000"});
+  const url="https://gis.toronto.ca/arcgis/rest/services/cot_geospatial3/MapServer/16/query?"+params;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  let geo;
+  try{const res=await fetch(url,{signal:controller.signal});if(!res.ok)throw new Error(`HTTP ${res.status}`);geo=await res.json();}
+  finally{clearTimeout(timeout);}
+  if(geo.error||!Array.isArray(geo.features)||geo.exceededTransferLimit||geo.features.length>=2000)throw new Error("Waterbody result unavailable or incomplete");
+  return geo.features.filter(f=>f.geometry&&/Polygon/.test(f.geometry.type));
+}
+function renderWater(features){
+  groups.water.clearLayers();
+  L.geoJSON({type:"FeatureCollection",features},{renderer:L.canvas(),style:{color:"#298bad",weight:1.3,fillColor:"#65b8d1",fillOpacity:.4},onEachFeature:(f,l)=>l.bindPopup(`<b>Waterbody</b><br>${escapeHtml(nameOf(f))}`)}).addTo(groups.water);
+}
+// ==============================================================
+// CODG136 Module 10 / Turf.js: points, distances, buffers,
+// point-in-polygon tests and polygon intersections.
+// ==============================================================
+function nearestDucks(point,max=3){return (state.siteList||[]).map(f=>({f,m:turf.distance(point,f,{units:"kilometers"})*1000})).sort((a,b)=>a.m-b.m).slice(0,max);}
+function selectedPoint(){return state.selection?.geometry.type==="Point"?state.selection:turf.centroid(state.selection);}
+function overlaps(a,b){try{return turf.booleanIntersects(a,b)}catch{return null}}
+function inArea(point,area){try{return turf.booleanPointInPolygon(point,area)}catch{return null}}
+function extentOverlap(a,b){const x=turf.bbox(a),y=turf.bbox(b);return x[0]<=y[2]&&x[2]>=y[0]&&x[1]<=y[3]&&x[3]>=y[1];}
+function areaScreen(features,subject,buffer){
+  if(!features)return null;
+  let direct=0,nearby=0,failed=0;const impacted=[];
+  for(const f of features){
+    try{if(!extentOverlap(f,buffer))continue;const near=overlaps(buffer,f);if(near===true)nearby++;else if(near===null)failed++;
+      if(extentOverlap(f,subject)){const hit=overlaps(subject,f);if(hit===true){direct++;impacted.push(f)}else if(hit===null)failed++;}
+    }catch{failed++;}
+  }
+  return {direct,nearby,failed,impacted};
+}
+function pointsWithin(features,buffer){if(!features)return null;let total=0;for(const f of features){if(!firstPoint(f))continue;try{if(turf.booleanPointInPolygon(f,buffer))total++}catch{}}return total;}
+function formatDistance(m){return m<1000?`${Math.round(m)} m`:`${(m/1000).toFixed(2)} km`;}
+function siteMarkup(items){if(!items.length)return '<p class="small">No curated duck sites available for this selection.</p>';return items.map(item=>`<button class="list-button" data-goto-site="${state.siteList.indexOf(item.f)}"><span>🦆 ${escapeHtml(nameOf(item.f))}</span><b>${formatDistance(item.m)}</b></button>`).join("");}
+function drawSelection(){
+  groups.selection.clearLayers();groups.highlight.clearLayers();
+  if(!state.selection)return;
+  const radius=Number($("environment-radius").value);
+  const buffer=turf.buffer(state.selection,radius/1000,{units:"kilometers"});
+  L.geoJSON(buffer,{interactive:false,style:{color:"#eb9347",weight:2,dashArray:"7 6",fillColor:"#eaa14b",fillOpacity:.11}}).addTo(groups.selection);
+  L.geoJSON(state.selection,{interactive:false,pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:8,color:"#ad513b",weight:2,fillColor:"#f4a05c",fillOpacity:1}),style:{color:"#ce593e",weight:3,fillColor:"#ec7955",fillOpacity:.34}}).addTo(groups.selection);
+  return buffer;
+}
+let currentReportId=0;
+async function refreshAnalysis(){
+  if(!state.selection)return;
+  const id=++currentReportId;
+  const buffer=drawSelection();
+  const center=selectedPoint();
+  const radius=Number($("environment-radius").value);
+  $("screen-output").innerHTML='<h3>Evaluating location…</h3><p class="small">Checking duck access, mapped environmental features, and nearby Toronto waterbodies.</p>';
+  state.data.water=null;state.waterError=null;
+  setStatus("water","Loading near selected location…");
+  try{const features=await waterNear(state.selection,radius);if(id!==currentReportId)return;state.data.water=features;renderWater(features);setStatus("water",`${features.length} features near selection`);}
+  catch(err){if(id!==currentReportId)return;state.waterError=err.message;groups.water.clearLayers();setStatus("water","Unavailable — not assessed");console.warn("Waterbody query:",err);}
+  if(id===currentReportId)renderAnalysis(buffer,center,radius);
+}
+function renderAnalysis(buffer,center,radius){
+  const selected=state.selection;
+  const nearSites=nearestDucks(center,3);
+  const nearest=nearSites[0];
+  const preferred=Number($("duck-distance").value);
+  const withinPreference=nearest?.m<=preferred;
+  const esa=areaScreen(state.data.esa,selected,buffer);
+  const ravines=areaScreen(state.data.ravines,selected,buffer);
+  const water=areaScreen(state.data.water,selected,buffer);
+  const outfalls=pointsWithin(state.data.outfalls,buffer);
+  const isFootprint=selected.geometry.type!=="Point";
+  const flags=[esa,ravines,water].filter(Boolean);
+  const direct=flags.some(r=>r.direct>0);
+  const nearby=flags.some(r=>r.nearby>0);
+  const incomplete=!(esa&&ravines&&water)||flags.some(r=>r.failed);
+  let html=`<h3>Housing & duck-access screening</h3>${metric("Selected location",`${center.geometry.coordinates[1].toFixed(5)}, ${center.geometry.coordinates[0].toFixed(5)}`)}`;
+  if(isFootprint)html+=metric("Hypothetical footprint area",`${(turf.area(selected)/10000).toFixed(2)} ha`);
+  html+=`<div class="heading-sm">1 · Nature access</div>`;
+  html+=metric("Nearest curated duck-viewing site",nearest?formatDistance(nearest.m):"Unavailable");
+  html+=metric("Within preferred ${formatDistance(preferred)}",nearest?(withinPreference?"Yes, straight-line":"No, straight-line"):"Unknown");
+  html+=`<div id="nearby-sites">${siteMarkup(nearSites)}</div>`;
+  html+=`<div class="heading-sm">2 · Environmental screening (${formatDistance(radius)})</div>`;
+  for(const [title,report] of [["Environmentally significant areas",esa],["Ravine / natural features",ravines],["Waterbodies",water]]){
+    html+=metric(title,report?`${report.direct} direct · ${report.nearby} nearby`:"Unavailable");
+  }
+  html+=metric("Sewer outfalls in screening area",outfalls===null?"Unavailable":`${outfalls} (not a pollution measurement)`);
+  if(direct)html+=`<div class="callout"><strong>Mapped environmental overlap</strong>The selected location intersects one or more mapped natural features. Further environmental review is warranted before considering construction.</div>`;
+  else if(nearby)html+=`<div class="callout"><strong>Natural features nearby</strong>No direct intersection was identified in available layers, but natural features are within the exploratory screening distance.</div>`;
+  else html+=`<div class="callout ok"><strong>No overlap identified in available layers</strong>This does not establish that housing or development is permitted or environmentally suitable.</div>`;
+  if(incomplete)html+=`<p class="small warning"><b>Incomplete environmental assessment:</b> One or more layers or geometries could not be assessed. Missing data must not be interpreted as no conflict.</p>`;
+  html+=`<p class="small">Straight-line proximity is not a walking route. Distances and buffer widths are user preferences, not ecological setbacks. This map does not assess zoning, flood hazards, parcel ownership or building permissions.</p>`;
+  $("screen-output").innerHTML=html;
+  document.querySelectorAll("[data-goto-site]").forEach(b=>b.onclick=()=>showDuckSite(Number(b.dataset.gotoSite)));
+  // Highlight directly intersected polygons. No misleading area sums across overlapping designations.
+  groups.highlight.clearLayers();
+  for(const report of [esa,ravines,water])if(report)for(const f of report.impacted){L.geoJSON(f,{interactive:false,style:{color:"#c83f32",weight:3,fillColor:"#ea6554",fillOpacity:.45}}).addTo(groups.highlight)}
+}
+function clearScreen(){currentReportId++;state.selection=null;state.firstCorner=null;groups.selection.clearLayers();groups.highlight.clearLayers();groups.water.clearLayers();state.data.water=null;setStatus("water","Loads after a selection");$("screen-output").innerHTML='<h3>Ready to explore</h3><p class="small">Click a location inside Toronto to begin.</p>';}
+$("clear-site").onclick=clearScreen;
+$("duck-distance").onchange=()=>{if(state.selection)refreshAnalysis();};
+$("environment-radius").onchange=()=>{if(state.selection)refreshAnalysis();};
+$("selection-mode").onchange=()=>{clearScreen();$("map-instruction").textContent=$("selection-mode").value==="point"?"Click once inside Toronto to select a hypothetical housing location.":"Click two opposite corners inside Toronto to draw a hypothetical building footprint.";};
+map.on("click",e=>{
+  if(state.tab!=="screen")return;
+  if(!state.boundary){$("screen-output").innerHTML='<div class="callout">Toronto municipal boundary is unavailable, so city-only screening cannot proceed. Reload the page and check Data & limits.</div>';return;}
+  const p=turf.point([e.latlng.lng,e.latlng.lat]);
+  if(!inToronto(p)){$("screen-output").innerHTML='<div class="callout">That location is outside the City of Toronto. Please choose a location inside the municipal boundary.</div>';return;}
+  if($("selection-mode").value==="point"){
+    state.firstCorner=null;state.selection=p;refreshAnalysis();return;
+  }
+  if(!state.firstCorner){state.firstCorner=p;groups.selection.clearLayers();L.circleMarker(e.latlng,{radius:6,color:"#c83f32",fillColor:"#ed9e63",fillOpacity:1}).addTo(groups.selection);$("screen-output").innerHTML='<h3>First corner selected</h3><p class="small">Click the opposite corner of the proposed footprint inside Toronto.</p>';return;}
+  const a=state.firstCorner.geometry.coordinates,b=p.geometry.coordinates;
+  state.firstCorner=null;
+  if(Math.abs(a[0]-b[0])<.000015||Math.abs(a[1]-b[1])<.000015){$("screen-output").innerHTML='<div class="callout">Choose corners farther apart.</div>';return;}
+  const footprint=turf.bboxPolygon([Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])]);
+  // All rectangle corners must lie in Toronto; concave boundary intersections are checked next.
+  const vertices=footprint.geometry.coordinates[0].slice(0,-1);
+  if(!vertices.every(c=>inToronto(turf.point(c)))||!inToronto(turf.centroid(footprint))){$("screen-output").innerHTML='<div class="callout">The proposed footprint extends outside Toronto. Draw a smaller footprint inside the city.</div>';return;}
+  // Conservative boundary check: sample grid across rectangle to catch concave-border crossings.
+  const [w,s,ee,n]=turf.bbox(footprint);let inside=true;
+  for(let i=0;i<=5;i++)for(let j=0;j<=5;j++)if(!inToronto(turf.point([w+(ee-w)*i/5,s+(n-s)*j/5])))inside=false;
+  if(!inside){$("screen-output").innerHTML='<div class="callout">The footprint crosses Toronto’s boundary. Choose a smaller rectangle inside the city.</div>';return;}
+  state.selection=footprint;refreshAnalysis();
+});
+// ==============================================================
+// Startup: load available GitHub files independently so one failure
+// does not prevent other geographic layers from appearing.
+// ==============================================================
+(async()=>{await fetchBoundary();})();
+Promise.allSettled(Object.keys(fileNames).map(key=>loadGeoJSON(key)));
+setStatus("water","Loads after a selection");
+</script>
+</body>
+</html>
