@@ -1,71 +1,1422 @@
 {
   "type": "FeatureCollection",
-  "name": "CODG136 Assignment 2 Duck-Viewing Sites",
+  "name": "DuckSafe Toronto Duck-Viewing Sites",
   "metadata": {
-    "description": "Fifty publicly accessible aquatic and wetland sites selected for a course-scale duck and waterfowl viewing map across Toronto and the surrounding municipalities.",
+    "description": "Fifty curated aquatic-habitat and potential duck/waterfowl-viewing locations within the City of Toronto, Ontario, for DuckSafe Toronto. Contains the 18 earlier Toronto sites and 32 additional distinct sites.",
     "site_count": 50,
-    "municipalities": ["Toronto", "Mississauga", "Brampton", "Vaughan", "Markham", "Richmond Hill", "Pickering"],
-    "toronto_districts": ["Toronto", "East York", "Etobicoke", "North York", "Scarborough", "York"],
-    "habitat_classes": ["Pond", "Wetland", "Lake shoreline", "River/creek", "Lagoon/embayment"],
-    "last_verified": "2026-11-14",
-    "assignment_deadline": "2026-11-15",
+    "municipalities": [
+      "Toronto"
+    ],
+    "toronto_districts": [
+      "Toronto",
+      "East York",
+      "Etobicoke",
+      "North York",
+      "Scarborough",
+      "York"
+    ],
+    "habitat_classes": [
+      "Pond",
+      "Wetland",
+      "Lake shoreline",
+      "River/creek",
+      "Lagoon/embayment"
+    ],
+    "last_verified": "2026-11-14 (original 18); additional locations researched 2026-12-10",
     "coordinate_reference_system": "WGS 84 (longitude, latitude; EPSG:4326)",
-    "coordinate_note": "Coordinates are representative public viewing points or site centroids suitable for a regional Leaflet assignment, not survey-grade locations.",
-    "selection_note": "Selection favours official evidence of public access plus birding, waterfowl, wetland or aquatic habitat. Evidence describes habitat suitability or documented birding value; it does not promise ducks will be present on a visit.",
+    "coordinate_note": "Longitude, latitude WGS 84. Coordinates indicate representative water features, paths, access areas or site centroids; several new points are approximate. Not survey-grade. Boundaries and municipal placement were inferred from identified Toronto sites, not individually validated against an official city polygon.",
+    "selection_note": "Sites are named public parks, distinct ponds, wetlands or waterside viewing locations selected for their aquatic setting and potential waterfowl relevance. Most entries do not have location-specific verified duck sightings. These points must not be treated as species observation records, confirmed nesting locations, habitat quality ratings or duck population counts.",
     "district_note": "For Toronto, district records the six pre-amalgamation municipalities. Toronto and North York were cities immediately before amalgamation, although the six are often informally called boroughs.",
     "responsible_viewing_note": "Stay on signed paths and platforms, obey seasonal closures, keep dogs leashed where required, do not feed wildlife and do not approach nests.",
-    "geojson_use": "Load with fetch(), parse as JSON, and pass the FeatureCollection to L.geoJSON()."
+    "geojson_use": "Load with fetch(), parse as JSON, and pass the FeatureCollection to L.geoJSON().",
+    "last_updated": "2026-12-10",
+    "site_access_note": "Rouge Marsh/Beach public trails are closed for restoration as of December 2026; point retained strictly as habitat reference. Beare Wetlands has some access restrictions. Always consult latest Parks Canada park alerts and local signs.",
+    "curation_note": "Different named ponds or park sections can occur near each other and are separate mapped environments. Hosting 50 curated points does not establish 50 distinct duck populations or officially surveyed habitat areas."
   },
   "features": [
-    {"type":"Feature","properties":{"id":"TOR-01","name":"Grenadier Pond – High Park","municipality":"Toronto","district":"Toronto","habitat":"Pond","waterbody":"Grenadier Pond","access":"Public City park; use signed shoreline paths and viewing areas.","description":"A large naturalized pond and marsh remnant with established public viewpoints.","evidence":"City habitat and bird references support its inclusion; no abundance claim is made.","original_assignment_1":true,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/high-park/"]},"geometry":{"type":"Point","coordinates":[-79.468418,43.643406]}},
-    {"type":"Feature","properties":{"id":"TOR-02","name":"Toronto Islands – Snug Harbour","municipality":"Toronto","district":"Toronto","habitat":"Lagoon/embayment","waterbody":"Snug Harbour and Toronto Harbour","access":"Public island park reached by ferry; view from public paths and shorelines.","description":"Sheltered harbour water and island shoreline within a large car-free public park.","evidence":"Official park information establishes public shoreline access and varied natural areas.","original_assignment_1":true,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/toronto-island-park/"]},"geometry":{"type":"Point","coordinates":[-79.3691,43.6205]}},
-    {"type":"Feature","properties":{"id":"TOR-03","name":"Tommy Thompson Park","municipality":"Toronto","district":"Toronto","habitat":"Wetland","waterbody":"Lake Ontario wetlands and embayments","access":"Public pedestrian and cycling access during posted park hours; some habitat areas are restricted.","description":"A major lakefill nature park with wetlands, sheltered cells and open-lake shoreline.","evidence":"TRCA identifies the site for bird watching and significant aquatic and terrestrial habitat.","original_assignment_1":true,"source_urls":["https://trca.ca/parks/tommy-thompson-park/"]},"geometry":{"type":"Point","coordinates":[-79.3317,43.6262]}},
-    {"type":"Feature","properties":{"id":"TOR-04","name":"E.T. Seton Park","municipality":"Toronto","district":"East York","habitat":"River/creek","waterbody":"West Don River","access":"Public park and trail system; observe from signed paths and bridges.","description":"A broad Don Valley park with river-edge, meadow and wooded habitat.","evidence":"City trail information documents public Don Valley access and natural habitat.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"]},"geometry":{"type":"Point","coordinates":[-79.341599,43.713799]}},
-    {"type":"Feature","properties":{"id":"TOR-05","name":"Taylor Creek Park","municipality":"Toronto","district":"East York","habitat":"River/creek","waterbody":"Taylor-Massey Creek","access":"Public ravine trail; remain on maintained paths and respect restoration areas.","description":"A wooded creek corridor with riparian habitat and restored wetland features.","evidence":"City planning documents identify creek, wetland restoration and bird habitat values.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/wp-content/uploads/2022/03/8f55-taylor-massey-creek-park-planning-management-plan-report.pdf"]},"geometry":{"type":"Point","coordinates":[-79.314167,43.701111]}},
-    {"type":"Feature","properties":{"id":"TOR-06","name":"Humber Bay Park East","municipality":"Toronto","district":"Etobicoke","habitat":"Lagoon/embayment","waterbody":"Lake Ontario and park pond","access":"Public waterfront paths and boardwalks; follow any construction signs.","description":"A shoreline peninsula with sheltered water, a pond and linear wetland.","evidence":"City planning identifies Humber Bay Park as important for observing overwintering waterfowl.","original_assignment_1":true,"source_urls":["https://www.toronto.ca/city-government/planning-development/construction-new-facilities/parks-facility-plans-strategies/humber-bay-parks-master-plan/"]},"geometry":{"type":"Point","coordinates":[-79.475909,43.622049]}},
-    {"type":"Feature","properties":{"id":"TOR-07","name":"Colonel Samuel Smith Park","municipality":"Toronto","district":"Etobicoke","habitat":"Lagoon/embayment","waterbody":"Lake Ontario bays and marina embayment","access":"Public waterfront park with a network of paths.","description":"A lakefill park combining bays, marshes, meadows and open shoreline.","evidence":"City references describe the site as a birding destination and note winter waterfowl.","original_assignment_1":true,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"]},"geometry":{"type":"Point","coordinates":[-79.511747,43.592970]}},
-    {"type":"Feature","properties":{"id":"TOR-08","name":"Centennial Park Pond","municipality":"Toronto","district":"Etobicoke","habitat":"Pond","waterbody":"Centennial Park Pond","access":"Public City park; use pond-side paths and obey posted restrictions.","description":"A large urban park pond within an extensive recreation and green-space complex.","evidence":"Official park planning confirms the pond and public park setting; inclusion does not assert duck abundance.","original_assignment_1":true,"source_urls":["https://www.toronto.ca/city-government/planning-development/construction-new-facilities/parks-facility-plans-strategies/centennial-park-master-plan/"]},"geometry":{"type":"Point","coordinates":[-79.593113,43.64801]}},
-    {"type":"Feature","properties":{"id":"TOR-09","name":"Humber Bay Park West","municipality":"Toronto","district":"Etobicoke","habitat":"Lake shoreline","waterbody":"Lake Ontario","access":"Public waterfront park with shoreline trails and lookouts.","description":"A peninsula offering sheltered and open-water views beside Humber Bay.","evidence":"The City master plan documents overwintering waterfowl use of both Humber Bay parks.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/wp-content/uploads/2019/02/8c62-2019-02-15-Humber_Bay_Park-_Master_Plan.pdf"]},"geometry":{"type":"Point","coordinates":[-79.47954,43.61689]}},
-    {"type":"Feature","properties":{"id":"TOR-10","name":"Earl Bales Stormwater Management Pond","municipality":"Toronto","district":"North York","habitat":"Pond","waterbody":"Earl Bales stormwater pond","access":"Public park paths; view the pond from designated edges and trails.","description":"A naturalized stormwater pond connected to the West Don River system.","evidence":"The City documents aquatic-habitat benefits; inclusion is habitat-based, not an abundance claim.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/services-payments/water-environment/managing-rain-melted-snow/what-the-city-is-doing-stormwater-management-projects/other-stormwater-management-projects/stormwater-ponds/earl-bales-stormwater-management-pond/"]},"geometry":{"type":"Point","coordinates":[-79.423981,43.748939]}},
-    {"type":"Feature","properties":{"id":"TOR-11","name":"G. Ross Lord Park Reservoir","municipality":"Toronto","district":"North York","habitat":"Pond","waterbody":"G. Ross Lord Reservoir","access":"Public City park with trails around the reservoir and valley.","description":"A large flood-control reservoir in a wooded West Don valley park.","evidence":"City material identifies bird and wildlife watching and potential waterfowl stopover habitat.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=11&title=G.-Ross-Lord-Park"]},"geometry":{"type":"Point","coordinates":[-79.4597,43.7731]}},
-    {"type":"Feature","properties":{"id":"TOR-12","name":"Sunnybrook Park – West Don River","municipality":"Toronto","district":"North York","habitat":"River/creek","waterbody":"West Don River","access":"Public park and ravine trails; observe from paths and bridges.","description":"A broad river-valley park with riparian, meadow and wooded habitat.","evidence":"Official trail information supports public nature access beside the Don; no direct duck-count claim is made.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"]},"geometry":{"type":"Point","coordinates":[-79.3593,43.7228]}},
-    {"type":"Feature","properties":{"id":"TOR-13","name":"East Point Park","municipality":"Toronto","district":"Scarborough","habitat":"Wetland","waterbody":"Lake Ontario and park pond","access":"Public park trails; remain outside protected meadow and shoreline areas.","description":"A large waterfront park containing pond, wetland and Lake Ontario habitats.","evidence":"The City explicitly notes the pond, wetland and extensive recorded bird diversity.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=1079&title=East-Point-Park"]},"geometry":{"type":"Point","coordinates":[-79.158132,43.759852]}},
-    {"type":"Feature","properties":{"id":"TOR-14","name":"Morningside Park – Highland Creek","municipality":"Toronto","district":"Scarborough","habitat":"River/creek","waterbody":"Highland Creek","access":"Public ravine trails and picnic areas; use bridges and maintained paths.","description":"A large forested ravine park centred on Highland Creek.","evidence":"City sources document the creek corridor, natural-area significance and wildlife habitat.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"]},"geometry":{"type":"Point","coordinates":[-79.199270,43.774291]}},
-    {"type":"Feature","properties":{"id":"TOR-15","name":"Port Union Waterfront Park","municipality":"Toronto","district":"Scarborough","habitat":"Lake shoreline","waterbody":"Lake Ontario","access":"Public waterfront trail with shoreline overlooks.","description":"A restored eastern Toronto shoreline with beach, headland and aquatic-edge habitat.","evidence":"Official waterfront trail information establishes public shoreline access and habitat restoration.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"]},"geometry":{"type":"Point","coordinates":[-79.133916,43.774858]}},
-    {"type":"Feature","properties":{"id":"TOR-16","name":"Smythe Park","municipality":"Toronto","district":"York","habitat":"Wetland","waterbody":"Black Creek ponds and wetlands","access":"Public park trails; follow signed routes around ponds and creek.","description":"A Black Creek valley park with several ponds and wetland areas.","evidence":"City park-planning material explicitly identifies trails, ponds and wetlands.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/wp-content/uploads/2021/09/95e0-York-FINAL-AODA.pdf"]},"geometry":{"type":"Point","coordinates":[-79.494737,43.676734]}},
-    {"type":"Feature","properties":{"id":"TOR-17","name":"Eglinton Flats Pond","municipality":"Toronto","district":"York","habitat":"Pond","waterbody":"Eglinton Flats pond and Humber River","access":"Public City park with paths through the Humber floodplain.","description":"An urban pond beside the Humber River within a large floodplain park.","evidence":"Official City sources confirm the pond and river setting; selection is habitat-based.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=9&title=Eglinton-Flats"]},"geometry":{"type":"Point","coordinates":[-79.496136,43.682907]}},
-    {"type":"Feature","properties":{"id":"TOR-18","name":"Lambton Woods","municipality":"Toronto","district":"York","habitat":"River/creek","waterbody":"Humber River","access":"Public ravine trail; use maintained paths and river overlooks.","description":"A mature Humber Valley woodland with riparian habitat and public trails.","evidence":"City trail information supports birding and nature viewing along the Humber corridor.","original_assignment_1":false,"source_urls":["https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"]},"geometry":{"type":"Point","coordinates":[-79.513602,43.665039]}},
-    {"type":"Feature","properties":{"id":"MIS-01","name":"Kariya Park","municipality":"Mississauga","district":null,"habitat":"Pond","waterbody":"Kariya Park pond","access":"Public City park during posted hours; view from paths and bridges.","description":"A compact formal garden surrounding a landscaped pond in central Mississauga.","evidence":"Official park information confirms pond access; inclusion preserves the original assignment site without claiming abundance.","original_assignment_1":true,"source_urls":["https://www.mississauga.ca/events-and-attractions/parks/kariya-park/"]},"geometry":{"type":"Point","coordinates":[-79.636350,43.589378]}},
-    {"type":"Feature","properties":{"id":"MIS-02","name":"Rattray Marsh Conservation Area","municipality":"Mississauga","district":null,"habitat":"Wetland","waterbody":"Rattray Marsh and Lake Ontario","access":"Public conservation trails and boardwalks; remain on marked routes.","description":"A protected coastal wetland and Lake Ontario shoreline with boardwalk viewing.","evidence":"Official conservation information documents marsh habitat, birding and public trails.","original_assignment_1":false,"source_urls":["https://cvc.ca/discover-our-parks/rattray-marsh-conservation-area/"]},"geometry":{"type":"Point","coordinates":[-79.6106,43.5187]}},
-    {"type":"Feature","properties":{"id":"MIS-03","name":"Jim Tovey Lakeview Conservation Area","municipality":"Mississauga","district":null,"habitat":"Wetland","waterbody":"Lake Ontario coastal wetlands","access":"Public conservation-area trails; winter washrooms and some nearby vehicle access are seasonal.","description":"A restored Lake Ontario waterfront landscape with created wetlands and shoreline habitat.","evidence":"Official conservation information documents wetland creation and public nature access.","original_assignment_1":false,"source_urls":["https://cvc.ca/discover-our-parks/jim-tovey-lakeview-conservation-area/","https://cvc.ca/park-advisories/"]},"geometry":{"type":"Point","coordinates":[-79.542355,43.580042]}},
-    {"type":"Feature","properties":{"id":"MIS-04","name":"Lake Aquitaine Park","municipality":"Mississauga","district":null,"habitat":"Pond","waterbody":"Lake Aquitaine","access":"Public City park with a loop trail around the lake.","description":"A large urban stormwater lake with continuous shoreline viewing opportunities.","evidence":"Official City information confirms the lake and public trail; no bird-abundance claim is made.","original_assignment_1":false,"source_urls":["https://www.mississauga.ca/events-and-attractions/parks/lake-aquitaine-park/"]},"geometry":{"type":"Point","coordinates":[-79.7563,43.5866]}},
-    {"type":"Feature","properties":{"id":"MIS-05","name":"Riverwood","municipality":"Mississauga","district":null,"habitat":"River/creek","waterbody":"Credit River","access":"Public City park and conservation trails; stay on marked paths.","description":"A large natural area with Credit River, ravine, meadow and woodland habitats.","evidence":"City information promotes bird and nature watching in the river-valley setting.","original_assignment_1":false,"source_urls":["https://www.mississauga.ca/events-and-attractions/parks/riverwood/"]},"geometry":{"type":"Point","coordinates":[-79.6691,43.5603]}},
-    {"type":"Feature","properties":{"id":"MIS-06","name":"Meadowvale Conservation Area","municipality":"Mississauga","district":null,"habitat":"Wetland","waterbody":"Credit River wetlands","access":"Public City conservation-area trails and river overlooks.","description":"A river-valley park with wetlands, forest and meadow habitat.","evidence":"Official sources identify bird migration viewing and a public wetland complex.","original_assignment_1":false,"source_urls":["https://www.mississauga.ca/events-and-attractions/parks/meadowvale-conservation-area/"]},"geometry":{"type":"Point","coordinates":[-79.733285,43.625887]}},
-    {"type":"Feature","properties":{"id":"MIS-07","name":"Creditview Wetland","municipality":"Mississauga","district":null,"habitat":"Wetland","waterbody":"Creditview Wetland","access":"Public trail and wooden viewing platform; remain on paths.","description":"A compact provincially significant urban wetland with a dedicated viewing platform.","evidence":"The City specifically identifies the platform for viewing nesting waterfowl.","original_assignment_1":false,"source_urls":["https://web.mississauga.ca/city-of-mississauga-news/news/looking-for-a-gem-of-a-ride-check-out-these-cycling-trails/"]},"geometry":{"type":"Point","coordinates":[-79.687457,43.585118]}},
-    {"type":"Feature","properties":{"id":"BRA-01","name":"Heart Lake Conservation Park","municipality":"Brampton","district":null,"habitat":"Pond","waterbody":"Heart Lake","access":"Seasonal TRCA park with admission and posted operating dates; use public trails and lake edges.","description":"A forested conservation park centred on a natural lake.","evidence":"TRCA lists bird watching and public nature trails; seasonal closure must be checked.","original_assignment_1":false,"source_urls":["https://trca.ca/parks/heart-lake-conservation-area/"]},"geometry":{"type":"Point","coordinates":[-79.7953,43.7428]}},
-    {"type":"Feature","properties":{"id":"BRA-02","name":"Claireville Conservation Area","municipality":"Brampton","district":null,"habitat":"Wetland","waterbody":"West Humber River and wetlands","access":"Public TRCA trails; consult current bridge and trail-closure notices.","description":"A large natural area of wetlands, valleys, grasslands and river habitat.","evidence":"TRCA explicitly lists bird watching and describes the wetland and river system.","original_assignment_1":false,"source_urls":["https://trca.ca/parks/claireville-conservation-area/"]},"geometry":{"type":"Point","coordinates":[-79.6621,43.7538]}},
-    {"type":"Feature","properties":{"id":"BRA-03","name":"Norton Place Park","municipality":"Brampton","district":null,"habitat":"Wetland","waterbody":"Norton Place lake and wetland","access":"Public City park with boardwalk and paths.","description":"An urban lake, wetland and woodland complex with public viewing infrastructure.","evidence":"The City identifies the wetland and lake as critical habitat; no abundance claim is made.","original_assignment_1":false,"source_urls":["https://www.brampton.ca/EN/residents/Environment/Projects/Pages/Norton-Place-Park.aspx"]},"geometry":{"type":"Point","coordinates":[-79.7288,43.70882]}},
-    {"type":"Feature","properties":{"id":"BRA-04","name":"Professor's Lake","municipality":"Brampton","district":null,"habitat":"Pond","waterbody":"Professor's Lake","access":"Public lakeside park and trail; beach facilities are seasonal.","description":"A large urban lake with a continuous public shoreline trail.","evidence":"City sources document the lake and waterfowl management; selection does not imply consistent sightings.","original_assignment_1":false,"source_urls":["https://www.brampton.ca/EN/Arts-Culture-Tourism/Experience-Brampton/Activities-and-Attractions/Pages/Lakes-and-Beaches.aspx"]},"geometry":{"type":"Point","coordinates":[-79.7355,43.7466]}},
-    {"type":"Feature","properties":{"id":"BRA-05","name":"Loafer's Lake","municipality":"Brampton","district":null,"habitat":"Wetland","waterbody":"Loafer's Lake and Etobicoke Creek","access":"Public park paths; observe restored habitat from designated edges.","description":"A small lake and restored wetland connected to the Etobicoke Creek valley.","evidence":"The City documents wetland restoration and aquatic habitat at the lake.","original_assignment_1":false,"source_urls":["https://www.brampton.ca/EN/residents/Environment/Projects/Pages/Loafers-Lake-Wetland-Restoration.aspx"]},"geometry":{"type":"Point","coordinates":[-79.7998,43.72334]}},
-    {"type":"Feature","properties":{"id":"VAU-01","name":"Kortright Centre for Conservation","municipality":"Vaughan","district":null,"habitat":"Wetland","waterbody":"Kortright ponds, wetlands and Humber tributaries","access":"TRCA site with admission and posted hours; use marked trails.","description":"A large conservation education property with ponds, wetlands and river habitat.","evidence":"TRCA runs waterbird programming focused on ducks and waders at its aquatic habitats.","original_assignment_1":false,"source_urls":["https://calendar.trca.ca/event/birding-at-kortright-ducks-waders-2/"]},"geometry":{"type":"Point","coordinates":[-79.59753,43.82854]}},
-    {"type":"Feature","properties":{"id":"VAU-02","name":"Boyd Conservation Park","municipality":"Vaughan","district":null,"habitat":"River/creek","waterbody":"East Humber River","access":"Seasonal TRCA park with admission and posted operating dates.","description":"A broad Humber valley park with river, forest and meadow habitat.","evidence":"TRCA lists Boyd as a popular bird-watching location with public trails.","original_assignment_1":false,"source_urls":["https://trca.ca/parks/boyd-conservation-park/"]},"geometry":{"type":"Point","coordinates":[-79.5845,43.8059]}},
-    {"type":"Feature","properties":{"id":"VAU-03","name":"Chatfield Stormwater Management Pond","municipality":"Vaughan","district":null,"habitat":"Pond","waterbody":"Chatfield stormwater pond","access":"Public sidewalk and lookout platform along the north edge; roadside parking only where permitted.","description":"A naturalized urban pond with a purpose-built public lookout.","evidence":"The City names Mallard and other water-associated birds at this birding location.","original_assignment_1":false,"source_urls":["https://www.vaughan.ca/about-city-vaughan/departments/environmental-sustainability/bird-friendly-city"]},"geometry":{"type":"Point","coordinates":[-79.564071,43.848343]}},
-    {"type":"Feature","properties":{"id":"VAU-04","name":"Fletcher's Pond","municipality":"Vaughan","district":null,"habitat":"Pond","waterbody":"Fletcher's Pond","access":"Public trail entrance near Glenkindie Avenue; park only in permitted areas.","description":"A neighbourhood pond with naturalized shoreline and trail access.","evidence":"The City birding guide specifically lists Mallard and other water-associated birds.","original_assignment_1":false,"source_urls":["https://www.vaughan.ca/about-city-vaughan/departments/environmental-sustainability/bird-friendly-city"]},"geometry":{"type":"Point","coordinates":[-79.527892,43.858714]}},
-    {"type":"Feature","properties":{"id":"VAU-05","name":"North Maple Regional Park – Pondside District","municipality":"Vaughan","district":null,"habitat":"Wetland","waterbody":"North Maple pond and wetlands","access":"Public park paths; some Pondside areas may be affected by phased construction.","description":"A large regional park centred on a pond and adjacent significant wetlands.","evidence":"The City identifies birding, wildlife viewing and provincially significant wetland habitat.","original_assignment_1":false,"source_urls":["https://www.vaughan.ca/about-city-vaughan/projects-and-initiatives/community-projects/north-maple-regional-park-nmrp/about-nmrp"]},"geometry":{"type":"Point","coordinates":[-79.50532,43.8762]}},
-    {"type":"Feature","properties":{"id":"MAR-01","name":"Milne Dam Conservation Park","municipality":"Markham","district":null,"habitat":"River/creek","waterbody":"Rouge River and Milne Reservoir","access":"Public City park during posted hours; use trails and designated shoreline areas.","description":"Markham's largest municipal park, combining reservoir and Rouge River valley habitat.","evidence":"Official City and natural-heritage sources identify it as a major greenway and bird habitat area.","original_assignment_1":false,"source_urls":["https://www.markham.ca/sports-recreation-fitness/parks-trails/milne-dam-conservation-park"]},"geometry":{"type":"Point","coordinates":[-79.2649,43.8677]}},
-    {"type":"Feature","properties":{"id":"MAR-02","name":"Toogood Pond","municipality":"Markham","district":null,"habitat":"Wetland","waterbody":"Toogood Pond and Unionville Marsh","access":"Public City paths and boardwalk areas around the pond.","description":"A central Unionville pond connected to a provincially significant marsh complex.","evidence":"City planning identifies Toogood Pond–Unionville Marsh as protected wetland habitat.","original_assignment_1":false,"source_urls":["https://www.markham.ca/sports-recreation-fitness/parks-trails/parks"]},"geometry":{"type":"Point","coordinates":[-79.315398,43.872248]}},
-    {"type":"Feature","properties":{"id":"MAR-03","name":"Swan Lake Park","municipality":"Markham","district":null,"habitat":"Pond","waterbody":"Swan Lake","access":"Public City park with surrounding trails.","description":"A restored urban lake and park in Markham Village.","evidence":"The City calls Swan Lake Park highly biodiverse and an eBird hotspot for guided bird walks.","original_assignment_1":false,"source_urls":["https://www.markham.ca/about-city-markham/events/event-listings/world-migratory-bird-day-guided-bird-walk"]},"geometry":{"type":"Point","coordinates":[-79.251238,43.896696]}},
-    {"type":"Feature","properties":{"id":"MAR-04","name":"German Mills Settlers Park","municipality":"Markham","district":null,"habitat":"River/creek","waterbody":"German Mills Creek","access":"Public valley trails; use maintained paths and bridges.","description":"A creek-valley park with wooded and riparian habitat.","evidence":"The City hosts guided migratory-bird walks at this public park.","original_assignment_1":false,"source_urls":["https://www.markham.ca/about-city-markham/events/event-listings/guided-bird-walk"]},"geometry":{"type":"Point","coordinates":[-79.3814,43.8115]}},
-    {"type":"Feature","properties":{"id":"MAR-05","name":"Rouge National Urban Park – Bob Hunter Area","municipality":"Markham","district":null,"habitat":"River/creek","waterbody":"Little Rouge Creek","access":"Public Parks Canada trails; a current closure affects parts of Reesor Way and Tanglewood, with signed alternatives available.","description":"A national urban park landscape of creek valley, restored meadow and forest.","evidence":"Parks Canada documents public nature access, and Markham has hosted guided migratory-bird walks in Rouge National Urban Park.","original_assignment_1":false,"source_urls":["https://www.parks.canada.ca/pn-np/on/rouge/visit/directions/bob-hunter","https://www.markham.ca/about-city-markham/events/event-listings/bird-walk-celebration-of-world-migratory-bird-day"]},"geometry":{"type":"Point","coordinates":[-79.2105,43.8525]}},
-    {"type":"Feature","properties":{"id":"RHI-01","name":"Lake Wilcox Park","municipality":"Richmond Hill","district":null,"habitat":"Lake shoreline","waterbody":"Lake Wilcox","access":"Public waterfront promenade and boardwalk; seasonal parking fees apply and swimming is prohibited.","description":"A major Oak Ridges waterfront park with extensive lake-edge viewing.","evidence":"The City lists it among accessible birding parks and confirms public boardwalk access.","original_assignment_1":false,"source_urls":["https://www.richmondhill.ca/en/things-to-do/lake-wilcox-park.aspx"]},"geometry":{"type":"Point","coordinates":[-79.430440,43.951401]}},
-    {"type":"Feature","properties":{"id":"RHI-02","name":"Mill Pond Park","municipality":"Richmond Hill","district":null,"habitat":"Pond","waterbody":"Mill Pond","access":"Public City park with boardwalk, paths and shoreline seating.","description":"A large historic mill pond surrounded by an established public park.","evidence":"The City includes Mill Pond among its accessible birding locations.","original_assignment_1":false,"source_urls":["https://www.richmondhill.ca/en/things-to-do/Mill-Pond-Park.aspx"]},"geometry":{"type":"Point","coordinates":[-79.452201,43.876215]}},
-    {"type":"Feature","properties":{"id":"RHI-03","name":"Newberry Park","municipality":"Richmond Hill","district":null,"habitat":"Wetland","waterbody":"Newberry Park ponds and wetland","access":"Public paved trail with parking; remain on the established route.","description":"A neighbourhood wetland park with ponds and mature trees.","evidence":"The City explicitly describes wetland trails, ponds and potential heron viewing.","original_assignment_1":false,"source_urls":["https://www.richmondhill.ca/en/things-to-do/parks-showcase.aspx"]},"geometry":{"type":"Point","coordinates":[-79.4434,43.9122]}},
-    {"type":"Feature","properties":{"id":"RHI-04","name":"Phyllis Rawlinson Park – The Ponds","municipality":"Richmond Hill","district":null,"habitat":"Pond","waterbody":"The Ponds","access":"Public park with parking, woodland trails and boardwalks.","description":"A large Oak Ridges Moraine park with boardwalks through pond habitat.","evidence":"City sources document The Ponds and include the park among accessible birding locations.","original_assignment_1":false,"source_urls":["https://www.richmondhill.ca/en/things-to-do/Phyllis-Rawlinson-Park.aspx","https://www.richmondhill.ca/en/things-to-do/parks-showcase.aspx"]},"geometry":{"type":"Point","coordinates":[-79.398434,43.923104]}},
-    {"type":"Feature","properties":{"id":"RHI-05","name":"Oak Ridges Corridor Conservation Reserve","municipality":"Richmond Hill","district":null,"habitat":"Wetland","waterbody":"Kettle lakes and Bayview wetlands","access":"Public TRCA trail network; check seasonal parking notices and site restrictions.","description":"A large moraine reserve of wetlands, kettle lakes, meadows and mature forest.","evidence":"TRCA explicitly lists bird watching and documents wetland restoration for bird habitat.","original_assignment_1":false,"source_urls":["https://trca.ca/parks/oak-ridges-corridor-conservation-reserve/"]},"geometry":{"type":"Point","coordinates":[-79.476271,43.924755]}},
-    {"type":"Feature","properties":{"id":"PIC-01","name":"Petticoat Creek Conservation Park","municipality":"Pickering","district":null,"habitat":"Lake shoreline","waterbody":"Petticoat Creek and Lake Ontario","access":"Seasonal TRCA park with admission and posted operating dates.","description":"A creek-mouth conservation park with waterfront trail and Lake Ontario views.","evidence":"TRCA lists bird watching and describes the creek as a wildlife corridor.","original_assignment_1":false,"source_urls":["https://trca.ca/parks/petticoat-creek-conservation-area/"]},"geometry":{"type":"Point","coordinates":[-79.108029,43.799965]}},
-    {"type":"Feature","properties":{"id":"PIC-02","name":"Alex Robertson Park – Hydro Marsh","municipality":"Pickering","district":null,"habitat":"Wetland","waterbody":"Hydro Marsh","access":"Public City trails and viewing platforms; observe wildlife from designated areas.","description":"A large marsh-edge park with viewing platforms and managed nesting structures.","evidence":"The City documents wood-duck boxes, turtle logs, tern rafts and wetland viewing.","original_assignment_1":false,"source_urls":["https://www.pickering.ca/parks-recreation-culture/waterfront/alex-robertson-park/"]},"geometry":{"type":"Point","coordinates":[-79.072273,43.815662]}},
-    {"type":"Feature","properties":{"id":"PIC-03","name":"Beachfront Park and Millennium Square","municipality":"Pickering","district":null,"habitat":"Wetland","waterbody":"Hydro Marsh and Lake Ontario","access":"Public waterfront path and elevated marsh-edge route; obey construction notices.","description":"A waterfront park separating Hydro Marsh from Lake Ontario.","evidence":"The City specifically promotes wetland bird watching from the public park.","original_assignment_1":false,"source_urls":["https://www.pickering.ca/parks-recreation-culture/waterfront/beachfront-park-millennium-square/"]},"geometry":{"type":"Point","coordinates":[-79.07838,43.81225]}},
-    {"type":"Feature","properties":{"id":"PIC-04","name":"Altona Forest","municipality":"Pickering","district":null,"habitat":"Wetland","waterbody":"Altona Forest wetlands","access":"Public TRCA trails; no washrooms and sensitive habitat requires staying on trail.","description":"A significant natural area of forest, wetland and meadow habitat.","evidence":"TRCA explicitly lists bird watching and documents wetland and rare-species habitat.","original_assignment_1":false,"source_urls":["https://trca.ca/parks/altona-forest/"]},"geometry":{"type":"Point","coordinates":[-79.138197,43.828588]}},
-    {"type":"Feature","properties":{"id":"PIC-05","name":"Rotary Frenchman's Bay West Park","municipality":"Pickering","district":null,"habitat":"Lagoon/embayment","waterbody":"Frenchman's Bay","access":"Public waterfront trail, walkways and shoreline-restoration area.","description":"A protected Lake Ontario bay with public western-shore viewing access.","evidence":"Official City information documents waterfront access and restored shoreline; inclusion is habitat-based without an abundance claim.","original_assignment_1":false,"source_urls":["https://www.pickering.ca/parks-recreation-culture/waterfront/rotary-frenchmans-bay-west-park/"]},"geometry":{"type":"Point","coordinates":[-79.0956,43.8195]}}
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-01",
+        "name": "Grenadier Pond – High Park",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Pond",
+        "waterbody": "Grenadier Pond",
+        "access": "Public City park; use signed shoreline paths and viewing areas.",
+        "description": "A large naturalized pond and marsh remnant with established public viewpoints.",
+        "evidence": "City habitat and bird references support its inclusion; no abundance claim is made.",
+        "original_assignment_1": true,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/high-park/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.468418,
+          43.643406
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-02",
+        "name": "Toronto Islands – Snug Harbour",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lagoon/embayment",
+        "waterbody": "Snug Harbour and Toronto Harbour",
+        "access": "Public island park reached by ferry; view from public paths and shorelines.",
+        "description": "Sheltered harbour water and island shoreline within a large car-free public park.",
+        "evidence": "Official park information establishes public shoreline access and varied natural areas.",
+        "original_assignment_1": true,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/toronto-island-park/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3691,
+          43.6205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-03",
+        "name": "Tommy Thompson Park",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Wetland",
+        "waterbody": "Lake Ontario wetlands and embayments",
+        "access": "Public pedestrian and cycling access during posted park hours; some habitat areas are restricted.",
+        "description": "A major lakefill nature park with wetlands, sheltered cells and open-lake shoreline.",
+        "evidence": "TRCA identifies the site for bird watching and significant aquatic and terrestrial habitat.",
+        "original_assignment_1": true,
+        "source_urls": [
+          "https://trca.ca/parks/tommy-thompson-park/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3317,
+          43.6262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-04",
+        "name": "E.T. Seton Park",
+        "municipality": "Toronto",
+        "district": "East York",
+        "habitat": "River/creek",
+        "waterbody": "West Don River",
+        "access": "Public park and trail system; observe from signed paths and bridges.",
+        "description": "A broad Don Valley park with river-edge, meadow and wooded habitat.",
+        "evidence": "City trail information documents public Don Valley access and natural habitat.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.341599,
+          43.713799
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-05",
+        "name": "Taylor Creek Park",
+        "municipality": "Toronto",
+        "district": "East York",
+        "habitat": "River/creek",
+        "waterbody": "Taylor-Massey Creek",
+        "access": "Public ravine trail; remain on maintained paths and respect restoration areas.",
+        "description": "A wooded creek corridor with riparian habitat and restored wetland features.",
+        "evidence": "City planning documents identify creek, wetland restoration and bird habitat values.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/wp-content/uploads/2022/03/8f55-taylor-massey-creek-park-planning-management-plan-report.pdf"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.314167,
+          43.701111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-06",
+        "name": "Humber Bay Park East",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "Lagoon/embayment",
+        "waterbody": "Lake Ontario and park pond",
+        "access": "Public waterfront paths and boardwalks; follow any construction signs.",
+        "description": "A shoreline peninsula with sheltered water, a pond and linear wetland.",
+        "evidence": "City planning identifies Humber Bay Park as important for observing overwintering waterfowl.",
+        "original_assignment_1": true,
+        "source_urls": [
+          "https://www.toronto.ca/city-government/planning-development/construction-new-facilities/parks-facility-plans-strategies/humber-bay-parks-master-plan/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.475909,
+          43.622049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-07",
+        "name": "Colonel Samuel Smith Park",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "Lagoon/embayment",
+        "waterbody": "Lake Ontario bays and marina embayment",
+        "access": "Public waterfront park with a network of paths.",
+        "description": "A lakefill park combining bays, marshes, meadows and open shoreline.",
+        "evidence": "City references describe the site as a birding destination and note winter waterfowl.",
+        "original_assignment_1": true,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.511747,
+          43.59297
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-08",
+        "name": "Centennial Park Pond",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "Pond",
+        "waterbody": "Centennial Park Pond",
+        "access": "Public City park; use pond-side paths and obey posted restrictions.",
+        "description": "A large urban park pond within an extensive recreation and green-space complex.",
+        "evidence": "Official park planning confirms the pond and public park setting; inclusion does not assert duck abundance.",
+        "original_assignment_1": true,
+        "source_urls": [
+          "https://www.toronto.ca/city-government/planning-development/construction-new-facilities/parks-facility-plans-strategies/centennial-park-master-plan/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.593113,
+          43.64801
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-09",
+        "name": "Humber Bay Park West",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Public waterfront park with shoreline trails and lookouts.",
+        "description": "A peninsula offering sheltered and open-water views beside Humber Bay.",
+        "evidence": "The City master plan documents overwintering waterfowl use of both Humber Bay parks.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/wp-content/uploads/2019/02/8c62-2019-02-15-Humber_Bay_Park-_Master_Plan.pdf"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.47954,
+          43.61689
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-10",
+        "name": "Earl Bales Stormwater Management Pond",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "Pond",
+        "waterbody": "Earl Bales stormwater pond",
+        "access": "Public park paths; view the pond from designated edges and trails.",
+        "description": "A naturalized stormwater pond connected to the West Don River system.",
+        "evidence": "The City documents aquatic-habitat benefits; inclusion is habitat-based, not an abundance claim.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/services-payments/water-environment/managing-rain-melted-snow/what-the-city-is-doing-stormwater-management-projects/other-stormwater-management-projects/stormwater-ponds/earl-bales-stormwater-management-pond/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.423981,
+          43.748939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-11",
+        "name": "G. Ross Lord Park Reservoir",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "Pond",
+        "waterbody": "G. Ross Lord Reservoir",
+        "access": "Public City park with trails around the reservoir and valley.",
+        "description": "A large flood-control reservoir in a wooded West Don valley park.",
+        "evidence": "City material identifies bird and wildlife watching and potential waterfowl stopover habitat.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=11&title=G.-Ross-Lord-Park"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4597,
+          43.7731
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-12",
+        "name": "Sunnybrook Park – West Don River",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "West Don River",
+        "access": "Public park and ravine trails; observe from paths and bridges.",
+        "description": "A broad river-valley park with riparian, meadow and wooded habitat.",
+        "evidence": "Official trail information supports public nature access beside the Don; no direct duck-count claim is made.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3593,
+          43.7228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-13",
+        "name": "East Point Park",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Wetland",
+        "waterbody": "Lake Ontario and park pond",
+        "access": "Public park trails; remain outside protected meadow and shoreline areas.",
+        "description": "A large waterfront park containing pond, wetland and Lake Ontario habitats.",
+        "evidence": "The City explicitly notes the pond, wetland and extensive recorded bird diversity.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=1079&title=East-Point-Park"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.158132,
+          43.759852
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-14",
+        "name": "Morningside Park – Highland Creek",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "River/creek",
+        "waterbody": "Highland Creek",
+        "access": "Public ravine trails and picnic areas; use bridges and maintained paths.",
+        "description": "A large forested ravine park centred on Highland Creek.",
+        "evidence": "City sources document the creek corridor, natural-area significance and wildlife habitat.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.19927,
+          43.774291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-15",
+        "name": "Port Union Waterfront Park",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Public waterfront trail with shoreline overlooks.",
+        "description": "A restored eastern Toronto shoreline with beach, headland and aquatic-edge habitat.",
+        "evidence": "Official waterfront trail information establishes public shoreline access and habitat restoration.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.133916,
+          43.774858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-16",
+        "name": "Smythe Park",
+        "municipality": "Toronto",
+        "district": "York",
+        "habitat": "Wetland",
+        "waterbody": "Black Creek ponds and wetlands",
+        "access": "Public park trails; follow signed routes around ponds and creek.",
+        "description": "A Black Creek valley park with several ponds and wetland areas.",
+        "evidence": "City park-planning material explicitly identifies trails, ponds and wetlands.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/wp-content/uploads/2021/09/95e0-York-FINAL-AODA.pdf"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.494737,
+          43.676734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-17",
+        "name": "Eglinton Flats Pond",
+        "municipality": "Toronto",
+        "district": "York",
+        "habitat": "Pond",
+        "waterbody": "Eglinton Flats pond and Humber River",
+        "access": "Public City park with paths through the Humber floodplain.",
+        "description": "An urban pond beside the Humber River within a large floodplain park.",
+        "evidence": "Official City sources confirm the pond and river setting; selection is habitat-based.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=9&title=Eglinton-Flats"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.496136,
+          43.682907
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-18",
+        "name": "Lambton Woods",
+        "municipality": "Toronto",
+        "district": "York",
+        "habitat": "River/creek",
+        "waterbody": "Humber River",
+        "access": "Public ravine trail; use maintained paths and river overlooks.",
+        "description": "A mature Humber Valley woodland with riparian habitat and public trails.",
+        "evidence": "City trail information supports birding and nature viewing along the Humber corridor.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.513602,
+          43.665039
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-19",
+        "name": "Howard Pond – High Park",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Pond",
+        "waterbody": "Howard Pond",
+        "access": "Use signed High Park paths near the northeast pond area.",
+        "description": "A distinct sedimentation pond in High Park; High Park Nature documents waterbirds around the park ponds.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://highparknature.org/article/common-waterbirds-in-high-park/",
+          "https://highparknature.org/visit-toronto-high-park/explore-toronto-high-park/",
+          "https://mapcarta.com/W174188412"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.46053,
+          43.65268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-20",
+        "name": "Ridout Pond – High Park",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Pond",
+        "waterbody": "Ridout Pond",
+        "access": "Use signed High Park paths near the northeastern pond system.",
+        "description": "Separate High Park sedimentation pond, part of a network of aquatic features used by urban birds.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://highparknature.org/article/common-waterbirds-in-high-park/",
+          "https://highparknature.org/visit-toronto-high-park/explore-toronto-high-park/",
+          "https://mapcarta.com/W174188411"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.46089,
+          43.65187
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-21",
+        "name": "Lower Duck Pond – High Park",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Pond",
+        "waterbody": "Lower Duck Pond",
+        "access": "Follow High Park trails and respect wetland vegetation and pond edges.",
+        "description": "One of High Park’s named duck ponds; site-specific waterbird context is documented by High Park Nature.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://highparknature.org/article/common-waterbirds-in-high-park/",
+          "https://highparknature.org/visit-toronto-high-park/explore-toronto-high-park/",
+          "https://mapcarta.com/W174219199"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4563,
+          43.64038
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-22",
+        "name": "Wendigo Pond – High Park",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Pond",
+        "waterbody": "Wendigo Pond",
+        "access": "Use established public trails; avoid entering sensitive shoreline areas.",
+        "description": "Named pond within High Park’s wider aquatic habitat network; duck sightings are not guaranteed.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://highparknature.org/visit-toronto-high-park/explore-toronto-high-park/",
+          "https://mapcarta.com/W14345186"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.47056,
+          43.64917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-23",
+        "name": "Upper Duck Pond – High Park",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Pond",
+        "waterbody": "Upper Duck Pond",
+        "access": "Approach from signed High Park paths in the southeastern park area.",
+        "description": "Upper Duck Pond is documented separately from Lower Duck Pond by High Park Nature; coordinates are approximate.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://highparknature.org/article/common-waterbirds-in-high-park/",
+          "https://highparknature.org/visit-toronto-high-park/explore-toronto-high-park/",
+          "https://highparknature.org/article/grenadier-pond-in-high-park/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.458,
+          43.6419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-24",
+        "name": "James Gardens – Pond",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "Pond",
+        "waterbody": "James Gardens pond",
+        "access": "Use public paths through James Gardens and along the Humber valley.",
+        "description": "Garden pond and river-valley green space provide aquatic viewing opportunities; wildlife presence varies.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/",
+          "https://mapcarta.com/N364931637"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5145,
+          43.6719
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-25",
+        "name": "Étienne Brûlé Park – Humber River",
+        "municipality": "Toronto",
+        "district": "York",
+        "habitat": "River/creek",
+        "waterbody": "Humber River",
+        "access": "View the Humber River from public park paths and designated riverside areas.",
+        "description": "Distinct public Humber River access point useful for considering river habitat and nearby urban pressures.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/",
+          "https://mapcarta.com/W814592944"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.49757,
+          43.65731
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-26",
+        "name": "South Humber Park – Humber River",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Humber River",
+        "access": "Follow public waterfront or Humber River paths.",
+        "description": "Humber River corridor section near Lake Ontario, suitable for observing aquatic environments and potentially waterbirds.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/",
+          "https://mapcarta.com/W208651607"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.48102,
+          43.63437
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-27",
+        "name": "Humber Arboretum – Humber River",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Humber River",
+        "access": "Use Humber Arboretum public paths and follow posted access restrictions.",
+        "description": "Humber River landscape and riparian habitat near the arboretum; this is a potential aquatic-bird observation site.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://humber.ca/arboretum/",
+          "https://mapcarta.com/W32250420"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.61277,
+          43.7274
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-28",
+        "name": "Rowntree Mills Park – Humber River",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Humber River",
+        "access": "Use public park trails and watch for path closures after flooding.",
+        "description": "Upper Humber River green corridor and public parkland, included as a potential waterfowl-related river habitat site.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/",
+          "https://mapcarta.com/W32322739"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.57781,
+          43.75468
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-29",
+        "name": "Raymore Park – Humber River",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Humber River",
+        "access": "Use riverside park paths and maintain distance from wildlife.",
+        "description": "A designated public park along the Humber River, useful for mapping urban-river habitat relationships.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/",
+          "https://trek.zone/en/canada/places/147912/raymore-park-toronto"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5136,
+          43.6961
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-30",
+        "name": "Weston Lions Park – Humber River",
+        "municipality": "Toronto",
+        "district": "York",
+        "habitat": "River/creek",
+        "waterbody": "Humber River",
+        "access": "View the river corridor from accessible park and trail areas.",
+        "description": "A distinct public park along the Humber; waterfowl presence is possible but not verified at this specific marker.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/",
+          "https://mapcarta.com/N1985067836"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.51568,
+          43.69776
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-31",
+        "name": "Don Valley Brick Works – Wetland Ponds",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Wetland",
+        "waterbody": "Brick Works wetlands",
+        "access": "Use Evergreen Brick Works wetland trails and viewing paths.",
+        "description": "Restored wetland ponds in the Lower Don Valley offer habitat for aquatic wildlife and birds.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.evergreen.ca/evergreen-brick-works/",
+          "https://mapcarta.com/W29645714"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.36788,
+          43.68495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-32",
+        "name": "Beachwood Wetland – Don Valley",
+        "municipality": "Toronto",
+        "district": "East York",
+        "habitat": "Wetland",
+        "waterbody": "Beachwood Wetland",
+        "access": "Stay on established Don Valley trails and respect restoration areas.",
+        "description": "Mapped Lower Don Valley wetland landscape; a potential waterfowl habitat, not a verified duck-viewing guarantee.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/W900888946",
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.35759,
+          43.69403
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-33",
+        "name": "Milne Hollow – East Don River",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "East Don River",
+        "access": "Use signed trails in Milne Hollow and river-valley parklands.",
+        "description": "East Don River corridor provides aquatic and riparian habitat within a highly urbanized watershed.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/N1426700157",
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.33022,
+          43.73749
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-34",
+        "name": "Glendon Forest – Wetland Corridor",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "Wetland",
+        "waterbody": "Glendon Forest wetland area",
+        "access": "View from established forest trails; follow any restoration or private-property restrictions.",
+        "description": "Forested Don Valley wetland environment within the Glendon Forest area; representative point near wetland interpretation.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/N1387062945",
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.36974,
+          43.7264
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-35",
+        "name": "Charles Sauriol Conservation Area – Don River",
+        "municipality": "Toronto",
+        "district": "East York",
+        "habitat": "River/creek",
+        "waterbody": "Don River",
+        "access": "Use signed public trails in the Don Valley conservation area.",
+        "description": "Green river corridor connecting aquatic features and urban green space.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/N14382151701",
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.33335,
+          43.70368
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-36",
+        "name": "Todmorden Mills – Wildflower Preserve Pond",
+        "municipality": "Toronto",
+        "district": "East York",
+        "habitat": "Wetland",
+        "waterbody": "Todmorden Mills wetland pond",
+        "access": "Access designated paths at Todmorden Mills and the wildflower preserve.",
+        "description": "Naturalized wetland and pond habitat associated with the Todmorden Mills Wildflower Preserve.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/W26947736",
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.35813,
+          43.68845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-37",
+        "name": "L'Amoreaux Pond – South",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Pond",
+        "waterbody": "L'Amoreaux southern pond",
+        "access": "Use public L’Amoreaux park trails and pond-edge viewing areas.",
+        "description": "One of two separate mapped ponds in the L’Amoreaux park landscape; a possible urban waterfowl observation point.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/W160504530",
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.30729,
+          43.81043
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-38",
+        "name": "L'Amoreaux Pond – North",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Pond",
+        "waterbody": "L'Amoreaux northern pond",
+        "access": "Use public paths and avoid sensitive pond vegetation.",
+        "description": "A second mapped L’Amoreaux pond distinct from the southern waterbody; ducks are not guaranteed.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/W160302436",
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.30639,
+          43.81193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-39",
+        "name": "Milliken District Park – Pond",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Pond",
+        "waterbody": "Milliken District Park pond",
+        "access": "Use the park’s public walking paths around the pond area.",
+        "description": "Mapped recreational pond within Milliken District Park, offering an aquatic habitat stop in northern Scarborough.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/W34209646",
+          "https://www.todocanada.ca/city/toronto/listing/milliken-district-park-scarborough/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.27057,
+          43.82959
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-40",
+        "name": "Bluffer's Park – Marina Embayment",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Lagoon/embayment",
+        "waterbody": "Bluffer’s Park marina embayment",
+        "access": "Use public marina-adjacent park paths; respect boat facilities and safety signage.",
+        "description": "Sheltered Lake Ontario embayment beside Scarborough Bluffs offers a coastal aquatic environment.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://trca.ca/conservation/watershed-management/lake-ontario-waterfront/features/",
+          "https://bluffers-park-marina.torontodirect.ca/profile/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.23168,
+          43.706517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-41",
+        "name": "Ashbridges Bay Park – Harbour Edge",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lagoon/embayment",
+        "waterbody": "Ashbridges Bay",
+        "access": "Observe from designated trails and waterfront public space.",
+        "description": "Urban bay and shoreline habitat with sheltered water accessible from eastern Toronto waterfront parkland.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/W224914392",
+          "https://torontonaturestewards.org/sites/ashbridges-bay-park/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.30988,
+          43.6584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-42",
+        "name": "Cherry Beach – Outer Harbour",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lake shoreline",
+        "waterbody": "Toronto Outer Harbour",
+        "access": "Use Cherry Beach public paths and shore viewing areas.",
+        "description": "Outer Harbour shoreline at Cherry Beach provides a distinct Toronto waterfront aquatic observation location.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/24187494",
+          "https://trca.ca/conservation/watershed-management/lake-ontario-waterfront/features/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.34379,
+          43.63698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-43",
+        "name": "Ward's Island – Lagoon Shore",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lagoon/embayment",
+        "waterbody": "Ward’s Island eastern lagoon",
+        "access": "Reach Ward’s Island by ferry; observe lagoon shores only from public paths and bridges.",
+        "description": "Public island paths overlook sheltered channels and aquatic habitat near Ward’s Island; coordinate is representative.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/toronto-island-ferries/things-to-do-on-toronto-island/",
+          "https://mapcarta.com/W251286976"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.355,
+          43.628
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-44",
+        "name": "Centre Island – Harbour Lagoon",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lagoon/embayment",
+        "waterbody": "Centre Island harbour-side lagoon",
+        "access": "Take the Centre Island ferry and stay on public waterside paths.",
+        "description": "Sheltered island waterways around Centre Island offer a separate aquatic viewing setting from Snug Harbour.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/toronto-island-ferries/things-to-do-on-toronto-island/",
+          "https://mapcarta.com/N89162403"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.37841,
+          43.62247
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-45",
+        "name": "Gibraltar Point – Trout Pond",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Pond",
+        "waterbody": "Trout Pond",
+        "access": "Access by Toronto Islands public trails where open; do not enter fragile dune or wetland areas.",
+        "description": "Distinct sheltered island pond at Gibraltar Point; its existence is documented by Toronto and TRCA. Coordinate is approximate.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/toronto-island-ferries/things-to-do-on-toronto-island/",
+          "https://trca.ca/conservation/infrastructure-projects/gibraltar-point-erosion-control-project/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3935,
+          43.6138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-46",
+        "name": "Rouge Marsh – Coastal Wetland",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Wetland",
+        "waterbody": "Rouge Marsh",
+        "access": "CLOSED to public access during Rouge Beach and Marsh improvements; habitat reference only, not a viewing destination.",
+        "description": "Parks Canada identifies Rouge Marsh as Toronto’s largest remaining wetland; this point is for habitat screening only during closure.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://parks.canada.ca/pn-np/on/rouge/activ/sentiers-trails/marsh",
+          "https://parks.canada.ca/pn-np/on/rouge/visit/infrastructure/plage-beach"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10",
+        "public_access_status": "closed - habitat reference only"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.118944,
+          43.794111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-47",
+        "name": "Beare Wetlands – Rouge Park",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Wetland",
+        "waterbody": "Beare Wetlands",
+        "access": "Use only open Cedar Trail segments; Zoo Road Day Use Area is closed; check Parks Canada notices.",
+        "description": "Parks Canada describes Beare Wetlands as a wetland habitat along Cedar Trail and Beare Wetlands Loop.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://parks.canada.ca/pn-np/on/rouge/activ/sentiers-trails/cedar",
+          "https://parks.canada.ca/pn-np/on/rouge/activ/sentiers-trails"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10",
+        "public_access_status": "partial access restrictions - check current Parks Canada notices"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.166639,
+          43.822472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-48",
+        "name": "Glen Rouge – Rouge River",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "River/creek",
+        "waterbody": "Rouge River",
+        "access": "Use open riverside park trails near the Glen Rouge area, respecting closures and river safety.",
+        "description": "Toronto segment of Rouge River through Rouge National Urban Park, providing river and riparian habitat.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/W511568925",
+          "https://parks.canada.ca/pn-np/on/rouge/activ/sentiers-trails"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.14001,
+          43.80599
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-49",
+        "name": "Colonel Danforth Park – Highland Creek",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "River/creek",
+        "waterbody": "Highland Creek",
+        "access": "Observe the creek from public Colonel Danforth Park trails.",
+        "description": "Highland Creek corridor and associated naturalized green space in southeastern Scarborough.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://mapcarta.com/W551320362",
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.17713,
+          43.77951
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-50",
+        "name": "Cedarbrook Park – West Highland Creek",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "River/creek",
+        "waterbody": "West Highland Creek",
+        "access": "Use Cedarbrook Park’s public trails and maintain a safe distance from the creek.",
+        "description": "West Highland Creek flows through Cedarbrook Park; a separate urban aquatic-corridor screening location. Coordinate is approximate.",
+        "evidence": "Site and aquatic setting identified by referenced source(s); duck occurrence at this coordinate is not guaranteed.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://en.wikipedia.org/wiki/West_Highland_Creek",
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/"
+        ],
+        "record_type": "curated aquatic-habitat or potential waterfowl-viewing site",
+        "point_precision": "representative / approximate, not GPS-surveyed",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.23,
+          43.755
+        ]
+      }
+    }
   ]
 }
