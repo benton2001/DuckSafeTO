@@ -2,8 +2,8 @@
   "type": "FeatureCollection",
   "name": "DuckSafe Toronto Duck-Viewing Sites",
   "metadata": {
-    "description": "Fifty curated aquatic-habitat and potential duck/waterfowl-viewing locations within the City of Toronto, Ontario, for DuckSafe Toronto. Contains the 18 earlier Toronto sites and 32 additional distinct sites.",
-    "site_count": 50,
+    "description": "100 distinct curated Toronto named aquatic sites, public waterside parks, and potential waterfowl-viewing screening points. Original Toronto 50 retained; 50 extra candidate sites added. These are not 100 verified duck sightings or surveyed habitats.",
+    "site_count": 100,
     "municipalities": [
       "Toronto"
     ],
@@ -23,15 +23,18 @@
       "Lagoon/embayment"
     ],
     "last_verified": "2026-11-14 (original 18); additional locations researched 2026-12-10",
-    "coordinate_reference_system": "WGS 84 (longitude, latitude; EPSG:4326)",
-    "coordinate_note": "Longitude, latitude WGS 84. Coordinates indicate representative water features, paths, access areas or site centroids; several new points are approximate. Not survey-grade. Boundaries and municipal placement were inferred from identified Toronto sites, not individually validated against an official city polygon.",
-    "selection_note": "Sites are named public parks, distinct ponds, wetlands or waterside viewing locations selected for their aquatic setting and potential waterfowl relevance. Most entries do not have location-specific verified duck sightings. These points must not be treated as species observation records, confirmed nesting locations, habitat quality ratings or duck population counts.",
+    "coordinate_reference_system": "WGS84 (EPSG:4326); GeoJSON [longitude, latitude]",
+    "coordinate_note": "Representative approximate coordinates, not survey-grade. The new 50 names/coordinates have not been checked individually against the authoritative Toronto municipal polygon; screen within GTA bounding envelope only, NOT formal boundary validation.",
+    "selection_note": "All records refer to places selected as Toronto public aquatic settings; new points include urban waterfront access that may be poor duck habitat. Treat as candidate site locations, NOT confirmed sightings, population records, breeding habitats, or duck crossing hotspots.",
     "district_note": "For Toronto, district records the six pre-amalgamation municipalities. Toronto and North York were cities immediately before amalgamation, although the six are often informally called boroughs.",
     "responsible_viewing_note": "Stay on signed paths and platforms, obey seasonal closures, keep dogs leashed where required, do not feed wildlife and do not approach nests.",
     "geojson_use": "Load with fetch(), parse as JSON, and pass the FeatureCollection to L.geoJSON().",
     "last_updated": "2026-12-10",
     "site_access_note": "Rouge Marsh/Beach public trails are closed for restoration as of December 2026; point retained strictly as habitat reference. Beare Wetlands has some access restrictions. Always consult latest Parks Canada park alerts and local signs.",
-    "curation_note": "Different named ponds or park sections can occur near each other and are separate mapped environments. Hosting 50 curated points does not establish 50 distinct duck populations or officially surveyed habitat areas."
+    "curation_note": "Different named ponds or park sections can occur near each other and are separate mapped environments. Hosting 50 curated points does not establish 50 distinct duck populations or officially surveyed habitat areas.",
+    "verification_note": "Before submission verify all points against official City of Toronto boundary, City topographic waterbody/river polygons, base imagery and observed duck records. This dataset is a curated educational draft.",
+    "access_note": "Observe all closures. Rouge Marsh remains flagged as closed in original 50. New Lower Don River trail locations may be affected by closures until late winter 2027. Phased access may affect Biidaasige Park and construction sites.",
+    "source_attribution": "City of Toronto Open Data and parks, Toronto and Region Conservation Authority, Waterfront Toronto, and other per-feature source URLs. Original 50 feature sources preserved."
   },
   "features": [
     {
@@ -1415,6 +1418,1506 @@
         "coordinates": [
           -79.23,
           43.755
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-051",
+        "name": "Marie Curtis Park – Etobicoke Creek Mouth",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Etobicoke Creek",
+        "access": "Public park riverside paths and east beach; avoid crossing into Mississauga.",
+        "description": "Named Toronto river/creek setting associated with Etobicoke Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/beaches/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5443,
+          43.587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-052",
+        "name": "Etobicoke Valley Park – Etobicoke Creek",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Etobicoke Creek",
+        "access": "Use the Toronto-side public creek trail; municipal border follows the watercourse in places.",
+        "description": "Named Toronto river/creek setting associated with Etobicoke Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5499,
+          43.6087
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-053",
+        "name": "Long Branch Park – Lake Ontario",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Public waterfront park paths, where open.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://open.toronto.ca/dataset/parks/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.539,
+          43.5925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-054",
+        "name": "Cliff Lumsdon Park – Lake Ontario",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Public waterfront paths; lake conditions and bird activity vary.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/beaches/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.527,
+          43.5943
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-055",
+        "name": "Amos Waites Park – Shoreline",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Public park paths and waterfront viewing areas.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://trca.ca/conservation/watershed-management/lake-ontario-waterfront/features/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5004,
+          43.6135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-056",
+        "name": "Mimico Waterfront Park – Boardwalk",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Public boardwalk and restored shoreline; stay on designated paths.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://trca.ca/conservation/watershed-management/lake-ontario-waterfront/features/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5052,
+          43.609
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-057",
+        "name": "Humber Bay Shores Park – Lakefront",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Public waterfront trail.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://trca.ca/conservation/watershed-management/lake-ontario-waterfront/features/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4844,
+          43.6225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-058",
+        "name": "Humber River Mouth – Waterfront Trail Bridge",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "River/creek",
+        "waterbody": "Humber River mouth",
+        "access": "Use public Humber Bay Arch Bridge and waterfront trail viewpoints.",
+        "description": "Named Toronto river/creek setting associated with Humber River mouth; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://trca.ca/conservation/watershed-management/lake-ontario-waterfront/features/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4735,
+          43.6309
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-059",
+        "name": "Kings Mill Park – Humber River",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Humber River",
+        "access": "Use public riverside park trails.",
+        "description": "Named Toronto river/creek setting associated with Humber River; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4951,
+          43.6483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-060",
+        "name": "Home Smith Park – Humber River",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Humber River",
+        "access": "Public riverside paths, outside sensitive shoreline habitat.",
+        "description": "Named Toronto river/creek setting associated with Humber River; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5061,
+          43.6648
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-061",
+        "name": "West Deane Park – Mimico Creek",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Mimico Creek",
+        "access": "Use marked valley and park paths.",
+        "description": "Named Toronto river/creek setting associated with Mimico Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://open.toronto.ca/dataset/parks/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5643,
+          43.6572
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-062",
+        "name": "Tom Riley Park – Mimico Creek",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Mimico Creek",
+        "access": "Public creek-side park trail.",
+        "description": "Named Toronto river/creek setting associated with Mimico Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://open.toronto.ca/dataset/parks/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.536,
+          43.6494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-063",
+        "name": "Mimico Creek Trail – Bloor Street Area",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Mimico Creek",
+        "access": "Observe creek corridor from designated crossings and public trail.",
+        "description": "Named Toronto river/creek setting associated with Mimico Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.534,
+          43.6427
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-064",
+        "name": "Humber River – Old Mill Bridge",
+        "municipality": "Toronto",
+        "district": "Etobicoke",
+        "habitat": "River/creek",
+        "waterbody": "Humber River",
+        "access": "Use public bridge or Humber River park trail; do not enter the river.",
+        "description": "Named Toronto river/creek setting associated with Humber River; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4921,
+          43.6513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-065",
+        "name": "Chapman Valley Park – Humber Valley",
+        "municipality": "Toronto",
+        "district": "York",
+        "habitat": "River/creek",
+        "waterbody": "Humber River tributary corridor",
+        "access": "Use public park trails; the exact stream edge requires field verification.",
+        "description": "Named Toronto river/creek setting associated with Humber River tributary corridor; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://open.toronto.ca/dataset/parks/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5078,
+          43.6814
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-066",
+        "name": "Downsview Dells Park – Black Creek",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "Black Creek",
+        "access": "Use public ravine park paths; high water levels may limit access.",
+        "description": "Named Toronto river/creek setting associated with Black Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=468&title=Downsview-Dells-Park"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4966,
+          43.7362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-067",
+        "name": "Black Creek Parkland – Creek Corridor",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "Black Creek",
+        "access": "Public open-space corridors; path access must be checked locally.",
+        "description": "Named Toronto river/creek setting associated with Black Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://open.toronto.ca/dataset/parks/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5181,
+          43.751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-068",
+        "name": "Northwood Park – Black Creek Corridor",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "Black Creek",
+        "access": "Potential riparian viewing area; public path/creek alignment requires field review.",
+        "description": "Named Toronto river/creek setting associated with Black Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://open.toronto.ca/dataset/parks/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.511,
+          43.7579
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-069",
+        "name": "Derrydowns Park – Black Creek Corridor",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "Black Creek",
+        "access": "Use park trails, where available; verify precise creek-side access.",
+        "description": "Named Toronto river/creek setting associated with Black Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://open.toronto.ca/dataset/parks/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5152,
+          43.7623
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-070",
+        "name": "Downsview Park – The Pond",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "Pond",
+        "waterbody": "Downsview Park pond",
+        "access": "Use park paths overlooking the constructed pond; wildlife varies.",
+        "description": "Named Toronto pond setting associated with Downsview Park pond; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://downsviewpark.ca/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.485,
+          43.7421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-071",
+        "name": "Edwards Gardens – Wilket Creek",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "Wilket Creek",
+        "access": "Use public garden and valley paths.",
+        "description": "Named Toronto river/creek setting associated with Wilket Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/gardens-and-horticulture/public-gardens/feature-garden-parks/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3578,
+          43.7339
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-072",
+        "name": "Wilket Creek Park – Creek Valley",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "Wilket Creek",
+        "access": "Use signed Wilket Creek trail sections; flood-prone areas may be closed.",
+        "description": "Named Toronto river/creek setting associated with Wilket Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3661,
+          43.7194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-073",
+        "name": "Banbury Park – Wilket Creek",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "Wilket Creek",
+        "access": "Use designated creek-side park trails.",
+        "description": "Named Toronto river/creek setting associated with Wilket Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=2113&title=Banbury-Park"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3549,
+          43.7469
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-074",
+        "name": "Brookbanks Park – Deerlick Creek",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "Deerlick Creek",
+        "access": "Public ravine trails; respect steep stream banks.",
+        "description": "Named Toronto river/creek setting associated with Deerlick Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=2178&title=Brookbanks-Park"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3287,
+          43.7556
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-075",
+        "name": "Betty Sutherland Trail – East Don River",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "East Don River",
+        "access": "Use public trail alongside the East Don River.",
+        "description": "Named Toronto river/creek setting associated with East Don River; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=2276&title=Betty-Sutherland-Trail-Park"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.36,
+          43.7718
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-076",
+        "name": "East Don Parkland – North River Corridor",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "East Don River",
+        "access": "Use East Don public trail sections, subject to temporary closures.",
+        "description": "Named Toronto river/creek setting associated with East Don River; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3563,
+          43.7842
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-077",
+        "name": "Bestview Park – East Don River",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "East Don River",
+        "access": "Public park paths near East Don greenbelt; precise river viewing point approximate.",
+        "description": "Named Toronto river/creek setting associated with East Don River; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=521&title=Bestview-Park"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3811,
+          43.8072
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-078",
+        "name": "Duncan Creek Park – Stream Corridor",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "Duncan Creek",
+        "access": "Public trail corridors; inspect municipal and stream mapping.",
+        "description": "Named Toronto river/creek setting associated with Duncan Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3709,
+          43.7917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-079",
+        "name": "Moccasin Trail Park – Don River Valley",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "East Don River",
+        "access": "Use established park ravine trail; check path connections.",
+        "description": "Named Toronto river/creek setting associated with East Don River; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3207,
+          43.734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-080",
+        "name": "Wigmore Park – East Don Corridor",
+        "municipality": "Toronto",
+        "district": "North York",
+        "habitat": "River/creek",
+        "waterbody": "East Don River",
+        "access": "Public park/trail, not a confirmed duck sighting location.",
+        "description": "Named Toronto river/creek setting associated with East Don River; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/services-payments/streets-parking-transportation/cycling-in-toronto/cycling-infrastructure-definitions/eastdontrail/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3155,
+          43.7291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-081",
+        "name": "Spadina Quay Wetland – Harbourfront",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Wetland",
+        "waterbody": "Spadina Quay Wetland",
+        "access": "Observe constructed wetland from surrounding public boardwalks.",
+        "description": "Named Toronto wetland setting associated with Spadina Quay Wetland; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3938,
+          43.6345
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-082",
+        "name": "Trillium Park – Lake Ontario Shoreline",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Public lakefront paths, subject to adjacent construction restrictions.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.411,
+          43.6268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-083",
+        "name": "Coronation Park – Lake Ontario Shoreline",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Use public park and waterfront trail.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4082,
+          43.6314
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-084",
+        "name": "Toronto Music Garden – Harbour Shoreline",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lake shoreline",
+        "waterbody": "Toronto Harbour",
+        "access": "Public harbourfront promenade near the garden.",
+        "description": "Named Toronto lake shoreline setting associated with Toronto Harbour; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.393,
+          43.6373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-085",
+        "name": "HTO Park – Toronto Inner Harbour",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lagoon/embayment",
+        "waterbody": "Toronto Inner Harbour",
+        "access": "Public urban waterfront; habitat quality is not inferred from presence of water.",
+        "description": "Named Toronto lagoon/embayment setting associated with Toronto Inner Harbour; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3904,
+          43.6388
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-086",
+        "name": "Sugar Beach – Toronto Inner Harbour",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lagoon/embayment",
+        "waterbody": "Toronto Inner Harbour",
+        "access": "Public waterfront plaza; waterfowl sightings are unverified.",
+        "description": "Named Toronto lagoon/embayment setting associated with Toronto Inner Harbour; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3699,
+          43.6393
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-087",
+        "name": "Corktown Common – Lower Don Floodplain",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Wetland",
+        "waterbody": "Lower Don floodplain",
+        "access": "Use park paths; do not enter planted stormwater or restoration features.",
+        "description": "Named Toronto wetland setting associated with Lower Don floodplain; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/city-government/planning-development/construction-new-facilities/improvements-expansion-redevelopment/lower-don-trail/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3539,
+          43.6527
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-088",
+        "name": "Biidaasige Park – Don Greenway Wetland",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Wetland",
+        "waterbody": "Don Greenway",
+        "access": "Follow open wetland trail and overlook; check phased access.",
+        "description": "Named Toronto wetland setting associated with Don Greenway; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.waterfrontoronto.ca/our-projects/biidaasige-park"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3479,
+          43.6452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-089",
+        "name": "Biidaasige Park – New Don River Channel",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "River/creek",
+        "waterbody": "Don River restored channel",
+        "access": "Use designated new river walkways; avoid restricted construction sections.",
+        "description": "Named Toronto river/creek setting associated with Don River restored channel; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.waterfrontoronto.ca/our-projects/biidaasige-park"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3531,
+          43.6465
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-090",
+        "name": "Keating Channel – Don River Outlet",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lagoon/embayment",
+        "waterbody": "Keating Channel",
+        "access": "Observe channel from open public waterfront areas; construction may restrict access.",
+        "description": "Named Toronto lagoon/embayment setting associated with Keating Channel; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.waterfrontoronto.ca/our-projects/biidaasige-park"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3537,
+          43.645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-091",
+        "name": "Don River – Riverdale Crossing",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "River/creek",
+        "waterbody": "Don River",
+        "access": "Riverdale Park trail access subject to Lower Don trail closures.",
+        "description": "Named Toronto river/creek setting associated with Don River; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/city-government/planning-development/construction-new-facilities/improvements-expansion-redevelopment/lower-don-trail/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3524,
+          43.6681
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-092",
+        "name": "Don River – Pottery Road Crossing",
+        "municipality": "Toronto",
+        "district": "East York",
+        "habitat": "River/creek",
+        "waterbody": "Don River",
+        "access": "Use permitted trails/roadside viewpoints; exercise road safety.",
+        "description": "Named Toronto river/creek setting associated with Don River; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3591,
+          43.6895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-093",
+        "name": "Woodbine Beach – Lake Ontario",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Use public beach boardwalk; do not approach resting waterfowl.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/beaches/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3087,
+          43.6596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-094",
+        "name": "Kew-Balmy Beach – Lake Ontario",
+        "municipality": "Toronto",
+        "district": "Toronto",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Public lakefront beach and boardwalk.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/beaches/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.2888,
+          43.6651
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-095",
+        "name": "Rosetta McClain Gardens – Lake Ontario Overlook",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Clifftop viewpoint only; do not descend unstable bluffs.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/scarborough-bluffs/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.2684,
+          43.7016
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-096",
+        "name": "Sylvan Park – Scarborough Bluffs Shoreline",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Clifftop park overlook; no assumption of safe shoreline access.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/scarborough-bluffs/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.204,
+          43.7314
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-097",
+        "name": "Guild Park – Lake Ontario Lookout",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "Lake shoreline",
+        "waterbody": "Lake Ontario",
+        "access": "Use signed bluffs-area public trails; do not approach cliff edges.",
+        "description": "Named Toronto lake shoreline setting associated with Lake Ontario; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/scarborough-bluffs/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.1658,
+          43.7472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-098",
+        "name": "Thomson Memorial Park – West Highland Creek",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "River/creek",
+        "waterbody": "West Highland Creek",
+        "access": "Use public park pathways near creek corridor.",
+        "description": "Named Toronto river/creek setting associated with West Highland Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.2584,
+          43.7603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-099",
+        "name": "Birkdale Ravine – West Highland Creek",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "River/creek",
+        "waterbody": "West Highland Creek",
+        "access": "Public ravine trails; check bridge and trail maintenance notices.",
+        "description": "Named Toronto river/creek setting associated with West Highland Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.2698,
+          43.7684
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TOR-100",
+        "name": "Botany Hill Park – Highland Creek",
+        "municipality": "Toronto",
+        "district": "Scarborough",
+        "habitat": "River/creek",
+        "waterbody": "Highland Creek",
+        "access": "Use public ravine trail; representative creek-corridor marker.",
+        "description": "Named Toronto river/creek setting associated with Highland Creek; included as a candidate duck-related aquatic environment for urban pressure screening, not a documented duck sighting.",
+        "evidence": "The cited public resource supports the named park, trail, or general waterfront/river setting. Precise coordinate and duck occurrence at this location have not been independently field-verified.",
+        "original_assignment_1": false,
+        "source_urls": [
+          "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/trails/"
+        ],
+        "record_type": "curated potential aquatic-habitat / waterfowl-viewing screening point",
+        "duck_sighting_verified": false,
+        "verification_status": "Candidate site, map placement approximate; verify against Toronto municipal boundary, aerial imagery, waterbodies and duck observation data before final submission.",
+        "point_precision": "Approximate representative coordinate (not surveyed or navigational)",
+        "date_added": "2026-12-10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.2178,
+          43.7833
         ]
       }
     }
