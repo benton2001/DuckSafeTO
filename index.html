@@ -1,379 +1,2730 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DuckSafe Toronto explores housing-location access to duck-viewing areas alongside environmental screening considerations.">
-  <title>DuckSafeTO | Live Near Ducks, Protect Their Habitat</title>
-  <!-- CODG136: Leaflet mapping framework and Turf.js spatial analysis loaded from CDNs. -->
+  <meta name="description" content="NestTO compares duck-viewing accessibility and mapped habitat sensitivity across Toronto locations, with a separate development footprint tool.">
+  <title>NestTO | Find your nest. Protect theirs.</title>
+
+  
+<!-- Leaflet draws the map, Turf calculates geometry, and Alpine powers the model guide. -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.5/dist/cdn.min.js"></script>
+
+  <script>
+    
+    document.addEventListener("alpine:init", () => {
+      Alpine.data("nesttoMethodology", () => ({
+        topic: "access",
+        exampleDistance: 1000,
+        exampleSites: [500, 800, 1200, 1800, 2500],
+        weights: [0.50, 0.20, 0.15, 0.10, 0.05],
+        exampleWaterMetres: 300,
+        get exampleScore() {
+          return Math.round(100 * this.exampleSites.reduce(
+            (sum, metres, i) => sum + this.weights[i] *
+              Math.exp(-metres / Number(this.exampleDistance)), 0
+          ));
+        },
+        get exampleWatersideScore() {
+          return Math.round(100 * Math.exp(-this.exampleWaterMetres /
+            Number(this.exampleDistance)));
+        },
+        get exampleShorelineFactor() {
+          const d = Number(this.exampleWaterMetres);
+          return d <= 0 ? 0 : d < 30 ? 0.3 * d / 30 :
+            d < 120 ? 0.3 + 0.7 * (d - 30) / 90 : 1;
+        },
+        get exampleWatersidePoints() {
+          return (this.exampleWatersideScore * .10 * this.exampleShorelineFactor).toFixed(1);
+        },
+        get exampleAccessPoints() {
+          return (this.exampleScore * .40 + Number(this.exampleWatersidePoints)).toFixed(1);
+        }
+      }));
+    });
+  </script>
+
   <style>
-    /* CODG136: Responsive layout, thematic cartography, and accessible controls. */
-    :root{--ink:#20382f;--muted:#64796c;--forest:#123d31;--green:#247553;--cream:#f7f9f4;--line:#dfe9df;--lake:#4fadc7;--gold:#d6a34b;--hazard:#d9634c}
-    *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e5bd65;outline-offset:2px}
-    header{height:83px;padding:12px 24px;background:var(--forest);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:15px}
-    header h1{font-size:24px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.6px}header p{margin:5px 0 0;color:#c6ddd2;font-size:12px}.heading{display:flex;align-items:center;gap:13px}.duck-emoji{font-size:32px}.tagline{border:1px solid #608777;border-radius:30px;padding:6px 12px;font-size:11px;color:#d7ecdf;white-space:nowrap}
-    .shell{display:grid;grid-template-columns:382px minmax(0,1fr);height:calc(100vh - 83px)}aside{overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:20px 19px 26px;z-index:450}#map{height:100%;width:100%;background:#e5efea}.map-wrap{position:relative;min-height:0}
-    .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#eef3ef;border-radius:12px;padding:4px;gap:4px;margin-bottom:19px}.tab{border:0;background:transparent;border-radius:9px;padding:10px 6px;font-size:12px;font-weight:750;color:#557263}.tab.active{background:#fff;color:var(--green);box-shadow:0 1px 5px #183d2d21}.panel{display:none}.panel.active{display:block}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:850;color:#528469}.panel h2{font-size:23px;line-height:1.18;letter-spacing:-.65px;margin:6px 0 8px}.sub{font-size:13px;color:var(--muted);margin:0 0 15px}.section{font-size:12px;font-weight:800;margin:19px 0 8px}.field{margin:13px 0}.field label{font-weight:750;display:block;font-size:12px;margin-bottom:6px}select{width:100%;border:1px solid #b9cbbd;background:#fff;border-radius:8px;padding:10px;color:var(--ink)}.buttons{display:flex;gap:8px;margin:12px 0}.btn{border:1px solid var(--green);border-radius:9px;background:var(--green);color:#fff;padding:10px 12px;font-weight:750;flex:1}.btn.secondary{background:#fff;color:var(--green);border-color:#b7d0c0}.btn:hover{filter:brightness(.94)}.help{background:#eef6ee;border-left:3px solid #66a984;border-radius:7px;padding:11px 12px;color:#4e6b58;font-size:12px;margin:13px 0}.card{border:1px solid var(--line);border-radius:13px;background:#f9fbf8;padding:14px;margin:12px 0}.card h3{margin:0 0 7px;font-size:15px}.small{font-size:11px;color:var(--muted)}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.stat{border:1px solid #e0e9e0;border-radius:10px;background:#f2f7f1;padding:11px 8px}.stat b{display:block;font-size:22px;line-height:1.05}.stat span{display:block;color:#657a6b;font-size:10px;margin-top:6px}.metric{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0;font-size:12px}.metric strong{text-align:right;max-width:55%;overflow-wrap:anywhere}.metric:last-of-type{border-bottom:0}.heading-sm{font-weight:800;font-size:12px;margin:14px 0 4px}.callout{background:#fff4e9;border:1px solid #e6c4a8;color:#78472c;border-radius:10px;padding:11px;margin:12px 0;font-size:12px}.callout.ok{background:#edf8ef;border-color:#bedec7;color:#2c5d40}.callout strong{display:block;margin-bottom:3px}.warning{color:#9d4f29}.divider{border:0;border-top:1px solid var(--line);margin:17px 0}.layer-control{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid #edf2eb;font-size:12px;cursor:pointer}.layer-control input{margin-top:3px;accent-color:var(--green)}.swatch{display:inline-block;width:11px;height:11px;flex:none;border-radius:3px;margin-top:3px}.layer-control .info{flex:1}.layer-control .info b{display:block}.layer-control .info small{display:block;color:#728679}.links a{display:block;padding:5px 0;color:#276d59;font-size:12px}.loading{color:#777}.map-label{position:absolute;z-index:440;left:60px;top:14px;max-width:385px;right:72px;background:#fffffff2;padding:11px 14px;border:1px solid #e0e9de;border-radius:12px;box-shadow:0 3px 16px #24402d20;pointer-events:none}.map-label b{display:block;font-size:13px}.map-label span{display:block;color:#698074;font-size:11px;margin-top:2px}.legend{position:absolute;z-index:440;bottom:26px;right:14px;background:#fffffff2;border:1px solid #e0e9de;border-radius:12px;padding:10px 13px;font-size:11px;max-width:210px}.legend strong{font-size:12px}.legend-row{display:flex;gap:7px;align-items:center;margin-top:6px}.legend-row .swatch{margin:0}.site-dot{width:28px;height:28px;background:#deb45d;border:2px solid #fff;border-radius:50%;font-size:16px;box-shadow:0 1px 7px #0006;display:flex;align-items:center;justify-content:center}.list-button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center;background:#fff;border:1px solid #e0eae0;border-radius:8px;padding:9px;margin-top:7px;color:var(--ink)}.list-button:hover{background:#eef7ef}.bullet{font-size:11px;color:#6c8274}.leaflet-container{font:inherit}.leaflet-popup-content{font:12px/1.5 system-ui,sans-serif}.footer-note{margin-top:15px;font-size:10px;color:#6b8173}
-    @media(max-width:800px){.shell{grid-template-columns:325px minmax(0,1fr)}}@media(max-width:660px){header{height:73px;padding:10px 13px}header h1{font-size:21px}.tagline{display:none}.shell{display:flex;flex-direction:column;height:auto}.map-wrap{order:-1;height:55vh;min-height:370px}aside{overflow:visible;border:0;padding:16px}.map-label{right:54px;left:55px;top:10px;padding:9px}.legend{bottom:10px;right:7px}}
+    
+    :root {
+      --pine: #103d32;
+      --pine-dark: #092d25;
+      --leaf: #258260;
+      --leaf-soft: #eff7ef;
+      --ink: #203b32;
+      --muted: #64786d;
+      --line: #dfe9e0;
+      --paper: #fff;
+      --canvas: #f5f8f4;
+      --amber: #d5a143;
+      --water: #3598bd;
+      --coral: #d97653;
+      --violet: #7864c3;
+      --red: #cd4d43;
+      --shadow: 0 10px 30px rgba(19,55,39,.12);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { font: 14px/1.52 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: var(--canvas); color: var(--ink); }
+    button, select, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #e2bd74; outline-offset: 3px; }
+    a { color: #197355; }
+    [hidden] { display: none !important; }
+
+    
+    .masthead { height: 70px; min-height: 70px; padding: 8px 22px; display: flex; justify-content: space-between; align-items: center; gap: 15px; background: linear-gradient(105deg,var(--pine-dark),var(--pine) 66%,#25674e); border-bottom: 3px solid #d6ad57; color: white; }
+    .masthead .tabs { flex: 0 1 380px; min-width: 330px; margin: 0; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark { display: grid; place-items: center; flex: 0 0 44px; height: 44px; font-size: 27px; background: #ffffff19; border: 1px solid #ffffff36; border-radius: 15px; }
+    .brand h1 { margin: 0; font-size: 26px; font-weight: 810; line-height: 1.1; letter-spacing: -.8px; }
+    .brand h1 span { color: #efca7a; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: #d2e6da; white-space: nowrap; }
+
+    
+    .workspace { display: grid; grid-template-columns: 410px minmax(0,1fr); height: calc(100vh - 70px); min-height: 540px; }
+    .sidebar { padding: 20px 20px 28px; border-right: 1px solid var(--line); background: white; overflow-y: auto; z-index: 450; }
+    .map-stage { min-height: 0; min-width: 0; position: relative; background: #e9f0e9; }
+    #map { height: 100%; width: 100%; }
+
+    
+    .tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; background: #edf3ee; border-radius: 12px; padding: 4px; margin-bottom: 20px; }
+    .tab { border: 0; background: transparent; color: #597366; padding: 11px 5px; border-radius: 9px; font-weight: 780; font-size: 12px; }
+    .tab.active { color: #216a51; background: white; box-shadow: 0 2px 6px #192f211d; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .eyebrow { font-size: 10px; letter-spacing: 1.65px; font-weight: 850; color: #4d9270; }
+    h2 { margin: 6px 0 11px; font-size: 26px; line-height: 1.18; letter-spacing: -.6px; }
+    h3 { margin: 0 0 9px; font-size: 15px; }
+    .intro { color: var(--muted); font-size: 13px; margin: 0 0 17px; }
+    .small { font-size: 11px; color: var(--muted); }
+    .section-heading { margin: 19px 0 9px; font-size: 12px; font-weight: 850; }
+    .section-marker { margin: 19px 0 8px; color: #36765a; font-weight: 850; font-size: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 15px 0; }
+    .stat { min-width: 0; padding: 11px 9px; border: 1px solid #e0e9df; border-radius: 11px; background: linear-gradient(145deg,#f1f8f2,white); }
+    .stat b { display: block; font-size: 22px; line-height: 1.1; color: #1c6b4e; }
+    .stat span { display: block; font-size: 10px; color: #6b8072; margin-top: 6px; }
+    .field { margin: 13px 0; }
+    .field label { display: block; font-size: 12px; font-weight: 790; margin-bottom: 7px; }
+    select { background: #fff; color: var(--ink); width: 100%; border-radius: 8px; border: 1px solid #bfcec2; padding: 10px 11px; }
+    .actions { display: flex; gap: 8px; margin: 12px 0; }
+    .btn { flex: 1; border: 1px solid var(--leaf); border-radius: 9px; background: var(--leaf); color: white; font-size: 12px; font-weight: 800; padding: 11px 9px; }
+    .btn.secondary { background: white; border-color: #bdd3c6; color: #276e52; }
+    .btn.violet { background: #7461b3; border-color: #7461b3; }
+    .btn:hover { filter: brightness(.96); }
+    .btn:disabled { opacity: .48; cursor: not-allowed; }
+    .hint { display: flex; gap: 10px; padding: 12px; border-left: 3px solid #6aaf88; border-radius: 9px; background: var(--leaf-soft); color: #466a56; font-size: 12px; margin: 13px 0; }
+    .hint-icon { flex: 0 0 auto; }
+    .card { border: 1px solid #dfe9df; border-radius: 14px; background: #fafcf9; padding: 15px; margin: 14px 0; }
+    .card p { margin: 8px 0; }
+    .metric { border-bottom: 1px solid #e1eae1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 0; font-size: 12px; }
+    .metric span { min-width: 0; flex: 1; }
+    .metric strong { text-align: right; max-width: 53%; overflow-wrap: anywhere; }
+    .metric:last-of-type { border: 0; }
+    .report-explainer { padding: 11px; margin: 10px 0; border: 1px solid #d7e7db; border-radius: 10px; background: #eff8f1; color: #4d695a; font-size: 11px; }
+    .finding { margin: 12px 0; border-radius: 10px; border: 1px solid #e8c5b0; border-left: 4px solid var(--coral); background: #fff5ee; color: #75472b; padding: 12px; font-size: 12px; }
+    .finding strong { display: block; margin-bottom: 5px; }
+    .finding.good { border-color: #cae2d0; border-left-color: #6bad87; color: #345d44; background: #edf8f0; }
+
+    
+    .habitat-indicator { padding: 14px; margin: 14px 0; border-radius: 12px; border: 1px solid; border-left-width: 5px; }
+    .habitat-indicator h4 { font-size: 16px; line-height: 1.25; margin: 5px 0 6px; }
+    .habitat-indicator p { margin: 6px 0; font-size: 12px; }
+    .habitat-indicator .indicator-kicker { font-size: 10px; font-weight: 850; letter-spacing: 1.15px; }
+    .habitat-indicator.positive { color: #1c613d; background: #f0f8f0; border-color: #acd0b7; }
+    .habitat-indicator.caution { color: #80501e; background: #fff6e9; border-color: #e5c58e; }
+    .habitat-indicator.mixed { color: #5c5746; background: #f9f7ef; border-color: #d7d1b5; }
+    .habitat-indicator.avoid { color: #922f30; background: #fff0ef; border-color: #dcaca9; }
+    .habitat-indicator.unknown { color: #526672; background: #f1f5f7; border-color: #c3d3de; }
+    .habitat-indicator.far { color: #445a72; background: #edf3fa; border-color: #b6c9df; }
+
+    
+    .home-summary {
+      margin: 13px 0 16px; padding: 16px;
+      border-radius: 14px; background: #f4f9f4;
+      border: 1px solid #cce0cf; border-left: 5px solid #4b9874;
+      color: #264d3a;
+    }
+    .home-summary.empty { background: #f5f8f5; border-color: #dce6dd; border-left-color: #a9c1b0; }
+    .home-summary.positive { background: #edf8f0; border-color: #b5d8be; border-left-color: #2e9862; }
+    .home-summary.caution { background: #fff7ec; border-color: #e6d1a8; border-left-color: #dca651; color: #6d4a24; }
+    .home-summary.mixed { background: #f9f8f2; border-color: #dedac7; border-left-color: #969078; color: #575340; }
+    .home-summary.avoid { background: #fff1ef; border-color: #e7b9b1; border-left-color: #c9584d; color: #8e3b35; }
+    .home-summary.far { background: #f0f5fb; border-color: #c4d6e6; border-left-color: #568cbe; color: #3d5a76; }
+    .home-summary.unknown { background: #f4f6f8; border-color: #d5dfe5; border-left-color: #8297a5; color: #495e6c; }
+    .overview-eyebrow { font-size: 10px; font-weight: 850; letter-spacing: 1.25px; opacity: .85; }
+    .home-summary h3 { margin: 7px 0 5px; font-size: 18px; line-height: 1.25; color: inherit; }
+    .home-summary p { font-size: 12px; line-height: 1.45; margin: 5px 0 0; }
+    .overview-meta { font-size: 10px !important; opacity: .82; }
+    .overview-numbers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin: 12px 0 3px; }
+    .overview-number { background: #ffffffbf; border: 1px solid #ffffffbc; border-radius: 9px; min-width: 0; padding: 10px 8px; }
+    .overview-number b { font-size: 19px; line-height: 1.15; display: block; color: #215e49; overflow-wrap: anywhere; }
+    .overview-number span { font-size: 9.5px; line-height: 1.3; display: block; color: #5b7065; margin-top: 4px; }
+    
+    .overview-axes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .overview-axes span { background: #ffffffbf; border: 1px solid #ffffffbb; padding: 5px 8px;
+      border-radius: 8px; font-size: 10.5px; line-height: 1.4; }
+    .overview-axes b { font-weight: 800; }
+    .distance-note { margin: -4px 0 12px; font-size: 11px; color: var(--muted); line-height: 1.45; }
+    .leaflet-tooltip.map-distance-label { border: 1px solid #d7c8a0; border-radius: 6px; background: #fffdf7ee; color: #775421; box-shadow: 0 2px 7px #22332222; font: 700 11px/1.2 system-ui,sans-serif; padding: 4px 6px; pointer-events: none; }
+    .leaflet-tooltip.map-distance-label.area-a { border-color: #d97653; color: #a54e30; }
+    .leaflet-tooltip.map-distance-label.area-b { border-color: #7864c3; color: #6752ad; }
+    .leaflet-tooltip.map-distance-label.wetland-30 { border-color: #c65b58; color: #a34440; }
+    .overview-compare { padding: 10px; margin-top: 11px; background: #ffffffac; border: 1px solid #d6dfd9; border-radius: 9px; }
+    .overview-compare > b { display: block; margin-bottom: 5px; font-size: 12px; }
+    .overview-compare span { display: block; font-size: 10px; line-height: 1.4; }
+    .overview-compare-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 7px; margin: 7px 0; }
+    .overview-compare-grid > div { background: white; padding: 8px; border: 1px solid #e3e9e5; border-radius: 7px; }
+    .overview-compare-grid strong { display: block; font-size: 12px; }
+    .home-details { margin: 11px 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #fafcf9; }
+    .home-details > summary { cursor: pointer; font-size: 12px; font-weight: 800; padding: 12px 13px; color: #216b50; }
+    .home-details > summary:hover { background: #f0f7f1; border-radius: 10px; }
+    .home-details > summary .details-extra { font-size: 10px; font-weight: 450; color: #6a8071; display: block; padding-left: 13px; margin-top: 3px; }
+    .home-details .card { margin: 0 8px 8px; border-radius: 9px; padding: 12px; }
+    @media(max-width:440px) { .overview-numbers { gap: 5px; } .overview-number { padding: 8px 6px; } .overview-number b { font-size: 17px; } }
+
+    
+    .sweet-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin: 12px 0; }
+    .sweet-tile { background: white; border: 1px solid #dce7dd; padding: 12px; border-radius: 10px; }
+    
+    .score-breakdown { border: 1px solid #dce7dd; border-radius: 10px; padding: 11px 12px; background: #ffffff; margin: 13px 0; }
+    .score-breakdown h4 { margin: 0 0 6px; color: #245f4c; font-size: 12px; }
+    .score-breakdown .metric { margin: 0; padding: 6px 0; }
+    .score-breakdown .small { margin: 9px 0 0; }
+    .sweet-tile b { display: block; font-size: 23px; line-height: 1.15; color: #236b50; }
+    .sweet-tile span { display: block; font-size: 10.5px; line-height: 1.4; color: #63766b; margin-top: 4px; }
+    .method-stripe { display: flex; gap: 3px; margin: 10px 0 7px; }
+    .method-stripe i { flex: 1; display: block; border-radius: 3px; height: 9px; }
+    .method-stripe i:nth-child(1){background:#d46357}
+    .method-stripe i:nth-child(2){background:#e9a96e}
+    .method-stripe i:nth-child(3){background:#a4bf7f}
+    .method-stripe i:nth-child(4){background:#448c69}
+    .comparison-card { margin: 13px 0; border: 1px solid #d9e4df; border-radius: 12px; padding: 13px; background: #f7faf8; }
+    .comparison-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin: 12px 0; }
+    .comparison-home { background: #fff; border: 1px solid #dce6dd; border-top: 4px solid #d97653; border-radius: 10px; padding: 11px; min-width: 0; }
+    .comparison-home.b { border-top-color: #7864c3; }
+    .comparison-home b { display: block; font-size: 21px; color: #215c47; margin: 4px 0; }
+    .comparison-home small { font-size: 10px; color: #65766a; }
+    .comparison-home .mini-class { font-size: 11px; font-weight: 750; margin-top: 7px; }
+    .comparison-home .mini-class.avoid { color: #a34237; }
+    .comparison-home .mini-class.caution { color: #9a6b2c; }
+    .comparison-home .mini-class.mixed { color: #6b6548; }
+    .comparison-home .mini-class.positive { color: #278059; }
+    .comparison-home .mini-class.far { color: #486f93; }
+    .comparison-home .mini-class.unknown { color: #62717f; }
+    .home-comparison-hint { color: #626f67; font-size: 11px; }
+    @media(max-width:440px) { .sweet-summary, .comparison-grid { grid-template-columns: 1fr; } }
+    .finding.info { border-color: #cce0e9; border-left-color: var(--water); background: #f0f8fb; color: #376477; }
+    .warning { color: #9e5434; }
+    .item-button { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 10px; border: 1px solid #dfebe0; border-radius: 9px; background: white; color: var(--ink); margin: 6px 0; font-size: 12px; }
+    .item-button:hover { background: #edf7ee; }
+    .item-button b { white-space: nowrap; }
+    .pill { display: inline-block; background: #eaf2e9; color: #397457; font-weight: 800; padding: 3px 8px; border-radius: 15px; font-size: 10px; }
+    .bar { height: 11px; border-radius: 99px; background: #e2e9e1; overflow: hidden; margin: 8px 0 4px; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#dfb16c,#d75a50); min-width: 0; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin: 11px 0; }
+    .compare-tile { min-width: 0; border: 1px solid #dfe8df; background: white; padding: 12px; border-radius: 10px; }
+    .compare-tile.a { border-top: 4px solid var(--coral); }
+    .compare-tile.b { border-top: 4px solid var(--violet); }
+    .compare-tile b { font-size: 19px; display: block; }
+    .compare-tile small { font-size: 10px; color: var(--muted); }
+    .screening-summary { margin: 12px 0 16px; padding: 15px; border: 1px solid #cbded3; border-left: 5px solid #3c8b69; border-radius: 12px; background: #f1f8f2; }
+    .screening-summary.review { border-color: #e4cf9f; border-left-color: #d3a34d; background: #fff8ed; }
+    .screening-summary.high { border-color: #e5b9b0; border-left-color: #c9584d; background: #fff2ef; }
+    .screening-summary.unknown { border-color: #cbd7df; border-left-color: #8297a5; background: #f4f7f9; }
+    .screening-summary .eyebrow { color: inherit; opacity: .78; }
+    .screening-summary strong { display: block; margin: 5px 0; font-size: 23px; line-height: 1.2; color: #245e48; }
+    .screening-summary.review strong { color: #865a21; }
+    .screening-summary.high strong { color: #913c33; }
+    .screening-summary.unknown strong { color: #526672; }
+    .screening-summary p { margin: 4px 0 0; font-size: 11px; }
+    .screening-summary details { margin-top: 9px; font-size: 11px; }
+    .screening-summary summary { cursor: pointer; font-weight: 750; }
+    .screening-summary .metric { padding: 5px 0; font-size: 11px; }
+    .source-list a { display: block; font-size: 12px; padding: 7px 0; }
+    .layer-row { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid #e8eee9; cursor: pointer; font-size: 12px; }
+    .layer-row input { margin-top: 3px; accent-color: var(--leaf); }
+    .layer-text { flex: 1; }
+    .layer-text b { display: block; }
+    .layer-text small { display: block; color: #718577; margin-top: 2px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 12px; margin-top: 2px; }
+
+    
+    .map-label { position: absolute; z-index: 440; top: 15px; left: 60px; right: 65px; max-width: 440px; background: rgba(255,255,255,.97); border: 1px solid #e0e9e0; border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); pointer-events: none; }
+    .map-label b { display: block; font-size: 13px; }
+    .map-label span { display: block; color: #698075; font-size: 11px; margin-top: 4px; }
+    .legend { position: absolute; z-index: 440; right: 14px; bottom: 24px; width: 218px; background: rgba(255,255,255,.97); box-shadow: 0 9px 24px #183c2c1e; border: 1px solid #e0e9e1; border-radius: 12px; padding: 11px 13px; font-size: 11px; }
+    .legend b { font-size: 12px; }
+    
+    .legend summary { cursor: pointer; font-size: 12px; font-weight: 850; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .legend summary::-webkit-details-marker { display: none; }
+    .legend summary::after { content: "▾"; color: #577b67; }
+    .legend[open] summary::after { content: "▴"; }
+    .legend-row { display: flex; gap: 8px; align-items: center; margin-top: 7px; }
+    .legend-row .swatch { margin-top: 0; }
+    .line-swatch { display: inline-block; flex-shrink: 0; width: 20px; height: 0; border-top: 3px solid; }
+    .line-swatch.blue { border-color: var(--water); border-top-style: dashed; }
+    .line-swatch.amber { border-color: var(--amber); }
+    .legend-mode { font-size: 10px; font-weight: 850; color: #5d7467; margin-top: 13px; }
+    .duck-pin { display: grid; place-items: center; height: 29px; width: 29px; background: #e0b35d; border: 2px solid white; border-radius: 50%; font-size: 16px; box-shadow: 0 2px 8px #18362980; }
+    .leaflet-container { font: inherit; }
+    .leaflet-popup-content { font: 12px/1.5 system-ui, sans-serif; }
+
+    [x-cloak] { display: none !important; }
+    .model-guide { padding: 14px; background: #f9fbf8; border: 1px solid var(--line);
+      border-radius: 14px; }
+    .model-guide-lead { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+    .model-guide-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      background: #eaf1e9; padding: 4px; border-radius: 11px; margin-bottom: 14px; }
+    .model-guide-tab { border: 0; border-radius: 8px; color: #587263; background: transparent;
+      font-size: 11px; font-weight: 800; line-height: 1.3; padding: 9px 5px; min-height: 41px; }
+    .model-guide-tab[aria-pressed="true"] { color: #14583e; background: white;
+      box-shadow: 0 1px 6px #153d311b; }
+    .model-guide-tab:hover { color: #164e3c; }
+    .model-guide-panel { min-height: 235px; }
+    .model-guide-panel h4 { font-size: 15px; margin: 0 0 7px; }
+    .model-guide-panel p { color: #516c5a; font-size: 12px; margin: 8px 0; }
+    .model-formula { text-align: center; background: #eef5ee; color: #194b39;
+      border-radius: 9px; padding: 11px 6px; margin: 12px 0; font-weight: 750;
+      font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .model-guide-example { background: white; border: 1px solid #dce9da;
+      border-radius: 10px; padding: 11px; margin: 11px 0; }
+    .model-guide-example label { display: block; font-size: 11px; font-weight: 750;
+      color: #37614b; margin-bottom: 6px; }
+    .model-guide-example select { width: 100%; border: 1px solid #c1d5c5;
+      border-radius: 7px; background: #fff; padding: 7px; color: var(--ink); }
+    .model-guide-result { display: grid; grid-template-columns: minmax(0,1fr) max-content;
+      align-items: baseline; gap: 10px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+    .model-guide-result strong { font-size: 20px; color: var(--pine); white-space: nowrap; text-align: right; }
+    .model-guide-footnote { border-top: 1px solid #dfeae0; padding-top: 10px;
+      margin-top: 12px; font-size: 11px !important; }
+    .model-ref { color: #167252; text-decoration: underline; text-underline-offset: 2px; }
+    .model-rules { margin: 10px 0; padding-left: 20px; font-size: 12px;
+      color: #516c5a; }
+    .model-rules li { margin-bottom: 7px; }
+
+    
+    .method-link { display: inline-flex; align-items: center; gap: 5px; border: 0;
+      background: #ffffffbf; color: #245e50; font-size: 11px; font-weight: 800;
+      padding: 7px 9px; margin-top: 10px; border-radius: 8px; text-align: left;
+      text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .method-card { scroll-margin-top: 12px; }
+    .method-card:focus { outline: 3px solid #e0bd65; outline-offset: 3px; }
+    
+    .duck-pin.selected { background: #f7ce74; border: 3px solid #fff; transform: scale(1.18);
+      box-shadow: 0 0 0 5px #1b755e, 0 0 0 9px #ffffffc7, 0 4px 12px #153e3380; }
+    .duck-selected-label { position: absolute; top: 38px; left: 50%; transform: translateX(-50%);
+      max-width: 200px; min-width: 110px; width: max-content; padding: 4px 7px;
+      border-radius: 6px; background: #153d31; color: white; border: 1px solid #e3c47f;
+      font: 700 10px/1.2 system-ui, sans-serif; text-align: center; white-space: normal;
+      box-shadow: 0 2px 8px #153e333b; pointer-events: none; }
+    
+    .home-letter { display: grid; place-items: center; width: 31px; height: 31px;
+      border: 3px solid white; border-radius: 50%; font-size: 15px; font-weight: 900;
+      color: white; box-shadow: 0 0 0 2px #2b5148, 0 3px 11px #132a2380; }
+    .home-letter.a { background: #d97653; } .home-letter.b { background: #7864c3; }
+    .comparison-home { display: block; width: 100%; text-align: left; color: var(--ink); font: inherit; cursor: pointer; }
+    .comparison-home:hover { background: #f0f8f1; }
+    .comparison-home .pill { background: #fbe9df; color: #8b4a32; }
+    .comparison-home.b .pill { background: #eee9fb; color: #51449b; }
+    .comparison-home .metric { font-size: 10.5px; }
+    .comparison-home .metric strong { max-width: 60%; }
+    .home-summary.is-comparison { border-left-color: #7864c3; background: #f8f8fc;
+      color: var(--ink); }
+    .home-summary.is-comparison .comparison-card { background: transparent; border: 0;
+      margin: 0; padding: 0; }
+    .home-summary.is-comparison .comparison-grid { margin: 10px 0; }
+    .home-summary.is-comparison .comparison-card h3 { font-size: 17px; }
+    
+    .legend-line { display: inline-block; width: 22px; border-top: 3px dashed; flex: 0 0 22px; }
+    .legend-line.review-30 { border-color: #c65b58; }
+    .legend-line.review-120 { border-color: #d59d3e; }
+    .legend-line.area-checked { border-color: #d97653; }
+
+    
+    @media(max-width:920px) { .workspace { grid-template-columns: 345px minmax(0,1fr); } }
+    @media(max-width:700px) {
+      .masthead { height: auto; min-height: 64px; padding: 7px 12px; flex-wrap: wrap; row-gap: 8px; }
+      .masthead .tabs { flex: 1 1 100%; min-width: 0; }
+      .brand h1 { font-size: 22px; }
+      .brand p { font-size: 11px; }
+      .brand-mark { flex-basis: 40px; height: 40px; font-size: 23px; }
+      .workspace { display: flex; flex-direction: column; height: auto; min-height: 0; }
+      .map-stage { order: -1; height: 55vh; min-height: 390px; }
+      .sidebar { padding: 17px; overflow: visible; }
+      .map-label { top: 10px; left: 56px; right: 11px; padding: 10px; }
+      .legend { right: 8px; bottom: 11px; max-width: 175px; padding: 9px; }
+    }
+    @media(max-width:360px) {
+      .model-guide-result { grid-template-columns: 1fr; gap: 2px; }
+      .model-guide-result strong { text-align: left; }
+    }
   </style>
 </head>
 <body>
-<header>
-  <div class="heading"><span class="duck-emoji" aria-hidden="true">🦆</span><div><h1>DuckSafe Toronto</h1><p>Live near ducks. Protect the places they depend on.</p></div></div>
-  <span class="tagline">CODG136 · Toronto only</span>
-</header>
-<div class="shell">
-  <aside>
-    <nav class="tabs" aria-label="Application views">
-      <button class="tab active" data-tab="explore">Explore ducks</button>
-      <button class="tab" data-tab="screen">Check a location</button>
-      <button class="tab" data-tab="sources">Map layers</button>
-    </nav>
-    <!-- Habitat exploration: existing duck-viewing locations are amenities, not verified nesting records. -->
-    <section class="panel active" id="explore">
-      <div class="eyebrow">01 / Nature access</div><h2>Where can you live near ducks?</h2>
-      <p class="sub">Explore curated duck-viewing sites around Toronto. Choose a place on the map to examine nature access and environmental considerations.</p>
-      <div class="stats"><div class="stat"><b id="site-count">—</b><span>Toronto viewing sites</span></div><div class="stat"><b id="esa-count">—</b><span>Mapped ESAs</span></div><div class="stat"><b id="outfall-count">—</b><span>Sewer outfalls</span></div></div>
-      <div class="field"><label for="site-menu">Find a duck-viewing location</label><select id="site-menu"><option value="">Loading sites…</option></select></div>
-      <div class="buttons"><button class="btn secondary" id="city-view">View Toronto</button><button class="btn" id="go-screen">Check a location →</button></div>
-      <div class="help">Click a duck marker to learn about that location, or choose <b>Check a location</b> to evaluate a hypothetical place to live.</div>
-      <div id="explore-output" class="card"><h3>Choose a duck-viewing site</h3><p class="small">Nearby sites are amenities, not a guarantee of duck sightings or public access.</p></div>
-    </section>
-    <!-- Housing workflow: users select a point, not a property parcel; no property boundary dataset required. -->
-    <section class="panel" id="screen">
-      <div class="eyebrow">02 / Housing & habitat</div><h2>Check a place to live</h2>
-      <p class="sub">Click any location inside Toronto to explore access to ducks alongside mapped environmental considerations. No parcel boundaries required.</p>
-      <div class="field"><label for="selection-mode">Selection method</label><select id="selection-mode"><option value="point">Single location (one click)</option><option value="footprint">Hypothetical building footprint (two clicks)</option></select></div>
-      <div class="field"><label for="duck-distance">Preferred straight-line distance to duck viewing</label><select id="duck-distance"><option value="500">Within 500 metres</option><option value="1000" selected>Within 1 kilometre</option><option value="2000">Within 2 kilometres</option></select></div>
-      <div class="field"><label for="environment-radius">Environmental screening distance</label><select id="environment-radius"><option value="100">100 metres</option><option value="250" selected>250 metres</option><option value="500">500 metres</option><option value="1000">1 kilometre</option></select></div>
-      <div class="help" id="map-instruction">Click the map once to select a hypothetical housing location inside Toronto.</div>
-      <div class="buttons"><button class="btn secondary" id="clear-site">Clear selection</button><button class="btn secondary" id="back-explore">Explore ducks</button></div>
-      <div id="screen-output" class="card"><h3>Ready to explore</h3><p class="small">Select a location to calculate duck-viewing proximity and check available environmental layers.</p></div>
-      <p class="footer-note">Proximity is measured as straight-line distance, not a walking route. This is an educational screening map, not a real-estate listing or development approval tool.</p>
-    </section>
-    <!-- Transparency: only successfully loaded layers can support conclusions. -->
-    <section class="panel" id="sources">
-      <div class="eyebrow">03 / Data & limitations</div><h2>Show map layers</h2><p class="sub">Control the map and check whether each GIS dataset loaded successfully.</p>
-      <div id="layer-options"></div><h3 class="section">Data status</h3><div id="data-status"></div>
-      <hr class="divider"><h3 class="section">Sources</h3>
-      <div class="links">
-        <a href="https://github.com/benton2001/DuckSafeTO" target="_blank" rel="noopener noreferrer">DuckSafeTO GitHub GeoJSON datasets</a>
-        <a href="https://services.arcgis.com/ue9rwulIoeLEI9bj/ArcGIS/rest/services/Toronto_City_Boundary/FeatureServer/1" target="_blank" rel="noopener noreferrer">City of Toronto municipal boundary GIS service</a>
-        <a href="https://gis.toronto.ca/arcgis/rest/services/cot_geospatial3/MapServer/16" target="_blank" rel="noopener noreferrer">City of Toronto waterbody GIS service</a>
+  
+<!-- The tabs share one map and keep their analyses in separate panels. -->
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🦆</div>
+      <div>
+        <h1>Nest<span>TO</span></h1>
+        <p>Find your nest. Protect theirs.</p>
       </div>
-      <div class="callout"><strong>What this map cannot establish</strong>Our curated points are potential viewing locations, not verified duck habitat. Sewer outfall proximity is not proof of pollution. Environmentally significant areas and ravine boundaries are not the complete set of development constraints. The map does not assess zoning, flood risk, ownership, housing availability, or regulatory setbacks.</div>
-    </section>
-  </aside>
-  <main class="map-wrap">
-    <div id="map" aria-label="Interactive map of Toronto duck-viewing sites and environmental constraints"></div>
-    <div class="map-label"><b id="map-head">Explore ducks across Toronto</b><span id="map-detail">Select a duck marker or switch to Check a location.</span></div>
-    <div class="legend"><strong>Map key</strong>
-      <div class="legend-row"><i class="swatch" style="background:#d6a34b"></i> Duck-viewing location</div>
-      <div class="legend-row"><i class="swatch" style="background:#388e6b"></i> Environmentally significant area</div>
-      <div class="legend-row"><i class="swatch" style="background:#98bd7d"></i> Ravine / natural feature</div>
-      <div class="legend-row"><i class="swatch" style="background:#4fadc7"></i> Waterbody (loaded near selections)</div>
-      <div class="legend-row"><i class="swatch" style="background:#a16a45"></i> Sewer outfall</div>
-      <div class="legend-row"><i class="swatch" style="background:#e67b4c"></i> Screening area / selected site</div>
     </div>
-  </main>
-</div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
-<script>
-"use strict";
-// ==============================================================
-// CODG136: Configure Leaflet, basemap, controls and map data.
-// ==============================================================
-const $ = id => document.getElementById(id);
-const map = L.map("map", { preferCanvas:true }).setView([43.70,-79.39], 11);
-const torontoBounds = L.latLngBounds([43.58,-79.65],[43.86,-79.11]);
-map.setMaxBounds(torontoBounds.pad(.14));
-L.tileLayer("https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_49kb_1_ebffc7d825c9729b8c1399d1",{
-  maxZoom:19, attribution:'&copy; OpenStreetMap contributors &copy; CARTO'
-}).addTo(map);
-L.control.scale({imperial:false}).addTo(map);
-const groups = {
-  boundary:L.featureGroup().addTo(map),
-  ducks:L.featureGroup().addTo(map),
-  esa:L.featureGroup().addTo(map),
-  ravines:L.featureGroup(),
-  outfalls:L.featureGroup(),
-  water:L.featureGroup().addTo(map),
-  selection:L.featureGroup().addTo(map),
-  highlight:L.featureGroup().addTo(map)
-};
-const settings = {
-  boundary:{label:"City of Toronto boundary",color:"#2b6b50",visible:true},
-  ducks:{label:"Duck-viewing locations",color:"#d6a34b",visible:true},
-  esa:{label:"Environmentally significant areas",color:"#388e6b",visible:true},
-  ravines:{label:"Ravines and natural features",color:"#98bd7d",visible:false},
-  outfalls:{label:"Sewer outfalls",color:"#a16a45",visible:false},
-  water:{label:"Nearby waterbodies (on demand)",color:"#4fadc7",visible:true}
-};
-const state = {tab:"explore",boundary:null,data:{ducks:null,esa:null,ravines:null,outfalls:null,water:null},status:{},siteList:[],selection:null,firstCorner:null,requestNumber:0,waterError:null};
-const fileNames = {
-  ducks:"Duck_Locations_Final.geojson",
-  esa:"Environmentally Significant Areas - 4326.geojson",
-  ravines:"Ravine and Natural Features.geojson",
-  outfalls:"Sewer Outfalls - 4326.geojson"
-};
-function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
-function nameOf(f){const p=f?.properties||{};return p.name||p.Name||p.NAME||p.Site_Name||p.site_name||p.LOCATION||p.LOCATION_NAME||p.ESA_NAME||p.AREA_NAME||p.WATERBODY_NAME||p.FEATURE_NAME||p.DESCRIPTION||"Unnamed location";}
-function firstPoint(f){return f?.geometry?.type==="Point"&&f.geometry.coordinates.length>=2&&f.geometry.coordinates.every(Number.isFinite);}
-function setStatus(key,message){state.status[key]=message;renderStatuses();}
-function renderStatuses(){
-  $("data-status").innerHTML=Object.keys(settings).map(key=>metric(settings[key].label,state.status[key]||"Not loaded")).join("");
-  document.querySelectorAll("[data-layer-state]").forEach(el=>el.textContent=state.status[el.dataset.layerState]||"Not loaded");
-  $("site-count").textContent=state.data.ducks?.length??"—";
-  $("esa-count").textContent=state.data.esa?.length??"—";
-  $("outfall-count").textContent=state.data.outfalls?.length??"—";
+    <nav class="tabs" aria-label="NestTO application modes">
+      <button class="tab active" data-mode="home" type="button">Find a Home</button>
+      <button class="tab" data-mode="protect" type="button">Protect Habitat</button>
+      <button class="tab" data-mode="data" type="button">Map &amp; Data</button>
+    </nav>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      
+<!-- Home selection and comparison. -->
+      <section class="panel active" id="panel-home">
+        <div class="eyebrow">01 / Find Your Nest</div>
+        <h2>Live near ducks.<br>Not on their habitat.</h2>
+
+        
+        <section class="home-summary empty" id="home-summary" aria-live="polite" aria-atomic="true">
+          <div class="overview-eyebrow">Your NestTO Assessment</div>
+          <h3>Select a location on the map</h3>
+          <p>You'll see a combined Sweet Spot Index based on established duck habitats, possible waterside duck activity and mapped environmental factors, plus wetland proximity here.</p>
+        </section>
+        <div class="field">
+          <label for="site-picker">Explore a duck-viewing location</label>
+          <select id="site-picker"><option value="">Loading locations...</option></select>
+        </div>
+        <div class="field">
+          <label for="home-preference">Preferred duck-viewing distance</label>
+          <select id="home-preference">
+            <option value="500">Within 500 metres</option>
+            <option value="1000" selected>Within 1 kilometre</option>
+            <option value="2000">Within 2 kilometres</option>
+          </select>
+        </div>
+        <p class="small">This distance weights both established duck habitats and possible waterside access; established duck habitats carry four times the maximum access weight.</p>
+        <div class="actions">
+          <button class="btn secondary" id="clear-home" type="button">Clear location</button>
+          <button class="btn secondary" id="view-toronto" type="button">View Toronto</button>
+        </div>
+        
+        <div class="actions">
+          <button class="btn violet" id="compare-home" type="button" disabled>Compare another home</button>
+          <button class="btn secondary" id="clear-home-compare" type="button" disabled>Clear comparison</button>
+        </div>
+        <p class="small" id="home-compare-instructions">Pick a first location. Then compare a second point if you want better duck access.</p>
+        <div class="card" id="site-profile" hidden></div>
+        
+        <details class="home-details" id="home-details" open>
+          <summary>View full GIS analysis <span class="details-extra">Five nearest established duck habitats, nature context &amp; methodology</span></summary>
+          <div class="card" id="home-report" aria-live="polite">
+            <h3>Where could your nest be?</h3>
+            <p class="small">Choose a location on the map to measure distance to the nearest waterbody and established duck habitat, and receive a preliminary duck-habitat compatibility indicator.</p>
+          </div>
+        </details>
+      </section>
+
+      
+<!-- Rectangular development footprints and mapped overlap. -->
+      <section class="panel" id="panel-protect">
+        <div class="eyebrow">02 / Protect Their Nest</div>
+        <h2>Build thoughtfully.<br>Leave room for nature.</h2>
+        <p class="intro">Select 2 points to draw a development footprint. NestTO checks direct overlap, distance to mapped wetlands, and 30 m / 120 m wetland-edge review zones.</p>
+        <p class="distance-note">The dotted outline is 120 m from your footprint. The separate 30 m and 120 m wetland rings start at mapped wetland edges.</p>
+        <div class="hint"><span class="hint-icon">🏗️</span><span id="protect-instructions">Click <b>two opposite corners</b> inside Toronto to draw <b>Proposal A</b>.</span></div>
+        <div class="actions">
+          <button class="btn secondary" id="redraw-a" type="button">Redraw A</button>
+          <button class="btn violet" id="draw-b" type="button" disabled>Compare with B</button>
+        </div>
+        <div class="actions">
+          <button class="btn secondary" id="clear-b" type="button" disabled>Clear B</button>
+          <button class="btn secondary" id="clear-protect" type="button">Clear all</button>
+        </div>
+        <div class="card" id="protect-report" aria-live="polite">
+          <h3>Habitat impact assessment</h3>
+          <p class="small">Draw Proposal A to measure overlap, distance from mapped wetland edges, and regulatory/ecological review zones.</p>
+        </div>
+        <p class="small">The 30 m ring illustrates wetland regulatory context and the 120 m ring is a potential waterfowl-nesting-habitat review area.</p>
+      </section>
+
+      
+<!-- Layer controls, data sources, and the scoring guide. -->
+      <section class="panel" id="panel-data">
+        <div class="eyebrow">03 / Evidence and Methods</div>
+        <h2>What the map knows.</h2>
+        <p class="intro">All seven geographic layers start enabled. Waterbodies and mapped wetlands load for the visible map area and refresh as you explore. Uncheck any layer to hide it without changing GIS analysis.</p>
+        <h3 class="section-heading">Visible layers</h3>
+        <div id="layer-controls"></div>
+        <h3 class="section-heading">Data status</h3>
+        <div class="card" id="source-status"></div>
+        
+        <div class="stats">
+          <div class="stat"><b id="count-ducks">—</b><span>Established Duck Habitats</span></div>
+          <div class="stat"><b id="count-esa">—</b><span>Mapped ESAs</span></div>
+          <div class="stat"><b id="count-outfalls">—</b><span>Sewer outfalls</span></div>
+        </div>
+        <hr class="divider">
+        <h3 class="section-heading">References</h3>
+        <div class="source-list">
+          <a href="https://github.com/benton2001/DuckSafeTO" target="_blank" rel="noopener noreferrer">DuckSafeTO repository · duck habitat and municipal GeoJSON</a>
+          <a href="https://services.arcgis.com/ue9rwulIoeLEI9bj/ArcGIS/rest/services/Toronto_City_Boundary/FeatureServer/1" target="_blank" rel="noopener noreferrer">City of Toronto municipal boundary · ArcGIS</a>
+          <a href="https://gis.toronto.ca/arcgis/rest/services/cot_geospatial3/MapServer/16" target="_blank" rel="noopener noreferrer">City of Toronto mapped waterbodies · ArcGIS</a>
+          <a href="https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/TRCA_Water_Resources_System/FeatureServer/1" target="_blank" rel="noopener noreferrer">TRCA Water Resources System · mapped wetlands</a>
+          <a href="https://www.allaboutbirds.org/guide/Mallard/lifehistory" target="_blank" rel="noopener noreferrer">Cornell Lab of Ornithology · Mallard habitat</a>
+          <a href="https://www.ontario.ca/document/significant-wildlife-habitat-technical-guide/how-much-habitat-protect" target="_blank" rel="noopener noreferrer">Ontario · waterfowl nesting habitat guidance</a>
+          <a href="https://www.ontario.ca/laws/regulation/240041" target="_blank" rel="noopener noreferrer">Ontario Regulation 41/24 · wetlands and regulated areas</a>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12025121/" target="_blank" rel="noopener noreferrer">Biology (2025) · flight-initiation distances in waterbirds</a>
+          <a href="https://www.ontario.ca/files/2025-02/mnr-swhmist-accessible-2015-03-10.pdf" target="_blank" rel="noopener noreferrer">Ontario · waterfowl nesting habitat mitigation guidance (250 m when identified)</a>
+        </div>
+        
+        <section id="sweetspot-model" class="method-card" tabindex="-1"
+                 aria-labelledby="sweetspot-model-title"
+                 x-data="nesttoMethodology()"
+                 @nestto-model-topic="topic = $event.detail">
+          <h3 class="section-heading" id="sweetspot-model-title">NestTO Sweet Spot Model · How it works</h3>
+          <div class="model-guide">
+            <p class="model-guide-lead">The <b>combined Sweet Spot Index</b> considers established duck habitats, nearby mapped shorelines and five environmental screening factors. Explore how each part works. The example calculator illustrates access only.</p>
+
+            
+            <div class="model-guide-tabs" role="group" aria-label="Choose a methodology topic">
+              <button type="button" class="model-guide-tab" @click="topic = 'access'"
+                      :aria-pressed="topic === 'access'">Duck access</button>
+              <button type="button" class="model-guide-tab" @click="topic = 'habitat'"
+                      :aria-pressed="topic === 'habitat'">Habitat safety</button>
+              <button type="button" class="model-guide-tab" @click="topic = 'development'"
+                      :aria-pressed="topic === 'development'">Development</button>
+            </div>
+
+            
+            <div class="model-guide-panel" x-show="topic === 'access'" x-transition.opacity.duration.150ms>
+              <h4>01 · How close are you to ducks?</h4>
+              <p>NestTO measures straight-line distance from a selected home to its five nearest <b>established duck habitats</b>. The nearest habitat must fall within the resident's preferred distance for a provisional Sweet Spot.</p>
+              <div class="model-formula" role="img" aria-label="Score equals 100 times the sum of each weight multiplied by exponential negative distance divided by preferred distance">
+                S = 100 × Σ [wᵢ × exp(−dᵢ / D)]
+              </div>
+              <p>The five established-habitat weights are <b>50%, 20%, 15%, 10%, and 5%</b>. Closer sites matter more; the contribution of each site decreases with distance. <b>Established duck habitats receive four times the maximum access weight of mapped shorelines</b>.</p>
+              <div class="model-formula" role="img" aria-label="Established Habitat access contributes up to 40 points, plus potential waterside opportunity up to 10 points">
+                Access points = 0.40 × Five-site index + 0.10 × Waterside index × shoreline suitability factor
+              </div>
+              <p>The unadjusted waterside index is <b>100 × exp(−distance to mapped waterbody edge / preferred distance)</b>. NestTO measures the nearest mapped shoreline geometrically, not the waterbody's centre. But the <b>shoreline suitability factor</b> reduces this potential viewing reward to zero for a point directly in mapped water, gradually increasing to full eligibility at 120 m; ordinary distance decay continues thereafter.</p>
+
+              
+              <div class="model-guide-example">
+                <label for="method-example-distance">Try an example preference</label>
+                <select id="method-example-distance" x-model.number="exampleDistance">
+                  <option value="500">500 m preferred distance</option>
+                  <option value="1000">1 km preferred distance</option>
+                  <option value="2000">2 km preferred distance</option>
+                </select>
+                <div class="model-guide-result">
+                  <span>Sample established-habitat index</span>
+                  <strong x-text="exampleScore + '/100'">—/100</strong>
+                </div>
+                <label for="method-shore-distance">Try a shoreline distance</label>
+                <select id="method-shore-distance" x-model.number="exampleWaterMetres">
+                  <option value="20">20 m from mapped water</option>
+                  <option value="100">100 m from mapped water</option>
+                  <option value="300">300 m from mapped water</option>
+                  <option value="1000">1 km from mapped water</option>
+                </select>
+                <div class="model-guide-result">
+                  <span>Sample shoreline index (before adjustment)</span>
+                  <strong x-text="exampleWatersideScore + '/100'">—/100</strong>
+                </div>
+                <div class="model-guide-result">
+                  <span>Shoreline suitability / screened opportunity</span>
+                  <strong x-text="Math.round(exampleShorelineFactor*100) + '% · ' + exampleWatersidePoints + ' pts'">—</strong>
+                </div>
+                <div class="model-guide-result">
+                  <span>Weighted access contribution to final score · maximum 50 points</span>
+                  <strong x-text="exampleAccessPoints + ' pts'">— pts</strong>
+                </div>
+                <p class="small">The five example sites are 500 m, 800 m, 1.2 km, 1.8 km and 2.5 km away. Select a shoreline distance to see the benefit reduced close to water; the <b>separate waterbody habitat deduction</b> is described under Habitat Safety.</p>
+              </div>
+            </div>
+
+            
+            <div class="model-guide-panel" x-show="topic === 'habitat'"
+                 x-transition.opacity.duration.150ms x-cloak>
+              <h4>02 · What makes an area sensitive?</h4>
+              <p>NestTO's headline score accounts for <b>all five mapped environmental factors</b>. It checks for overlap and proximity around the selected point, regardless of whether a map layer is visible.</p>
+              <div class="model-formula" role="img" aria-label="Combined score is forty percent established habitat access plus ten percent waterside index multiplied by shoreline screening factor plus fifty environmental starting points minus GIS deductions, with protective caps">
+                Combined Index = 0.40 × Five-site index + (0.10 × Waterside index × Shoreline factor) + 50 − GIS deductions
+              </div>
+              <p>Established duck habitats can contribute <b>up to 40 points</b>, while mapped-waterbody proximity adds <b>up to 10 points</b> for possible duck habitat. The waterside viewing component is screened so directly overlapping water earns zero opportunity points, and very close shorelines earn reduced points. Separately, the waterbody layer retains a <i>habitat sensitivity deduction</i> for potential disturbance. These assess different questions, and serious habitat conflicts remain capped.</p>
+              <p>Maximum possible deductions from a direct mapped conflict or infrastructure proximity:</p>
+              <ul class="model-rules">
+                <li><b>TRCA mapped wetlands: 16 points max</b> — direct (16), within 30 m (14), 120 m (8), 250 m (4).</li>
+                <li><b>Environmentally significant areas: 12 points max</b> — direct (12), 30 m (9), 120 m (5), 250 m (2).</li>
+                <li><b>Ravines / natural features: 10 points max</b> — direct (10), 30 m (8), 120 m (4), 250 m (2).</li>
+                <li><b>Mapped waterbodies: 8 points max</b> — direct (8), 30 m (6), 120 m (3), 250 m (1).</li>
+                <li><b>Sewer outfalls: 4 points max</b> — any mapped outfall within 100 m (4), 100–250 m (2); otherwise 0.</li>
+              </ul>
+              <p><b>Balanced shoreline proximity:</b> The opportunity multiplier increases from 0% directly on mapped water to 30% at 30 m and 100% at 120 m. Beyond 120 m, only distance decay reduces the viewing opportunity. The same waterbody can also trigger the separate 8/6/3/1-point sensitivity deduction above.</p>
+              <p><b>Overlap-aware corrections:</b> If two mapped habitat categories (ESA, ravine, wetland or waterbody) actually <b>share polygon area within 250 m of the selected home</b>, the higher category deduction is retained in full and the lower overlapping category contributes <b>half of its original points</b>, rounded. Independent nearby features retain their full deductions. Multiple habitat designations still matter, but one shared landscape is not treated as completely independent risks. Sewer-outfall context is assessed separately.</p>
+              <p><b>Protective caps:</b> a point directly overlapping a mapped natural area cannot exceed <b>35/100</b>; a point within 30 m of a wetland cannot exceed <b>55/100</b>. Where both apply, the stricter cap wins. The score is rounded to a whole point <b>before</b> the cap is applied. The full analysis shows raw deductions, overlap corrections, the pre-cap value and any additional cap adjustment.</p>
+              <ul class="model-rules">
+                <li><b>30 m wetland context:</b> Ontario Regulation 41/24 describes regulated areas within 30 m of wetlands. <a class="model-ref" href="https://www.ontario.ca/laws/regulation/240041" target="_blank" rel="noopener noreferrer">Ontario regulation</a>.</li>
+                <li><b>120 m ecological review:</b> NestTO's wetland-proximity screen is informed by Ontario waterfowl nesting-habitat guidance. <a class="model-ref" href="https://www.ontario.ca/document/significant-wildlife-habitat-technical-guide/how-much-habitat-protect" target="_blank" rel="noopener noreferrer">Habitat guide</a>.</li>
+                <li><b>≈130 m mallard observation:</b> published pedestrian flight-initiation research describes ducks responding to approaching people. <a class="model-ref" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12025121/" target="_blank" rel="noopener noreferrer">2025 research</a>.</li>
+                <li><b>250 m advisory:</b> additional wetland proximity is reported for context. Separate Ontario mitigation guidance addresses identified waterfowl nesting habitat. <a class="model-ref" href="https://www.ontario.ca/files/2025-02/mnr-swhmist-accessible-2015-03-10.pdf" target="_blank" rel="noopener noreferrer">Mitigation guidance</a>.</li>
+              </ul>
+            </div>
+
+            
+            <div class="model-guide-panel" x-show="topic === 'development'"
+                 x-transition.opacity.duration.150ms x-cloak>
+              <h4>03 · How is a proposal screened?</h4>
+              <p><b>Protect Habitat</b> lets you draw and compare development footprints.</p>
+              <p>The <b>Environmental Screening Score /100</b> starts at 100 and subtracts mapped habitat conflict points. Higher means fewer mapped conflicts. The dotted outline shows the fixed 120 m scoring area measured outward from the footprint edge.</p>
+              <ul class="model-rules">
+                <li><b>Maximum category deductions:</b> mapped wetlands 24, environmentally significant areas 18, ravines / natural features 14, and waterbodies 18. For ESA, ravine and waterbody layers, direct overlap takes the full deduction; proximity within 30 m or 120 m takes 80% or 60%, rounded to at least one point. Wetlands use measured edge distance: 24 for overlap, 18 within 30 m or 14 within 120 m.</li>
+                <li><b>Sewer outfalls:</b> 6 points within 100 m of the footprint or 3 points within 100–120 m.</li>
+                <li><b>Protective caps:</b> direct mapped natural-area overlap limits the score to a maximum of 35. That maximum decreases with the share of the footprint overlapping mapped natural areas: floor(35 × (1 − overlap percentage / 100)). A mapped wetland within 30 m limits the score to 55. When both apply, the lower cap wins. A required dataset or geometric analysis failure leaves the score unavailable.</li>
+              </ul>
+              <p>Features within 120 m of the footprint contribute to the score. Each mapped category is assessed separately, so shared habitat designations can affect more than one deduction. The overlap area and wetland distance appear alongside the score; the percentage of footprint overlap is reported separately.</p>
+              <ul class="model-rules">
+                <li><b>Direct overlap:</b> Turf.js checks geometric intersections with mapped natural features and measures the affected footprint area. Overlapping designations are not simply double-counted.</li>
+                <li><b>Wetland-edge distance:</b> NestTO measures how close each proposal's <i>boundary</i> is to a mapped wetland polygon.</li>
+                <li><b>Visual context:</b> the 30 m and 120 m wetland zones are measured from wetland edges. The separate dotted footprint outline shows the 120 m scoring area.</li>
+                <li><b>Compare two plans:</b> Proposal A and Proposal B are assessed independently so users can identify lower mapped overlap and possible habitat concerns.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+    </aside>
+
+    <main class="map-stage" aria-label="Interactive NestTO Toronto map">
+      <div id="map" role="application" aria-label="Toronto map with duck viewing locations and environmental layers"></div>
+      <div class="map-label"><b id="map-title">Find your nest. Protect theirs.</b><span id="map-description">Click a Toronto location to compare two straight-line distances.</span></div>
+      <details class="legend" open aria-label="Map legend">
+        <summary>Map key</summary>
+        <div class="legend-row"><i class="swatch" style="background:#d5a143"></i> Established Duck Habitat</div>
+        <div class="legend-row"><i class="swatch" style="background:#328b62"></i> Environmentally significant area</div>
+        <div class="legend-row"><i class="swatch" style="background:#96ba7d"></i> Ravine / natural feature</div>
+        <div class="legend-row"><i class="swatch" style="background:#3598bd"></i> Mapped waterbody</div>
+        <div class="legend-row"><i class="swatch" style="background:#82639c"></i> Mapped wetland (TRCA)</div>
+        <div class="legend-row"><i class="swatch" style="background:#b47b50"></i> Sewer outfall</div>
+        <div class="legend-row" id="legend-home-point"><i class="swatch" style="background:#d97653"></i> Selected home location (A)</div>
+        <div class="legend-row legend-home"><i class="swatch" style="background:#7864c3"></i> Comparison home (B)</div>
+        <div class="legend-row legend-home"><i class="line-swatch blue"></i> Straight-line to waterbody</div>
+        <div class="legend-row legend-home"><i class="line-swatch amber"></i> Straight-line to established duck habitat (A)</div>
+        <div class="legend-row legend-home"><i class="line-swatch" style="border-color:#7864c3;border-top-style:dashed"></i> Home B to closest established duck habitat</div>
+        <div class="legend-row legend-protect legend-wetland-ring" hidden><i class="legend-line review-30"></i> 30 m wetland</div>
+        <div class="legend-row legend-protect legend-wetland-ring" hidden><i class="legend-line review-120"></i> 120 m wetland</div>
+        <div class="legend-row legend-protect" id="legend-footprint-area" hidden><i class="legend-line area-checked"></i> 120 m from development footprint</div>
+        <div class="legend-row legend-protect" hidden><i class="swatch" style="background:#d97653"></i> Proposal A</div>
+        <div class="legend-row legend-protect" hidden><i class="swatch" style="background:#7864c3"></i> Alternative B</div>
+        <div class="legend-row legend-protect" hidden><i class="swatch" style="background:#cd4d43"></i> Direct mapped overlap</div>
+      </details>
+    </main>
+  </div>
+
+  
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
+  <script>
+    "use strict";
+
+    const $ = (id) => document.getElementById(id);
+    const PROTECT_CONTEXT_RADIUS_METRES = 120;
+    // The municipal polygon, loaded below, determines valid selections.
+    const map = L.map("map", { preferCanvas: true }).setView([43.70, -79.39], 11);
+    const torontoView = L.latLngBounds([43.58, -79.65], [43.86, -79.11]);
+    map.setMaxBounds(torontoView.pad(.15));
+
+    const carto = L.tileLayer(
+      "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_49kb_1_ebffc7d825c9729b8c1399d1",
+      { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors &copy; CARTO" }
+    ).addTo(map);
+    let fallbackUsed = false;
+    carto.on("tileerror", () => {
+      if (fallbackUsed) return;
+      fallbackUsed = true;
+      map.removeLayer(carto);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+    });
+    L.control.scale({ imperial: false }).addTo(map);
+
+    // Display groups can be toggled without changing scoring inputs.
+    const layers = {
+      boundary: L.featureGroup().addTo(map),
+      ducks: L.featureGroup().addTo(map),
+      esa: L.featureGroup().addTo(map),
+      ravines: L.featureGroup().addTo(map),
+      outfalls: L.featureGroup().addTo(map),
+      water: L.featureGroup().addTo(map),
+      wetlands: L.featureGroup().addTo(map),
+      habitatZones: L.featureGroup().addTo(map),
+      selection: L.featureGroup().addTo(map),
+      overlap: L.featureGroup().addTo(map),
+      connections: L.featureGroup().addTo(map)
+    };
+    const layerSettings = {
+      boundary: { label: "Toronto municipal boundary", color: "#267750", visible: true },
+      ducks: { label: "Established Duck Habitats", color: "#d5a143", visible: true },
+      esa: { label: "Environmentally significant areas", color: "#328b62", visible: true },
+      ravines: { label: "Ravines / natural features", color: "#96ba7d", visible: true },
+      outfalls: { label: "Sewer outfalls", color: "#b47b50", visible: true },
+      water: { label: "Mapped waterbodies (map view)", color: "#3598bd", visible: true },
+      wetlands: { label: "Mapped wetlands (TRCA)", color: "#82639c", visible: true }
+    };
+
+    const filenames = {
+      ducks: "Duck_Locations_Final.geojson",
+      esa: "Environmentally Significant Areas - 4326.geojson",
+      ravines: "Ravine and Natural Features.geojson",
+      outfalls: "Sewer Outfalls - 4326.geojson"
+    };
+
+    // Request counters prevent older asynchronous responses from replacing newer selections.
+    const state = {
+      mode: "home",
+      boundary: null,
+      data: { ducks: null, esa: null, ravines: null, outfalls: null },
+      statuses: {},
+      sites: [],
+      siteMarkers: [],
+      selectedSiteIndex: -1,
+      homePoint: null,
+      viewportWater: [],
+      viewportWetlands: [],
+      viewportLoading: { water: false, wetlands: false },
+      viewportError: { water: null, wetlands: null },
+      homeWater: null,
+      nearestWater: null,
+      homeWetlands: null,
+      nearestWetland: null,
+      homeWetlandError: "Not assessed",
+      homeWaterError: "Not assessed",
+      homeConnections: [],
+      homeRequest: 0,
+      homeAssessment: null,
+      compareHomeNextClick: false,
+      comparePoint: null,
+      compareWater: null,
+      compareWetlands: null,
+      compareNearestWater: null,
+      compareNearestWetland: null,
+      compareStatus: "Not requested",
+      compareRequest: 0,
+      drawing: "A",
+      firstCorner: null,
+      footprints: { A: null, B: null },
+      footprintWater: { A: null, B: null },
+      footprintWetlands: { A: null, B: null },
+      footprintWetlandError: { A: "Not assessed", B: "Not assessed" },
+      results: { A: null, B: null },
+      footprintRequests: { A: 0, B: 0 }
+    };
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+    function featureName(feature) {
+      const p = feature?.properties || {};
+      return p.name || p.Name || p.NAME || p.ESA_NAME || p.AREA_NAME ||
+        p.WATERBODY_NAME || p.LOCATION_NAME || p.DESCRIPTION || "Unnamed location";
+    }
+    function isPoint(feature) {
+      const c = feature?.geometry?.coordinates;
+      return feature?.geometry?.type === "Point" && Array.isArray(c) &&
+        c.length >= 2 && c.slice(0, 2).every(Number.isFinite);
+    }
+    function formatDistance(metres) {
+      return metres < 1000 ? `${Math.round(metres)} m` : `${(metres / 1000).toFixed(2)} km`;
+    }
+    function formatArea(m2) {
+      if (m2 === null || !Number.isFinite(m2)) return "Unavailable";
+      return m2 < 10000 ? `${Math.round(m2).toLocaleString()} m²` : `${(m2 / 10000).toFixed(2)} ha`;
+    }
+    function metric(label, value) {
+      return `<div class="metric"><span>${escapeHTML(label)}</span><strong>${escapeHTML(value)}</strong></div>`;
+    }
+    function problem(message) {
+      return `<div class="finding"><strong>Action required</strong>${escapeHTML(message)}</div>`;
+    }
+
+    function setStatus(key, value) {
+      state.statuses[key] = value;
+      $("source-status").innerHTML = Object.entries(layerSettings)
+        .map(([name, item]) => metric(item.label, state.statuses[name] || "Not loaded"))
+        .join("");
+      document.querySelectorAll("[data-layer-status]").forEach((element) => {
+        element.textContent = state.statuses[element.dataset.layerStatus] || "Not loaded";
+      });
+      $("count-ducks").textContent = state.data.ducks ? state.sites.length : "—";
+      $("count-esa").textContent = state.data.esa ? state.data.esa.length : "—";
+      $("count-outfalls").textContent = state.data.outfalls ? state.data.outfalls.length : "—";
+    }
+
+    $("layer-controls").innerHTML = Object.entries(layerSettings).map(([key, item]) => `
+      <label class="layer-row">
+        <input type="checkbox" data-toggle="${key}" ${item.visible ? "checked" : ""}>
+        <i class="swatch" style="background:${item.color}"></i>
+        <span class="layer-text"><b>${escapeHTML(item.label)}</b>
+          <small data-layer-status="${key}">Not loaded</small>
+        </span>
+      </label>
+    `).join("");
+    document.querySelectorAll("[data-toggle]").forEach((element) => {
+      element.addEventListener("change", () => {
+        const key = element.dataset.toggle;
+        layerSettings[key].visible = element.checked;
+        if (element.checked) layers[key].addTo(map);
+        else map.removeLayer(layers[key]);
+        if (key === "wetlands") renderHabitatZones();
+      });
+    });
+    setStatus("water", "Loading waterbodies in map view...");
+    setStatus("wetlands", "Loading mapped wetlands in map view...");
+
+    function switchMode(mode) {
+      if (!["home", "protect", "data"].includes(mode)) return;
+      const previous = state.mode;
+      state.mode = mode;
+      state.firstCorner = null;
+      document.querySelectorAll(".tab").forEach((element) => {
+        element.classList.toggle("active", element.dataset.mode === mode);
+      });
+      document.querySelectorAll(".panel").forEach((element) => {
+        element.classList.toggle("active", element.id === `panel-${mode}`);
+      });
+      document.querySelectorAll(".legend-home").forEach((element) => {
+        element.hidden = mode !== "home";
+      });
+      document.querySelectorAll(".legend-protect").forEach((element) => {
+        element.hidden = mode !== "protect";
+      });
+      $("legend-home-point").hidden = mode !== "home";
+      $("map-title").textContent = mode === "home"
+        ? "Find a home near nature" : mode === "protect"
+          ? "Assess a footprint. Protect habitat." : "Explore the geographic evidence";
+      $("map-description").textContent = mode === "home"
+        ? "Click once to see direct distances to water and established duck habitats."
+        : mode === "protect"
+          ? "Draw a building footprint; red highlights indicate mapped overlap."
+          : "Toggle layers and inspect sources and limitations.";
+      if (mode !== previous) renderModeOverlays();
+      map.invalidateSize();
+    }
+    document.querySelectorAll(".tab").forEach((button) => {
+      button.addEventListener("click", () => switchMode(button.dataset.mode));
+    });
+    $("view-toronto").addEventListener("click", () => map.fitBounds(torontoView, { padding: [15, 15] }));
+
+    $("home-summary").addEventListener("click", (event) => {
+      if (event.target.closest("[data-open-model]")) {
+        switchMode("data");
+        $("sweetspot-model").dispatchEvent(new CustomEvent("nestto-model-topic", {
+          detail: "access"
+        }));
+        requestAnimationFrame(() => {
+          $("sweetspot-model").scrollIntoView({ behavior: "smooth", block: "start" });
+          $("sweetspot-model").focus({ preventScroll: true });
+        });
+      }
+      const card = event.target.closest("[data-focus-home]");
+      if (card) focusComparedHome(card.dataset.focusHome);
+    });
+
+    function focusComparedHome(label) {
+      const point = label === "B" ? state.comparePoint : state.homePoint;
+      if (!point) return;
+      const [lng, lat] = point.geometry.coordinates;
+      map.flyTo([lat, lng], Math.max(14, Math.min(16, map.getZoom())), { duration: .5 });
+    }
+    function labelledHomeIcon(label) {
+      const type = label.toLowerCase();
+      return L.divIcon({ className: "", html: `<span class="home-letter ${type}">${label}</span>`,
+        iconSize: [31, 31], iconAnchor: [15, 15] });
+    }
+    function methodologyJump() {
+      return `<button type="button" class="method-link" data-open-model>
+        How is this calculated? See Map &amp; Data → NestTO Sweet Spot Model ↗
+      </button>`;
+    }
+
+    // Use adjacent GeoJSON on the published site and public source files in previews.
+    async function fetchRepositoryGeoJSON(filename) {
+      const onFiddle = /(?:jsfiddle|jshell)\.net$/i.test(location.hostname);
+      const onLocalFile = location.protocol === "file:";
+      const onLocalServer = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
+      const raw = "https://raw.githubusercontent.com/benton2001/DuckSafeTO/main/";
+      const sources = (onFiddle || onLocalFile || onLocalServer)
+        ? [raw, ...(onLocalFile ? [] : ["./"])] : ["./", raw];
+      const errors = [];
+      for (const base of sources) {
+        try {
+          const response = await fetch(base + encodeURIComponent(filename));
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const json = await response.json();
+          if (json.type !== "FeatureCollection" || !Array.isArray(json.features)) {
+            throw new Error("Not a GeoJSON FeatureCollection");
+          }
+          return json.features.filter((feature) => feature?.geometry);
+        } catch (error) {
+          errors.push(`${base === raw ? "GitHub" : "adjacent file"}: ${error.message}`);
+        }
+      }
+      throw new Error(`Could not load ${filename} (${errors.join("; ")})`);
+    }
+
+    async function loadRepositoryLayer(key) {
+      setStatus(key, "Loading...");
+      try {
+        state.data[key] = await fetchRepositoryGeoJSON(filenames[key]);
+        if (key === "ducks") drawDuckSites();
+        else if (key === "outfalls") drawOutfalls();
+        else drawPolygons(key);
+        if (key !== "ducks") setStatus(key, `${state.data[key].length} features loaded`);
+        refreshAnalysesAfterDataChange();
+      } catch (error) {
+        state.data[key] = null;
+        setStatus(key, "Unavailable — not assessed");
+        if (key === "ducks") {
+          $("site-picker").innerHTML =
+            '<option value="">Duck locations unavailable — check Map &amp; Data</option>';
+        }
+        console.error(`NestTO could not load ${key}:`, error);
+        refreshAnalysesAfterDataChange();
+      }
+    }
+
+    async function loadMunicipalBoundary() {
+      setStatus("boundary", "Loading city boundary...");
+      const services = [
+        "https://services.arcgis.com/ue9rwulIoeLEI9bj/ArcGIS/rest/services/Toronto_City_Boundary/FeatureServer/1",
+        "https://services.arcgis.com/rGKxabTU9mcXMw7k/ArcGIS/rest/services/TrtBound/FeatureServer/0"
+      ];
+      for (const service of services) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 14000);
+        try {
+          const params = new URLSearchParams({
+            where: "1=1", outFields: "AREA_NAME", returnGeometry: "true",
+            outSR: "4326", f: "geojson"
+          });
+          const response = await fetch(`${service}/query?${params}`, { signal: controller.signal });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const geojson = await response.json();
+          const polygons = (geojson.features || []).filter((feature) =>
+            /Polygon/.test(feature.geometry?.type || "")
+          );
+          if (geojson.error || !polygons.length) throw new Error("No valid Toronto polygon");
+          state.boundary = polygons;
+          layers.boundary.clearLayers();
+          L.geoJSON({ type: "FeatureCollection", features: polygons }, {
+            interactive: false,
+            style: { color: "#267750", weight: 2.5, fill: false, dashArray: "6 5" }
+          }).addTo(layers.boundary);
+          setStatus("boundary", "City boundary verified");
+          if (state.data.ducks) drawDuckSites();
+          return;
+        } catch (error) {
+          console.warn("Toronto boundary service unavailable:", error);
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+      state.boundary = null;
+      setStatus("boundary", "Unavailable — selection disabled");
+      $("home-report").innerHTML = problem("The municipal boundary did not load, so Toronto-only site selection is disabled.");
+      $("protect-report").innerHTML = problem("The municipal boundary did not load, so Toronto-only footprint drawing is disabled.");
+    }
+
+    function insideToronto(point) {
+      if (!state.boundary) return false;
+      return state.boundary.some((boundary) => {
+        try { return turf.booleanPointInPolygon(point, boundary); }
+        catch { return false; }
+      });
+    }
+    function polygonInsideToronto(polygon) {
+      if (!state.boundary) return false;
+      return state.boundary.some((boundary) => {
+        try { return turf.booleanWithin(polygon, boundary); }
+        catch { return false; }
+      });
+    }
+
+    function drawPolygons(key) {
+      layers[key].clearLayers();
+      L.geoJSON({ type: "FeatureCollection", features: state.data[key] || [] }, {
+        renderer: L.canvas({ padding: .15 }),
+        style: {
+          color: layerSettings[key].color,
+          weight: key === "esa" ? 1.5 : 1,
+          fillColor: layerSettings[key].color,
+          fillOpacity: key === "esa" ? .22 : .14
+        },
+        onEachFeature(feature, layer) {
+          layer.bindPopup(`<strong>${escapeHTML(layerSettings[key].label)}</strong><br>${escapeHTML(featureName(feature))}`);
+        }
+      }).addTo(layers[key]);
+    }
+
+    function duckIcon(feature, highlighted = false) {
+      const label = highlighted
+        ? `<span class="duck-selected-label">${escapeHTML(featureName(feature))}</span>` : "";
+      return L.divIcon({ className: "", html: `<div class="duck-pin${highlighted ? " selected" : ""}">🦆</div>${label}`,
+        iconSize: [29, 29], iconAnchor: [14, 14] });
+    }
+    function highlightDuckSite(index) {
+      const old = state.selectedSiteIndex;
+      if (state.siteMarkers[old]) {
+        state.siteMarkers[old].setIcon(duckIcon(state.sites[old], false));
+        state.siteMarkers[old].setZIndexOffset(0);
+      }
+      state.selectedSiteIndex = index;
+      if (state.siteMarkers[index]) {
+        state.siteMarkers[index].setIcon(duckIcon(state.sites[index], true));
+        state.siteMarkers[index].setZIndexOffset(1100);
+      }
+    }
+    function drawDuckSites() {
+      layers.ducks.clearLayers();
+      state.siteMarkers = [];
+      if (!state.data.ducks) return;
+      if (!state.boundary) {
+        setStatus("ducks", "Waiting for Toronto boundary...");
+        return;
+      }
+      state.sites = state.data.ducks.filter((feature) => isPoint(feature) && insideToronto(feature));
+      const excluded = state.data.ducks.length - state.sites.length;
+      $("site-picker").innerHTML = '<option value="">Select a duck-viewing site...</option>' +
+        state.sites.map((feature, index) =>
+          `<option value="${index}">${escapeHTML(featureName(feature))}</option>`
+        ).join("");
+      state.sites.forEach((feature, index) => {
+        const [longitude, latitude] = feature.geometry.coordinates;
+        const marker = L.marker([latitude, longitude], {
+          icon: duckIcon(feature, index === state.selectedSiteIndex),
+          zIndexOffset: index === state.selectedSiteIndex ? 1100 : 0
+        }).addTo(layers.ducks);
+        marker.bindPopup(`<strong>🦆 ${escapeHTML(featureName(feature))}</strong><br><small>Explore this duck-viewing location in the sidebar.</small>`);
+        marker.on("click", () => showDuckSite(index));
+        state.siteMarkers[index] = marker;
+      });
+      setStatus("ducks", `${state.sites.length} Toronto sites` + (excluded ? ` · ${excluded} excluded` : ""));
+      if (state.homePoint) renderHomeReport();
+    }
+
+    function drawOutfalls() {
+      layers.outfalls.clearLayers();
+      L.geoJSON({ type: "FeatureCollection", features: state.data.outfalls || [] }, {
+        pointToLayer(feature, latlng) {
+          return L.circleMarker(latlng, {
+            radius: 4, weight: 1, color: "#815838", fillColor: "#b47b50", fillOpacity: .9
+          });
+        },
+        onEachFeature(feature, layer) {
+          layer.bindPopup(`<strong>Mapped sewer outfall</strong><br>${escapeHTML(featureName(feature))}`);
+        }
+      }).addTo(layers.outfalls);
+    }
+
+    function showDuckSite(index) {
+      const feature = state.sites[index];
+      if (!feature) return;
+      switchMode("home");
+      $("site-picker").value = String(index);
+      highlightDuckSite(index);
+      const [longitude, latitude] = feature.geometry.coordinates;
+      const p = feature.properties || {};
+      map.flyTo([latitude, longitude], 14, { duration: .6 });
+      const urls = Array.isArray(p.source_urls) ? p.source_urls : [];
+      const links = urls.filter((url) => /^https?:\/\//i.test(String(url))).slice(0, 2)
+        .map((url, i) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}</a>`).join(" · ");
+      $("site-profile").hidden = false;
+      $("site-profile").innerHTML = `
+        <h3>🦆 ${escapeHTML(featureName(feature))}</h3>
+        <p class="small">${escapeHTML(p.description || "An established duck habitat.")}</p>
+        ${metric("Habitat setting", p.habitat || "Not recorded")}
+        ${metric("Public access", p.access || "Verify local conditions")}
+        ${links ? `<p class="small">Learn more: ${links}</p>` : ""}
+      `;
+    }
+    $("site-picker").addEventListener("change", (event) => {
+      if (event.target.value !== "") showDuckSite(Number(event.target.value));
+      else {
+        highlightDuckSite(-1);
+        $("site-profile").hidden = true;
+      }
+    });
+
+    async function queryWaterbodies(geometry, radiusMetres) {
+      const search = turf.buffer(geometry, (radiusMetres + 350) / 1000, { units: "kilometers" });
+      const [xmin, ymin, xmax, ymax] = turf.bbox(search);
+      const params = new URLSearchParams({
+        where: "1=1", outFields: "*", returnGeometry: "true",
+        outSR: "4326", f: "geojson",
+        geometry: JSON.stringify({ xmin, ymin, xmax, ymax, spatialReference: { wkid: 4326 } }),
+        geometryType: "esriGeometryEnvelope", inSR: "4326",
+        spatialRel: "esriSpatialRelIntersects", resultRecordCount: "2000"
+      });
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 16000);
+      try {
+        const response = await fetch(
+          `https://gis.toronto.ca/arcgis/rest/services/cot_geospatial3/MapServer/16/query?${params}`,
+          { signal: controller.signal }
+        );
+        if (!response.ok) throw new Error(`Waterbody service HTTP ${response.status}`);
+        const json = await response.json();
+        if (json.error || !Array.isArray(json.features) ||
+            json.exceededTransferLimit || json.features.length >= 2000) {
+          throw new Error("Waterbody response unavailable or incomplete");
+        }
+        return json.features.filter((feature) => /Polygon/.test(feature.geometry?.type || ""));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // Query wetland polygons near a point or outward from a footprint edge.
+    async function queryMappedWetlands(geometry, searchRadiusMetres = 350) {
+      const search = turf.buffer(geometry, searchRadiusMetres / 1000, { units: "kilometers" });
+      const [xmin, ymin, xmax, ymax] = turf.bbox(search);
+      const params = new URLSearchParams({
+        where: "1=1", outFields: "*", returnGeometry: "true",
+        outSR: "4326", f: "geojson",
+        geometry: JSON.stringify({ xmin, ymin, xmax, ymax, spatialReference: { wkid: 4326 } }),
+        geometryType: "esriGeometryEnvelope", inSR: "4326",
+        spatialRel: "esriSpatialRelIntersects", resultRecordCount: "2000"
+      });
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 16000);
+      try {
+        const endpoint = "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/TRCA_Water_Resources_System/FeatureServer/1/query";
+        const response = await fetch(`${endpoint}?${params}`, { signal: controller.signal });
+        if (!response.ok) throw new Error(`TRCA wetland query HTTP ${response.status}`);
+        const json = await response.json();
+        if (json.error || !Array.isArray(json.features) ||
+            json.exceededTransferLimit || json.features.length >= 2000) {
+          throw new Error("Mapped wetland query failed or may be incomplete");
+        }
+        return json.features.filter((feature) =>
+          /Polygon/.test(feature.geometry?.type || "")
+        );
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function combineDisplayFeatures(...sets) {
+      const combined = new Map();
+      for (const features of sets) for (const f of features || []) {
+        if (!f?.geometry) continue;
+        const props = f.properties || {};
+        const fid = f.id ?? props.OBJECTID ?? props.ObjectID ??
+          props.objectid ?? props.OBJECTID_1 ?? props.FID;
+        let key;
+        if (fid !== undefined && fid !== null) key = `id:${fid}`;
+        else {
+          try { key = `geom:${f.geometry.type}:${turf.bbox(f).map(n => n.toFixed(7)).join(',')}`; }
+          catch { continue; }
+        }
+        if (!combined.has(key)) combined.set(key, f);
+      }
+      return Array.from(combined.values());
+    }
+
+    function renderWetlands() {
+      layers.wetlands.clearLayers();
+      const local = state.mode === "home"
+        ? [state.homeWetlands, state.compareWetlands]
+        : state.mode === "protect"
+          ? [state.footprintWetlands.A, state.footprintWetlands.B] : [];
+      const active = combineDisplayFeatures(state.viewportWetlands, ...local);
+      if (!active.length) return;
+      L.geoJSON({ type: "FeatureCollection", features: active }, {
+        renderer: L.canvas({ padding: .15 }),
+        style: { color: "#82639c", weight: 1.8, fillColor: "#ab91c4", fillOpacity: .24 },
+        onEachFeature(feature, layer) {
+          layer.bindPopup(`<strong>Mapped wetland (TRCA)</strong><br>${escapeHTML(featureName(feature))}`);
+        }
+      }).addTo(layers.wetlands);
+    }
+
+    function renderWaterbodies() {
+      layers.water.clearLayers();
+      const local = state.mode === "home"
+        ? [state.homeWater, state.compareWater]
+        : state.mode === "protect"
+          ? [state.footprintWater.A, state.footprintWater.B] : [];
+      const candidates = combineDisplayFeatures(state.viewportWater, ...local);
+      L.geoJSON({ type: "FeatureCollection", features: candidates }, {
+        renderer: L.canvas({ padding: .15 }),
+        style: { color: "#2e91b3", weight: 1.3, fillColor: "#6fbed6", fillOpacity: .43 },
+        onEachFeature(feature, layer) {
+          layer.bindPopup(`<strong>Mapped waterbody</strong><br>${escapeHTML(featureName(feature))}`);
+        }
+      }).addTo(layers.water);
+    }
+
+    const VIEW_ARCGIS = {
+      water: "https://gis.toronto.ca/arcgis/rest/services/cot_geospatial3/MapServer/16/query",
+      wetlands: "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/TRCA_Water_Resources_System/FeatureServer/1/query"
+    };
+    const VIEW_PAGE_SIZE = 500;
+    const VIEW_MAX_PAGES = 18;
+    let mapViewRequest = 0;
+    let mapViewTimer = null;
+    let mapViewController = null;
+    let loadedViewBounds = null;
+
+    function viewStatus(key) {
+      const caption = key === "water" ? "waterbodies" : "mapped wetlands";
+      if (state.viewportLoading[key]) return `Loading ${caption} in map view...`;
+      if (state.viewportError[key]) return `Map view unavailable — ${state.viewportError[key]}`;
+      const count = (key === "water" ? state.viewportWater : state.viewportWetlands).length;
+      return `${count} ${caption} in map view`;
+    }
+
+    // Fetch visible polygons in pages; scoring makes separate local queries.
+    async function queryViewportFeatures(key, bounds, signal) {
+      const west = bounds.getWest(), south = bounds.getSouth();
+      const east = bounds.getEast(), north = bounds.getNorth();
+      const geometry = JSON.stringify({ xmin: west, ymin: south, xmax: east,
+        ymax: north, spatialReference: { wkid: 4326 } });
+      const features = [];
+      const seenIds = new Set();
+      for (let page = 0; page < VIEW_MAX_PAGES; page++) {
+        const params = new URLSearchParams({
+          where: "1=1", outFields: "*", returnGeometry: "true", outSR: "4326",
+          f: "geojson", geometry, geometryType: "esriGeometryEnvelope",
+          inSR: "4326", spatialRel: "esriSpatialRelIntersects",
+          resultOffset: String(page * VIEW_PAGE_SIZE),
+          resultRecordCount: String(VIEW_PAGE_SIZE)
+        });
+        const controller = new AbortController();
+        const onAbort = () => controller.abort();
+        signal.addEventListener("abort", onAbort, { once: true });
+        const timeout = setTimeout(() => controller.abort(), 16000);
+        try {
+          const response = await fetch(`${VIEW_ARCGIS[key]}?${params}`, {
+            signal: controller.signal
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const json = await response.json();
+          if (json.error || !Array.isArray(json.features))
+            throw new Error("ArcGIS returned incomplete/invalid GeoJSON");
+          let added = 0;
+          for (const feature of json.features) {
+            if (!/Polygon/.test(feature.geometry?.type || "")) continue;
+            const k = feature.id ?? feature.properties?.OBJECTID ??
+              feature.properties?.ObjectID ?? feature.properties?.objectid;
+            const fingerprint = k == null
+              ? JSON.stringify(feature.geometry?.coordinates?.[0]?.[0] || feature.geometry?.coordinates?.[0])
+              : String(k);
+            if (seenIds.has(fingerprint)) continue;
+            seenIds.add(fingerprint);
+            features.push(feature);
+            added++;
+          }
+          const pageFull = json.exceededTransferLimit || json.features.length >= VIEW_PAGE_SIZE;
+          if (!pageFull) return features;
+          if (page > 0 && added === 0)
+            throw new Error("ArcGIS paging unavailable; zoom in for smaller area");
+        } finally {
+          clearTimeout(timeout);
+          signal.removeEventListener("abort", onAbort);
+        }
+      }
+      throw new Error("Too many mapped features at this zoom; zoom in");
+    }
+
+    async function queryVisibleWithFallback(key, bounds, signal) {
+      try { return await queryViewportFeatures(key, bounds, signal); }
+      catch (error) {
+        const message = String(error?.message || "");
+        if (signal.aborted || !/paging|Too many mapped features/i.test(message))
+          throw error;
+        const x = (bounds.getWest() + bounds.getEast()) / 2;
+        const y = (bounds.getSouth() + bounds.getNorth()) / 2;
+        const rectangles = [
+          [bounds.getSouth(), bounds.getWest(), y, x],
+          [bounds.getSouth(), x, y, bounds.getEast()],
+          [y, bounds.getWest(), bounds.getNorth(), x],
+          [y, x, bounds.getNorth(), bounds.getEast()]
+        ];
+        const sections = [];
+        for (const [south,west,north,east] of rectangles) {
+          if (signal.aborted) throw new Error("Viewport query cancelled");
+          const tile = L.latLngBounds([[south, west], [north, east]]);
+          sections.push(await queryViewportFeatures(key, tile, signal));
+        }
+        return combineDisplayFeatures(...sections);
+      }
+    }
+
+    function scheduleMapViewLoad(immediate = false) {
+      clearTimeout(mapViewTimer);
+      mapViewTimer = setTimeout(loadMapViewLayers, immediate ? 0 : 500);
+    }
+    function loadMapViewLayers() {
+      const visible = map.getBounds();
+      if (!visible?.isValid() || !visible.getNorth) return;
+      if (loadedViewBounds?.contains(visible) &&
+          !state.viewportError.water && !state.viewportError.wetlands) return;
+      if (mapViewController) mapViewController.abort();
+      const request = ++mapViewRequest;
+      const area = visible.pad(.18);
+      const controller = new AbortController();
+      mapViewController = controller;
+      for (const key of ["water", "wetlands"]) {
+        state.viewportLoading[key] = true;
+        state.viewportError[key] = null;
+        setStatus(key, viewStatus(key));
+      }
+      Promise.allSettled(["water", "wetlands"].map(async key => {
+        try {
+          const features = await queryVisibleWithFallback(key, area, controller.signal);
+          if (request !== mapViewRequest || controller.signal.aborted) return;
+          if (key === "water") state.viewportWater = features;
+          else state.viewportWetlands = features;
+        } catch (error) {
+          if (request !== mapViewRequest || controller.signal.aborted) return;
+          state.viewportError[key] = error?.message || "Query failed";
+          if (key === "water") state.viewportWater = [];
+          else state.viewportWetlands = [];
+          console.warn(`Could not load ${key} in visible map area:`, error);
+        } finally {
+          if (request === mapViewRequest && !controller.signal.aborted) {
+            state.viewportLoading[key] = false;
+            setStatus(key, viewStatus(key));
+            if (key === "water") renderWaterbodies();
+            else renderWetlands();
+          }
+        }
+      })).then(() => {
+        if (request === mapViewRequest && !controller.signal.aborted &&
+            !state.viewportError.water && !state.viewportError.wetlands) {
+          loadedViewBounds = area;
+        }
+      });
+    }
+    map.on("moveend", () => scheduleMapViewLoad());
+
+    function intersects(first, second) {
+      try { return turf.booleanIntersects(first, second); }
+      catch { return null; }
+    }
+    function bboxIntersects(first, second) {
+      const a = turf.bbox(first);
+      const b = turf.bbox(second);
+      return a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
+    }
+    function nearestSites(point, limit = 3) {
+      if (!state.data.ducks || !state.boundary) return null;
+      return state.sites.map((feature, index) => ({
+        feature, index,
+        metres: turf.distance(point, feature, { units: "kilometers" }) * 1000
+      })).sort((a, b) => a.metres - b.metres).slice(0, limit);
+    }
+
+    function nearestWaterbody(point, features) {
+      if (!Array.isArray(features)) return null;
+      let nearest = null;
+      for (const feature of features) {
+        const geom = feature.geometry;
+        if (!geom || !["Polygon", "MultiPolygon"].includes(geom.type)) continue;
+        try {
+          if (turf.booleanPointInPolygon(point, feature)) {
+            return { feature, metres: 0, coordinates: point.geometry.coordinates.slice() };
+          }
+          const polygons = geom.type === "Polygon" ? [geom.coordinates] : geom.coordinates;
+          for (const rings of polygons) {
+            for (const ring of rings) {
+              if (!ring || ring.length < 2) continue;
+              const shore = turf.lineString(ring);
+              const target = turf.nearestPointOnLine(shore, point, { units: "kilometers" });
+              const metres = turf.distance(point, target, { units: "kilometers" }) * 1000;
+              if (!nearest || metres < nearest.metres) {
+                nearest = { feature, metres, coordinates: target.geometry.coordinates.slice() };
+              }
+            }
+          }
+        } catch (error) {
+          console.warn("Skipped malformed waterbody geometry:", error);
+        }
+      }
+      return nearest;
+    }
+
+    // Measure the minimum edge-to-edge distance, including polygon holes.
+    function footprintWetlandDistance(footprint, wetlands, searchRadiusMetres = 350) {
+      if (!Array.isArray(wetlands)) return { metres: null, status: "Unavailable", feature: null };
+      if (!wetlands.length) return { metres: null, status: `No mapped wetland within ${formatDistance(searchRadiusMetres)} query`, feature: null };
+      let closest = null;
+      let failures = 0;
+      const proposalRings = footprint.geometry.coordinates;
+      for (const wetland of wetlands) {
+        try {
+          if (turf.booleanIntersects(footprint, wetland)) {
+            return { metres: 0, status: "Measured", feature: wetland };
+          }
+          const shapes = wetland.geometry.type === "Polygon"
+            ? [wetland.geometry.coordinates]
+            : wetland.geometry.type === "MultiPolygon" ? wetland.geometry.coordinates : [];
+          for (const polygon of shapes) for (const wetRing of polygon) {
+            if (!wetRing || wetRing.length < 2) continue;
+            const wetLine = turf.lineString(wetRing);
+            for (const proposalRing of proposalRings) {
+              if (!proposalRing || proposalRing.length < 2) continue;
+              const proposalLine = turf.lineString(proposalRing);
+              const candidate = (coordinates, line) => {
+                const vertex = turf.point(coordinates);
+                const nearest = turf.nearestPointOnLine(line, vertex, { units: "kilometers" });
+                return turf.distance(vertex, nearest, { units: "kilometers" }) * 1000;
+              };
+              for (const c of proposalRing) {
+                const metres = candidate(c, wetLine);
+                if (closest === null || metres < closest.metres) closest = { metres, status: "Measured", feature: wetland };
+              }
+              for (const c of wetRing) {
+                const metres = candidate(c, proposalLine);
+                if (closest === null || metres < closest.metres) closest = { metres, status: "Measured", feature: wetland };
+              }
+            }
+          }
+        } catch (error) { failures++; console.warn("Wetland separation unavailable for geometry:", error); }
+      }
+      if (failures) return { metres: null, status: "Some wetland geometries failed", feature: null };
+      return closest || { metres: null, status: "No measurable polygon edges", feature: null };
+    }
+
+    // Wetland rings start at wetland edges; the footprint outline starts at the proposal.
+    function renderHabitatZones() {
+      layers.habitatZones.clearLayers();
+      const legendRings = document.querySelectorAll(".legend-wetland-ring");
+      legendRings.forEach((row) => { row.hidden = true; });
+      if (state.mode !== "protect" || !layerSettings.wetlands.visible) return;
+      const polygons = [...(state.footprintWetlands.A || []), ...(state.footprintWetlands.B || [])];
+      if (!polygons.length) return;
+      const seen = new Set();
+      const labelled = new Set();
+      let ringsDrawn = 0;
+      const nearWetlands = [state.results.A?.wetlandProximity?.feature,
+        state.results.B?.wetlandProximity?.feature].filter(Boolean);
+      const nearSignatures = new Set(nearWetlands.map(feature => JSON.stringify(feature.geometry?.coordinates)));
+      for (const feature of polygons) {
+        const signature = JSON.stringify(feature.geometry?.coordinates);
+        if (seen.has(signature)) continue;
+        seen.add(signature);
+        try {
+          const zone120 = turf.buffer(feature, .12, { units: "kilometers", steps: 12 });
+          const zone30 = turf.buffer(feature, .03, { units: "kilometers", steps: 12 });
+          if (zone120) {
+            L.geoJSON(zone120, { interactive: false,
+              style: { color: "#d59d3e", weight: 1.6, dashArray: "7 6", fillColor: "#dfb667", fillOpacity: .07 }
+            }).addTo(layers.habitatZones);
+            ringsDrawn++;
+          }
+          if (zone30) {
+            L.geoJSON(zone30, { interactive: false,
+              style: { color: "#c65b58", weight: 1.8, dashArray: "4 4", fillColor: "#cd756a", fillOpacity: .10 }
+            }).addTo(layers.habitatZones);
+            ringsDrawn++;
+          }
+          if (nearSignatures.has(signature) && !labelled.has(signature)) {
+            labelled.add(signature);
+            for (const [zone, label, css] of [[zone30, "30 m wetland", "wetland-30"],
+              [zone120, "120 m wetland", "wetland-120"]]) {
+              if (!zone) continue;
+              const [west, , east, north] = turf.bbox(zone);
+              L.tooltip({ permanent: true, direction: "center", className: `map-distance-label ${css}` })
+                .setLatLng([north, (west + east) / 2]).setContent(label)
+                .addTo(layers.habitatZones);
+            }
+          }
+        } catch (error) { console.warn("Could not display wetland advisory zone:", error); }
+      }
+      legendRings.forEach((row) => { row.hidden = ringsDrawn === 0; });
+    }
+
+    function inspectFeatures(features, selected, buffer) {
+      if (!Array.isArray(features)) return null;
+      const result = { direct: 0, nearby: 0, failed: 0, hits: [], nearbyHits: [] };
+      for (const feature of features) {
+        try {
+          if (!bboxIntersects(feature, buffer)) continue;
+          const buffered = intersects(buffer, feature);
+          if (buffered === null) { result.failed++; continue; }
+          if (!buffered) continue;
+          let direct = false;
+          if (bboxIntersects(feature, selected)) {
+            const hit = intersects(selected, feature);
+            if (hit === null) result.failed++;
+            else if (hit && selected.geometry?.type === "Polygon") {
+              const clipped = turf.intersect(selected, feature);
+              direct = !!clipped && turf.area(clipped) > 0.01;
+            } else direct = hit;
+          }
+          if (direct) {
+            result.direct++;
+            result.hits.push(feature);
+          } else {
+            result.nearby++;
+            result.nearbyHits.push(feature);
+          }
+        } catch {
+          result.failed++;
+        }
+      }
+      return result;
+    }
+
+    function countOutfalls(points, buffer) {
+      if (!Array.isArray(points)) return null;
+      let total = 0;
+      for (const feature of points) {
+        const geometry = feature?.geometry;
+        const positions = geometry?.type === "Point"
+          ? [geometry.coordinates]
+          : geometry?.type === "MultiPoint" ? geometry.coordinates : [];
+        for (const position of positions) {
+          try {
+            if (turf.booleanPointInPolygon(turf.point(position), buffer)) total++;
+          } catch {  }
+        }
+      }
+      return total;
+    }
+
+    const HOME_CONTEXT_RADIUS_METRES = 250;
+
+    function siteAccessibility(point, preferredMetres) {
+      const closest = nearestSites(point, 5);
+      if (!closest) return null;
+      const weights = [0.50, 0.20, 0.15, 0.10, 0.05];
+      const score = Math.round(100 * closest.reduce((sum, site, i) =>
+        sum + weights[i] * Math.exp(-site.metres / Math.max(1, preferredMetres)), 0));
+      const within = state.sites.filter((feature) =>
+        turf.distance(point, feature, { units: "kilometers" }) * 1000 <= preferredMetres
+      ).length;
+      return { closest, nearest: closest[0] || null, within, score };
+    }
+
+    const HOME_CLOSE_FEATURE_METRES = 30;
+    const HOME_WETLAND_CAUTION_METRES = 120;
+    const HOME_WETLAND_EXTRA_REVIEW_METRES = 250;
+
+function bandPenalty(outer, middle, inner, maxPenalty) {
+  if (!outer || !middle || !inner) return null;
+  if (outer.direct > 0) return maxPenalty;
+  if (inner.nearby > 0) return Math.round(maxPenalty * 0.75);
+  if (middle.nearby > 0) return Math.round(maxPenalty * 0.40);
+  if (outer.nearby > 0) return Math.round(maxPenalty * 0.15);
+  return 0;
 }
-function metric(label,value){return `<div class="metric"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`;}
-$("layer-options").innerHTML=Object.entries(settings).map(([key,s])=>`<label class="layer-control"><input type="checkbox" data-toggle="${key}" ${s.visible?"checked":""}><i class="swatch" style="background:${s.color}"></i><span class="info"><b>${escapeHtml(s.label)}</b><small data-layer-state="${key}">Not loaded</small></span></label>`).join("");
-document.querySelectorAll("[data-toggle]").forEach(el=>el.addEventListener("change",()=>{const key=el.dataset.toggle;settings[key].visible=el.checked;if(el.checked)groups[key].addTo(map);else map.removeLayer(groups[key]);}));
-renderStatuses();
-function tab(name){
-  state.tab=name;
-  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
-  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===name));
-  $("map-head").textContent=name==="screen"?"Explore housing locations and habitat":name==="sources"?"Data layers & limitations":"Explore ducks across Toronto";
-  $("map-detail").textContent=name==="screen"?"Click a Toronto location to begin a screening.":"Duck-viewing locations are curated, not guaranteed sightings.";
-  state.firstCorner=null;
+
+const SHARED_HABITAT_PENALTY_FACTOR = 0.5;
+const NATURAL_SCORING_LAYERS = ["wetlands", "esa", "ravines", "water"];
+
+function locallyOverlappingDesignations(first, second, homePoint, homeBuffer) {
+  if (!first?.length || !second?.length) return false;
+  for (const a of first) for (const b of second) {
+    try {
+      if (!bboxIntersects(a, b) || !turf.booleanIntersects(a, b)) continue;
+      if (turf.booleanPointInPolygon(homePoint, a) &&
+          turf.booleanPointInPolygon(homePoint, b)) return true;
+      const shared = turf.intersect(a, b);
+      if (!shared || !bboxIntersects(shared, homeBuffer)) continue;
+      const localShared = turf.intersect(shared, homeBuffer);
+      if (localShared && turf.area(localShared) > 1) return true;
+    } catch (error) {
+      console.warn("Could not verify shared habitat designation:", error);
+    }
+  }
+  return false;
 }
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
-$("go-screen").onclick=()=>tab("screen");$("back-explore").onclick=()=>tab("explore");$("city-view").onclick=()=>map.fitBounds(torontoBounds,{padding:[15,15]});
-// ==============================================================
-// CODG136: Load exact filenames from GitHub Pages / Live Server.
-// Each GeoJSON file is placed next to index.html in the repository.
-// ==============================================================
-async function fetchLocal(name){
-  const res=await fetch("./"+encodeURIComponent(name));
-  if(!res.ok)throw new Error(`HTTP ${res.status}: ${name}`);
-  const data=await res.json();
-  if(data?.type!=="FeatureCollection"||!Array.isArray(data.features))throw new Error("Invalid GeoJSON FeatureCollection");
-  return data.features.filter(f=>f&&f.geometry);
+
+function adjustSharedHabitatPenalties(rawPenalties, nearbyPolygons, point, buffer) {
+  const penalties = { ...rawPenalties };
+  const overlapNotes = [];
+  const ordered = NATURAL_SCORING_LAYERS
+    .filter(key => Number.isFinite(rawPenalties[key]) && rawPenalties[key] > 0)
+    .sort((a, b) => rawPenalties[b] - rawPenalties[a]);
+  const prior = [];
+  for (const key of ordered) {
+    const matched = prior.find(other => locallyOverlappingDesignations(
+      nearbyPolygons[key], nearbyPolygons[other], point, buffer));
+    if (matched) {
+      const reduced = Math.round(rawPenalties[key] * SHARED_HABITAT_PENALTY_FACTOR);
+      penalties[key] = reduced;
+      overlapNotes.push({ layer: key, sharesWith: matched,
+        removed: rawPenalties[key] - reduced });
+    }
+    prior.push(key);
+  }
+  return { penalties, overlapNotes,
+    overlapAdjustment: overlapNotes.reduce((sum, note) => sum + note.removed, 0) };
 }
-// Municipal boundary service: enables actual point-in-polygon checks.
-async function fetchBoundary(){
-  setStatus("boundary","Loading municipal boundary…");
-  const bases=[
-    "https://services.arcgis.com/ue9rwulIoeLEI9bj/ArcGIS/rest/services/Toronto_City_Boundary/FeatureServer/1",
-    "https://services.arcgis.com/rGKxabTU9mcXMw7k/ArcGIS/rest/services/TrtBound/FeatureServer/0"
+
+function shorelineViewingFactor(metres) {
+  if (!Number.isFinite(metres)) return 1;
+  if (metres <= 0) return 0;
+  if (metres < 30) return 0.3 * metres / 30;
+  if (metres < 120) return 0.3 + 0.7 * (metres - 30) / 90;
+  return 1;
+}
+
+// Combine duck access, shoreline opportunity, and mapped environmental deductions.
+function evaluateSweetSpot(point, preferredMetres, waterFeatures, wetlandFeatures) {
+  if (!point) return null;
+
+  const buffer = turf.buffer(point, HOME_CONTEXT_RADIUS_METRES / 1000,
+    { units: "kilometers" });
+  const closeBuffer = turf.buffer(point, HOME_CLOSE_FEATURE_METRES / 1000,
+    { units: "kilometers" });
+  const middleBuffer = turf.buffer(point, HOME_WETLAND_CAUTION_METRES / 1000,
+    { units: "kilometers" });
+
+  const esa = inspectFeatures(state.data.esa, point, buffer);
+  const ravines = inspectFeatures(state.data.ravines, point, buffer);
+  const water = inspectFeatures(waterFeatures, point, buffer);
+  const closeEsa = inspectFeatures(state.data.esa, point, closeBuffer);
+  const closeRavines = inspectFeatures(state.data.ravines, point, closeBuffer);
+  const closeWater = inspectFeatures(waterFeatures, point, closeBuffer);
+  const middleEsa = inspectFeatures(state.data.esa, point, middleBuffer);
+  const middleRavines = inspectFeatures(state.data.ravines, point, middleBuffer);
+  const middleWater = inspectFeatures(waterFeatures, point, middleBuffer);
+
+  const wetlandsKnown = Array.isArray(wetlandFeatures);
+  const wetlandEdge = wetlandsKnown ? nearestWaterbody(point, wetlandFeatures) : null;
+  const wetlandDistance = wetlandEdge ? wetlandEdge.metres : Infinity;
+  const access = siteAccessibility(point, preferredMetres);
+  const waterside = Array.isArray(waterFeatures) ? nearestWaterbody(point, waterFeatures) : null;
+  const watersideIndex = Array.isArray(waterFeatures)
+    ? (waterside ? Math.round(100 * Math.exp(-waterside.metres /
+        Math.max(1, preferredMetres))) : 0)
+    : null;
+  const shorelineFactor = waterside
+    ? shorelineViewingFactor(waterside.metres) : (watersideIndex === null ? null : 1);
+  const outfalls250 = countOutfalls(state.data.outfalls, buffer);
+  const outfalls100 = countOutfalls(state.data.outfalls,
+    turf.buffer(point, 0.1, { units: "kilometers" }));
+
+  const accessWithinPreference = !!(access?.nearest &&
+    access.nearest.metres <= preferredMetres);
+  const accessBand = !access?.nearest ? "Unknown"
+    : accessWithinPreference ? (access.within >= 2 ? "Several established duck habitats in range" : "Established duck habitat in range")
+    : access.nearest.metres <= preferredMetres * 1.5 ? "Just outside your range"
+    : "Outside your preferred range";
+
+  const directNatural = [esa, ravines, water].some((layer) => layer?.direct > 0) ||
+    (wetlandsKnown && wetlandDistance === 0);
+  const closeNatural = [closeEsa, closeRavines, closeWater]
+    .some((layer) => layer && (layer.direct > 0 || layer.nearby > 0));
+  const checked = [esa, ravines, water, closeEsa, closeRavines, closeWater,
+    middleEsa, middleRavines, middleWater];
+  const incomplete = checked.some((layer) => !layer || layer.failed > 0) ||
+    !wetlandsKnown || !access?.nearest || outfalls250 === null || outfalls100 === null;
+
+  const extraWetlandReview = wetlandsKnown &&
+    wetlandDistance > HOME_WETLAND_CAUTION_METRES &&
+    wetlandDistance <= HOME_WETLAND_EXTRA_REVIEW_METRES;
+
+  const rawPenalties = {
+    esa: bandPenalty(esa, middleEsa, closeEsa, 12),
+    ravines: bandPenalty(ravines, middleRavines, closeRavines, 10),
+    wetlands: !wetlandsKnown ? null :
+      wetlandDistance === 0 ? 16 : wetlandDistance <= 30 ? 14 :
+      wetlandDistance <= 120 ? 8 : wetlandDistance <= 250 ? 4 : 0,
+    water: bandPenalty(water, middleWater, closeWater, 8),
+    outfalls: outfalls100 === null || outfalls250 === null ? null :
+      outfalls100 > 0 ? 4 : outfalls250 > 0 ? 2 : 0
+  };
+  const penaltiesAvailable = Object.values(rawPenalties).every(Number.isFinite);
+  const nearbyNaturalPolygons = {
+    esa: [...(esa?.hits || []), ...(esa?.nearbyHits || [])],
+    ravines: [...(ravines?.hits || []), ...(ravines?.nearbyHits || [])],
+    water: [...(water?.hits || []), ...(water?.nearbyHits || [])],
+    wetlands: wetlandsKnown ? wetlandFeatures.filter(f => {
+      try { return bboxIntersects(f, buffer) && turf.booleanIntersects(f, buffer); }
+      catch { return false; }
+    }) : []
+  };
+  const overlapModel = penaltiesAvailable ?
+    adjustSharedHabitatPenalties(rawPenalties, nearbyNaturalPolygons, point, buffer) :
+    { penalties: rawPenalties, overlapNotes: [], overlapAdjustment: 0 };
+  const { penalties, overlapAdjustment, overlapNotes } = overlapModel;
+  const rawDeduction = penaltiesAvailable ?
+    Object.values(rawPenalties).reduce((sum, points) => sum + points, 0) : null;
+  const deduction = penaltiesAvailable ?
+    Object.values(penalties).reduce((sum, points) => sum + points, 0) : null;
+  const curatedPoints = access ? access.score * .40 : null;
+  const watersidePoints = Number.isFinite(watersideIndex)
+    ? watersideIndex * .10 * shorelineFactor : null;
+  const accessPoints = curatedPoints === null || watersidePoints === null
+    ? null : curatedPoints + watersidePoints;
+  const subtotal = !incomplete && penaltiesAvailable && Number.isFinite(accessPoints) ?
+    Math.max(0, Math.min(100, accessPoints + 50 - deduction)) : null;
+  const uncappedScore = subtotal === null ? null : Math.round(subtotal);
+  const scoreCap = directNatural ? 35 : wetlandDistance <= 30 ? 55 : 100;
+  const compositeScore = uncappedScore === null ? null : Math.min(uncappedScore, scoreCap);
+  const capDeduction = compositeScore === null ? null : uncappedScore - compositeScore;
+
+  let level, heading, explanation, habitatSeverity, habitatBand;
+  if (directNatural || (wetlandsKnown && wetlandDistance <= 30)) {
+    level = "avoid";
+    habitatSeverity = 2;
+    habitatBand = "High";
+    heading = "High habitat threat — avoid new disturbance";
+    explanation = directNatural
+      ? "This point directly overlaps a mapped natural feature. The composite index is capped even if many duck sites are nearby."
+      : "This point is within 30 m of a mapped wetland. The score includes a wetland proximity deduction.";
+  } else if (incomplete) {
+    level = "unknown";
+    habitatSeverity = null;
+    habitatBand = "Unavailable";
+    heading = "Unable to calculate the Sweet Spot Index";
+    explanation = "A required duck-site, natural-feature, wetland, waterbody or sewer-outfall dataset is unavailable or has failed geometry tests. NestTO will not invent a complete score.";
+  } else if (wetlandDistance <= HOME_WETLAND_CAUTION_METRES || closeNatural) {
+    level = "caution";
+    habitatSeverity = 1;
+    habitatBand = "Medium";
+    heading = "Medium habitat threat — review this location";
+    explanation = wetlandDistance <= HOME_WETLAND_CAUTION_METRES
+      ? "A mapped wetland lies within 120 m. The composite score includes a wetland proximity deduction."
+      : "A mapped ESA, ravine or waterbody lies within NestTO's 30 m exploratory proximity screen. The composite score includes its screening deduction.";
+  } else if (accessWithinPreference && compositeScore >= 60) {
+    level = "positive";
+    habitatSeverity = 0;
+    habitatBand = "Low";
+    heading = access.within >= 2
+      ? "Sweet Spot — multiple duck-viewing choices"
+      : "Potential NestTO Sweet Spot";
+    explanation = `The combined index prioritizes established duck habitats, adds a smaller mapped-shoreline opportunity contribution, and checks environmental sensitivity. ${access.within} established duck habitats are in range without a targeted mapped habitat conflict.`;
+  } else if (accessWithinPreference) {
+    level = "mixed";
+    habitatSeverity = 0;
+    habitatBand = "Low";
+    heading = "Mixed suitability — compare alternatives";
+    explanation = "A duck-viewing site is within your preferred range, but the combined index is below 60/100. This is not by itself a habitat warning; review the separate access and deduction details.";
+  } else {
+    level = "far";
+    habitatSeverity = 0;
+    habitatBand = "Low";
+    heading = waterside && waterside.metres <= preferredMetres
+      ? "Mapped shoreline within your preferred range"
+      : accessBand === "Just outside your range"
+        ? "Almost within your preferred duck-viewing range"
+        : "Farther from established duck habitats than you prefer";
+    explanation = waterside && waterside.metres <= preferredMetres
+      ? "No established duck habitat is in your preferred range, but mapped shoreline proximity adds a smaller waterside contribution."
+      : "No established duck habitat is within your preferred distance. Mapped shoreline proximity may add a smaller waterside contribution.";
+  }
+
+  return {
+    level, heading, explanation, habitatSeverity, habitatBand,
+    access, accessBand, accessWithinPreference, wetlandEdge,
+    wetlandDistance, extraWetlandReview, esa, ravines, water,
+    closeNatural, incomplete, directNatural,
+    compositeScore, uncappedScore, subtotal, scoreCap, capDeduction,
+    rawPenalties, penalties, rawDeduction, deduction,
+    overlapAdjustment, overlapNotes, accessPoints, curatedPoints,
+    waterside, watersideIndex, shorelineFactor, watersidePoints, outfalls250
+  };
+}
+
+function formatComposite(result) {
+  return Number.isFinite(result?.compositeScore) ? `${result.compositeScore}/100` : "—";
+}
+function scoreBreakdown(result) {
+  if (!result || result.compositeScore === null) {
+    return `<p class="small warning">Full index unavailable: at least one required GIS layer has not been assessed. No missing factor is treated as zero.</p>`;
+  }
+  const parts = [
+    ["ESA overlap / proximity", result.rawPenalties.esa],
+    ["Ravine / natural features", result.rawPenalties.ravines],
+    ["TRCA wetlands", result.rawPenalties.wetlands],
+    ["Waterbodies", result.rawPenalties.water],
+    ["Sewer outfalls · infrastructure context", result.rawPenalties.outfalls]
   ];
-  let lastError;
-  for(const base of bases){
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),12000);
-    try{
-      const res=await fetch(base+"/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson",{signal:controller.signal});
-      if(!res.ok)throw new Error(`HTTP ${res.status}`);
-      const geo=await res.json();
-      if(!Array.isArray(geo.features)||!geo.features.length)throw new Error("Empty boundary response");
-      const features=geo.features.filter(f=>/Polygon/.test(f.geometry?.type||""));
-      if(!features.length)throw new Error("No polygons received");
-      state.boundary=features;
-      L.geoJSON(geo,{interactive:false,style:{color:"#286a55",weight:2.5,fill:false,dashArray:"5 4"}}).addTo(groups.boundary);
-      setStatus("boundary","City boundary loaded");
-      if(state.data.ducks)refreshDuckLayer();
-      return;
-    }catch(err){lastError=err;}
-    finally{clearTimeout(timeout);}
-  }
-  state.boundary=null;
-  setStatus("boundary","Unavailable — selection disabled");
-  $("screen-output").innerHTML='<div class="callout">Municipal boundary could not load. Screening is disabled to avoid analysing locations outside Toronto.</div>';
-  console.error("Boundary:",lastError);
+  const sharedLabels = { esa: "ESA", ravines: "ravine", wetlands: "wetland", water: "waterbody" };
+  const sharedExplanation = result.overlapNotes.map(note =>
+    `${sharedLabels[note.layer]} with ${sharedLabels[note.sharesWith]} (+${note.removed})`).join("; ");
+  return `<div class="score-breakdown">
+    <h4>How the GIS layers affect your Sweet Spot Index</h4>
+    ${metric("Five established duck habitats · access (maximum 40)", result.curatedPoints.toFixed(1) + " pts")}
+    ${metric("Mapped shoreline · screened opportunity (maximum 10)", result.watersidePoints.toFixed(1) + " pts")}
+    ${metric("Shoreline viewing suitability factor", `${Math.round((result.shorelineFactor ?? 1) * 100)}%`)}
+    ${metric("Nearest mapped shoreline", result.waterside ? formatDistance(result.waterside.metres) : "No mapped water found in extended search")}
+    ${metric("Combined access contribution (maximum 50)", result.accessPoints.toFixed(1) + " pts")}
+    ${metric("Environmental starting allocation", "+50 pts")}
+    ${parts.map(([label,points]) => metric(label, points ? `−${points} pts` : "0 pts")).join("")}
+    ${metric("Raw GIS deductions", `−${result.rawDeduction} pts`)}
+    ${result.overlapAdjustment > 0 ? metric("Shared habitat designation correction", `+${result.overlapAdjustment} pts`) : ""}
+    ${metric("Net GIS deductions", `−${result.deduction} pts`)}
+    ${result.overlapAdjustment > 0 ? `<p class="small">Correlated mapped designations (secondary deduction halved): ${escapeHTML(sharedExplanation)}.</p>` : ""}
+    ${metric("Pre-cap index (rounded)", `${result.uncappedScore}/100`)}
+    ${result.capDeduction > 0 ? metric(`Protective cap adjustment (max ${result.scoreCap}/100)`, `−${result.capDeduction} pts`) : ""}
+    ${metric("Final NestTO Sweet Spot Index", `${result.compositeScore}/100`)}
+    <p class="small">Formula: ${result.curatedPoints.toFixed(1)} (established duck habitats) + ${result.watersidePoints.toFixed(1)} (screened shoreline points) + 50 − ${result.rawDeduction} + ${result.overlapAdjustment} = ${result.subtotal.toFixed(1)}, rounded to ${result.uncappedScore}, then capped if required. Shared habitat polygons receive the overlap correction shown above.</p>
+  </div>`;
 }
-function inToronto(point){if(!state.boundary)return false;return state.boundary.some(f=>{try{return turf.booleanPointInPolygon(point,f)}catch{return false}});}
-function validTorontoFeature(f){if(!firstPoint(f))return false;return inToronto(f);}
-async function loadGeoJSON(key){
-  setStatus(key,"Loading…");
-  try{
-    const features=await fetchLocal(fileNames[key]);
-    state.data[key]=features;
-    if(key==="ducks"){refreshDuckLayer();}
-    else if(key==="outfalls"){renderOutfalls();}
-    else{renderPolygons(key);}
-    if(key!=="ducks")setStatus(key,`${features.length} features loaded`);
-    if(state.selection)refreshAnalysis();
-  }catch(err){state.data[key]=null;setStatus(key,"Unavailable — not assessed");console.error(`Loading ${key}:`,err);if(state.selection)refreshAnalysis();}
+
+    function sweetSpotIndicator(result) {
+      if (!result) return '<div class="habitat-indicator unknown">Unable to calculate a Sweet Spot assessment.</div>';
+      const labels = { positive: "Habitat Threat: Low", caution: "Habitat Threat: Medium",
+        mixed: "Habitat Threat: Low", avoid: "Habitat Threat: High",
+        far: "Habitat Threat: Low", unknown: "Habitat Threat: Unavailable" };
+      const wetlandLabel = result.wetlandEdge
+        ? `${formatDistance(result.wetlandDistance)} to wetland edge`
+        : result.wetlandDistance === Infinity && result.level !== "unknown"
+          ? "None mapped in the local 350 m search"
+          : "Unavailable or not mapped nearby";
+      return `<section class="habitat-indicator ${result.level}" aria-label="NestTO assessment: ${labels[result.level]}">
+        <div class="indicator-kicker">NestTO Sweet Spot · ${labels[result.level]}</div>
+        <h4>${result.heading}</h4><p>${result.explanation}</p>
+        <div class="sweet-summary">
+          <div class="sweet-tile"><b>${formatComposite(result)}</b>
+            <span>Combined NestTO Sweet Spot Index</span></div>
+          <div class="sweet-tile"><b>${result.access ? result.access.score + '/100' : '—'}</b>
+            <span>Established Habitat index · primary access component</span></div>
+        </div>
+        ${metric("Established Duck Habitat access", result.accessBand)}
+        ${metric("Waterside opportunity · shoreline-screened", result.watersidePoints === null ? "Unavailable" : `${result.watersidePoints.toFixed(1)}/10 pts · ${result.waterside ? formatDistance(result.waterside.metres) : "no mapped water nearby"}`)}
+        ${metric("Habitat Threat", result.habitatBand)}
+        ${metric("Distance to mapped wetland", wetlandLabel)}
+        ${metric("Established Duck Habitats in range", result.access?.within ?? "Unavailable")}
+        ${scoreBreakdown(result)}
+        ${result.extraWetlandReview
+          ? '<p class="small"><b>Additional wetland review:</b> A mapped wetland is within 250 m of this location.</p>'
+          : ''}
+        <div class="method-stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="small">Screening context: 30 m wetland regulated area; 120 m waterfowl nesting-habitat guidance; 250 m wetland advisory. See Map &amp; Data for sources.</p>
+      </section>`;
+    }
+
+    function renderHomeOverview(result) {
+      const element = $("home-summary");
+      if (!result || !state.homePoint) {
+        element.className = "home-summary empty";
+        element.innerHTML = `<div class="overview-eyebrow">Your NestTO Assessment</div>
+          <h3>Select a location on the map</h3>
+          <p>Your Sweet Spot result, duck access and wetland context will appear here.</p>`;
+        return;
+      }
+      if (state.comparePoint) {
+        element.className = "home-summary is-comparison";
+        element.innerHTML = renderHomeComparison(result) + methodologyJump();
+        return;
+      }
+      const [longitude, latitude] = state.homePoint.geometry.coordinates;
+      const nearest = result.access?.nearest;
+      const wetlandLabel = result.wetlandEdge
+        ? formatDistance(result.wetlandDistance)
+        : result.level === "unknown" ? "Unknown" : "Not nearby";
+      const labels = {
+        positive: "Habitat Threat: Low", caution: "Habitat Threat: Medium",
+        mixed: "Habitat Threat: Low", avoid: "Habitat Threat: High",
+        far: "Habitat Threat: Low", unknown: "Habitat Threat: Unavailable"
+      };
+      element.className = `home-summary ${result.level}`;
+      element.innerHTML = `
+        <div class="overview-eyebrow">NestTO Sweet Spot · ${labels[result.level]}</div>
+        <h3>${escapeHTML(result.heading)}</h3>
+        <p>${escapeHTML(result.explanation)}</p>
+        <div class="overview-axes" aria-label="Two independent NestTO measures">
+          <span><b>🦆 Established Duck Habitats:</b> ${escapeHTML(result.accessBand)}</span>
+          <span><b>💧 Waterside:</b> ${result.watersidePoints === null ? "unavailable" : `${result.watersidePoints.toFixed(1)}/10 adjusted pts`}</span>
+          <span><b>🌿 Habitat Threat:</b> ${escapeHTML(result.habitatBand)}</span>
+        </div>
+        <div class="overview-numbers">
+          <div class="overview-number"><b>${formatComposite(result)}</b>
+            <span>Combined Sweet Spot Index</span></div>
+          <div class="overview-number"><b>${result.access ? result.access.score + '/100' : '—'}</b>
+            <span>Established Duck Habitat index</span></div>
+          <div class="overview-number"><b>${nearest ? formatDistance(nearest.metres) : '—'}</b>
+            <span>Closest established duck habitat</span></div>
+        </div>
+        <p class="overview-meta">${result.access?.within ?? "—"} established duck habitats in range · Nearest mapped shoreline: ${result.waterside ? formatDistance(result.waterside.metres) : "none found nearby"} · Mapped wetland: ${escapeHTML(wetlandLabel)} ${result.extraWetlandReview ? '· Voluntary 250 m review note' : ''} · ${latitude.toFixed(5)}, ${longitude.toFixed(5)}</p>
+        ${methodologyJump()}
+      `;
+    }
+
+    function showHomeOverviewLoading() {
+      const element = $("home-summary");
+      element.className = "home-summary unknown";
+      element.innerHTML = `<div class="overview-eyebrow">NestTO Sweet Spot · Updating</div>
+        <h3>Analysing your selected location…</h3>
+        <p>Checking mapped wetlands, natural features, and the five nearest duck-viewing sites.</p>`;
+    }
+
+    function clearHome() {
+      ++state.homeRequest;
+      resetHomeComparison();
+      state.homePoint = null;
+      $("compare-home").disabled = true;
+      $("home-compare-instructions").textContent = "Pick a first location. Then compare a second point if you want better duck access.";
+      state.homeWater = null;
+      state.nearestWater = null;
+      state.homeWetlands = null;
+      state.nearestWetland = null;
+      state.homeWetlandError = "Not assessed";
+      state.homeWaterError = "Not assessed";
+      state.homeConnections = [];
+      state.homeAssessment = null;
+      setStatus("wetlands", viewStatus("wetlands"));
+      $("home-report").innerHTML = `<h3>Where could your nest be?</h3><p class="small">Click a Toronto location to explore access to ducks and mapped water.</p>`;
+      renderHomeOverview(null);
+      renderModeOverlays();
+    }
+    $("clear-home").addEventListener("click", clearHome);
+    $("home-preference").addEventListener("change", () => { if (state.homePoint) renderHomeReport(); });
+
+    function resetHomeComparison() {
+      ++state.compareRequest;
+      state.compareHomeNextClick = false;
+      state.comparePoint = null;
+      state.compareWater = null;
+      state.compareWetlands = null;
+      state.compareNearestWater = null;
+      state.compareNearestWetland = null;
+      state.compareStatus = "Not requested";
+      $("compare-home").disabled = !state.homePoint;
+      $("compare-home").textContent = "Compare another home";
+      $("clear-home-compare").disabled = true;
+      $("home-compare-instructions").textContent = "Select a second location to compare duck access and mapped habitat context.";
+    }
+    $("compare-home").addEventListener("click", () => {
+      if (!state.homePoint) return;
+      state.compareHomeNextClick = true;
+      $("compare-home").textContent = "Click second point on map…";
+      $("home-compare-instructions").textContent = "Click another Toronto location on the map. Your first location (A) will stay in place.";
+    });
+    $("clear-home-compare").addEventListener("click", () => {
+      resetHomeComparison();
+      if (state.homePoint) renderHomeReport();
+      renderModeOverlays();
+    });
+
+    async function analyzeSecondHome(point) {
+      const request = ++state.compareRequest;
+      state.comparePoint = point;
+      state.compareHomeNextClick = false;
+      state.compareWater = null;
+      state.compareWetlands = null;
+      state.compareNearestWater = null;
+      state.compareNearestWetland = null;
+      state.compareStatus = "Loading";
+      $("compare-home").textContent = "Choose a different B";
+      $("clear-home-compare").disabled = false;
+      $("home-compare-instructions").textContent = "Comparison home B is being analysed. You can choose another B anytime.";
+      renderModeOverlays();
+      renderHomeReport();
+
+      const wetlandsTask = queryMappedWetlands(point)
+        .then(features => ({ features, error: null }))
+        .catch(error => ({ features: null, error }));
+      let waterFeatures = null;
+      try {
+        for (const searchRadius of [700, 1800, 4500, 8500]) {
+          const features = await queryWaterbodies(point, searchRadius);
+          if (request !== state.compareRequest) return;
+          waterFeatures = features;
+          if (features.length) break;
+        }
+      } catch (error) {
+        console.warn("Second home waterbody query failed:", error);
+      }
+      const wetlands = await wetlandsTask;
+      if (request !== state.compareRequest) return;
+      state.compareWater = waterFeatures;
+      state.compareWetlands = wetlands.features;
+      state.compareNearestWater = nearestWaterbody(point, waterFeatures);
+      state.compareNearestWetland = nearestWaterbody(point, wetlands.features);
+      state.compareStatus = (!waterFeatures || wetlands.error) ? "Partial GIS data" : "Ready";
+      $("home-compare-instructions").textContent = "Showing A and B. Change your preferred distance to recalculate both, or click Compare another home to try a new B.";
+      renderHomeReport();
+      renderModeOverlays();
+    }
+
+    function renderHomeComparison(primary) {
+      if (!state.comparePoint) return "";
+      if (state.compareStatus === "Loading") {
+        return `<section class="comparison-card"><h3>Home A versus Home B</h3><p class="small">Calculating nature access and mapped habitat sensitivity for your second home location…</p></section>`;
+      }
+      const preferred = Number($("home-preference").value);
+      const other = evaluateSweetSpot(state.comparePoint, preferred,
+        state.compareWater, state.compareWetlands);
+      if (!other) return "";
+const aScore = primary.compositeScore;
+const bScore = other.compositeScore;
+let comparisonNote = "Compare the overall index and the mapped-habitat warning for each home location.";
+if (aScore === null || bScore === null) {
+  comparisonNote = "At least one required dataset is missing. The composite index is withheld until all inputs are available.";
+} else if (primary.habitatSeverity !== other.habitatSeverity) {
+  const lower = primary.habitatSeverity < other.habitatSeverity ? "A" : "B";
+  comparisonNote = `Home ${lower} has fewer high-priority mapped habitat concerns. Composite scores include all listed environmental deductions, but do not override a direct-overlap warning.`;
+} else if (Number.isFinite(aScore) && Number.isFinite(bScore)) {
+  const better = aScore > bScore ? "A" : bScore > aScore ? "B" : null;
+  comparisonNote = better
+        ? `Home ${better} has the higher combined NestTO Sweet Spot Index (${Math.max(aScore,bScore)} vs ${Math.min(aScore,bScore)}), emphasizing established duck habitats, with smaller mapped-waterside opportunity and independent habitat screening.`
+    : "Both homes have the same composite index; inspect their separate layers and site distances.";
 }
-function renderPolygons(key){
-  groups[key].clearLayers();
-  const features=state.data[key]||[];
-  L.geoJSON({type:"FeatureCollection",features},{renderer:L.canvas({padding:.15}),style:{color:settings[key].color,weight:key==="esa"?1.4:1,fillColor:settings[key].color,fillOpacity:key==="esa"?.22:.13},onEachFeature:(f,layer)=>layer.bindPopup(`<strong>${escapeHtml(settings[key].label)}</strong><br>${escapeHtml(nameOf(f))}`)}).addTo(groups[key]);
-}
-function refreshDuckLayer(){
-  groups.ducks.clearLayers();
-  if(!state.data.ducks)return;
-  const original=state.data.ducks;
-  const usable=original.filter(f=>firstPoint(f)&&(!state.boundary||validTorontoFeature(f)));
-  state.siteList=usable;
-  $("site-menu").innerHTML='<option value="">Choose a duck-viewing site…</option>'+usable.map((f,i)=>`<option value="${i}">${escapeHtml(nameOf(f))}</option>`).join("");
-  usable.forEach((f,i)=>{
-    const [lon,lat]=f.geometry.coordinates;
-    const marker=L.marker([lat,lon],{icon:L.divIcon({className:"",html:'<div class="site-dot">🦆</div>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(groups.ducks);
-    marker.bindPopup(`<strong>${escapeHtml(nameOf(f))}</strong><br><small>Curated location; duck presence and public access not guaranteed.</small>`);
-    marker.on("click",()=>showDuckSite(i));
-  });
-  $("site-count").textContent=usable.length;
-  const excluded=original.length-usable.length;
-  setStatus("ducks",state.boundary?`${usable.length} inside Toronto${excluded?` (${excluded} excluded)`:""}`:`${usable.length} loaded; boundary check pending`);
-}
-function showDuckSite(index){
-  const f=state.siteList[index];if(!f)return;
-  const [lon,lat]=f.geometry.coordinates;
-  tab("explore");map.flyTo([lat,lon],14,{duration:.6});
-  $("site-menu").value=String(index);
-  const distance=Number($("duck-distance").value);
-  const p=turf.point([lon,lat]);
-  const others=nearestDucks(p,4).filter(x=>x.f!==f);
-  $("explore-output").innerHTML=`<h3>🦆 ${escapeHtml(nameOf(f))}</h3><p class="small">Curated potential viewing location (not a confirmed breeding site).</p>${metric("Coordinates",`${lat.toFixed(5)}, ${lon.toFixed(5)}`)}${metric("Other nearby curated sites",others.length?`${others[0].m.toFixed(0)} m to next site`:"None available")}<p class="small">Select <b>Check a location</b>, then click where you might want to live. The ${distance/1000} km preference describes straight-line proximity, not walking access.</p>`;
-}
-$("site-menu").addEventListener("change",e=>{if(e.target.value!=="")showDuckSite(Number(e.target.value));});
-function renderOutfalls(){
-  groups.outfalls.clearLayers();
-  const features=state.data.outfalls||[];
-  L.geoJSON({type:"FeatureCollection",features},{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4,weight:1,color:"#7e543a",fillColor:"#bb8154",fillOpacity:.9}),style:{color:"#b98255",weight:1.5},onEachFeature:(f,l)=>l.bindPopup(`<b>Sewer outfall</b><br>${escapeHtml(nameOf(f))}<br><small>Proximity does not indicate pollution.</small>`)}).addTo(groups.outfalls);
-}
-// ==============================================================
-// CODG136: Retrieve detailed Toronto waterbodies on demand rather
-// than downloading a 24.9 MB city-wide file at page load.
-// ==============================================================
-async function waterNear(subject,metres){
-  const buffer=turf.buffer(subject,(metres+400)/1000,{units:"kilometers"});
-  const [xmin,ymin,xmax,ymax]=turf.bbox(buffer);
-  const params=new URLSearchParams({where:"1=1",outFields:"WATERBODY_NAME,SUBTYPE_DESC",returnGeometry:"true",outSR:"4326",f:"geojson",geometry:JSON.stringify({xmin,ymin,xmax,ymax,spatialReference:{wkid:4326}}),geometryType:"esriGeometryEnvelope",inSR:"4326",spatialRel:"esriSpatialRelIntersects",resultRecordCount:"2000"});
-  const url="https://gis.toronto.ca/arcgis/rest/services/cot_geospatial3/MapServer/16/query?"+params;
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),15000);
-  let geo;
-  try{const res=await fetch(url,{signal:controller.signal});if(!res.ok)throw new Error(`HTTP ${res.status}`);geo=await res.json();}
-  finally{clearTimeout(timeout);}
-  if(geo.error||!Array.isArray(geo.features)||geo.exceededTransferLimit||geo.features.length>=2000)throw new Error("Waterbody result unavailable or incomplete");
-  return geo.features.filter(f=>f.geometry&&/Polygon/.test(f.geometry.type));
-}
-function renderWater(features){
-  groups.water.clearLayers();
-  L.geoJSON({type:"FeatureCollection",features},{renderer:L.canvas(),style:{color:"#298bad",weight:1.3,fillColor:"#65b8d1",fillOpacity:.4},onEachFeature:(f,l)=>l.bindPopup(`<b>Waterbody</b><br>${escapeHtml(nameOf(f))}`)}).addTo(groups.water);
-}
-// ==============================================================
-// CODG136 Module 10 / Turf.js: points, distances, buffers,
-// point-in-polygon tests and polygon intersections.
-// ==============================================================
-function nearestDucks(point,max=3){return (state.siteList||[]).map(f=>({f,m:turf.distance(point,f,{units:"kilometers"})*1000})).sort((a,b)=>a.m-b.m).slice(0,max);}
-function selectedPoint(){return state.selection?.geometry.type==="Point"?state.selection:turf.centroid(state.selection);}
-function overlaps(a,b){try{return turf.booleanIntersects(a,b)}catch{return null}}
-function inArea(point,area){try{return turf.booleanPointInPolygon(point,area)}catch{return null}}
-function extentOverlap(a,b){const x=turf.bbox(a),y=turf.bbox(b);return x[0]<=y[2]&&x[2]>=y[0]&&x[1]<=y[3]&&x[3]>=y[1];}
-function areaScreen(features,subject,buffer){
-  if(!features)return null;
-  let direct=0,nearby=0,failed=0;const impacted=[];
-  for(const f of features){
-    try{if(!extentOverlap(f,buffer))continue;const near=overlaps(buffer,f);if(near===true)nearby++;else if(near===null)failed++;
-      if(extentOverlap(f,subject)){const hit=overlaps(subject,f);if(hit===true){direct++;impacted.push(f)}else if(hit===null)failed++;}
-    }catch{failed++;}
-  }
-  return {direct,nearby,failed,impacted};
-}
-function pointsWithin(features,buffer){if(!features)return null;let total=0;for(const f of features){if(!firstPoint(f))continue;try{if(turf.booleanPointInPolygon(f,buffer))total++}catch{}}return total;}
-function formatDistance(m){return m<1000?`${Math.round(m)} m`:`${(m/1000).toFixed(2)} km`;}
-function siteMarkup(items){if(!items.length)return '<p class="small">No curated duck sites available for this selection.</p>';return items.map(item=>`<button class="list-button" data-goto-site="${state.siteList.indexOf(item.f)}"><span>🦆 ${escapeHtml(nameOf(item.f))}</span><b>${formatDistance(item.m)}</b></button>`).join("");}
-function drawSelection(){
-  groups.selection.clearLayers();groups.highlight.clearLayers();
-  if(!state.selection)return;
-  const radius=Number($("environment-radius").value);
-  const buffer=turf.buffer(state.selection,radius/1000,{units:"kilometers"});
-  L.geoJSON(buffer,{interactive:false,style:{color:"#eb9347",weight:2,dashArray:"7 6",fillColor:"#eaa14b",fillOpacity:.11}}).addTo(groups.selection);
-  L.geoJSON(state.selection,{interactive:false,pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:8,color:"#ad513b",weight:2,fillColor:"#f4a05c",fillOpacity:1}),style:{color:"#ce593e",weight:3,fillColor:"#ec7955",fillOpacity:.34}}).addTo(groups.selection);
-  return buffer;
-}
-let currentReportId=0;
-async function refreshAnalysis(){
-  if(!state.selection)return;
-  const id=++currentReportId;
-  const buffer=drawSelection();
-  const center=selectedPoint();
-  const radius=Number($("environment-radius").value);
-  $("screen-output").innerHTML='<h3>Evaluating location…</h3><p class="small">Checking duck access, mapped environmental features, and nearby Toronto waterbodies.</p>';
-  state.data.water=null;state.waterError=null;
-  setStatus("water","Loading near selected location…");
-  try{const features=await waterNear(state.selection,radius);if(id!==currentReportId)return;state.data.water=features;renderWater(features);setStatus("water",`${features.length} features near selection`);}
-  catch(err){if(id!==currentReportId)return;state.waterError=err.message;groups.water.clearLayers();setStatus("water","Unavailable — not assessed");console.warn("Waterbody query:",err);}
-  if(id===currentReportId)renderAnalysis(buffer,center,radius);
-}
-function renderAnalysis(buffer,center,radius){
-  const selected=state.selection;
-  const nearSites=nearestDucks(center,3);
-  const nearest=nearSites[0];
-  const preferred=Number($("duck-distance").value);
-  const withinPreference=nearest?.m<=preferred;
-  const esa=areaScreen(state.data.esa,selected,buffer);
-  const ravines=areaScreen(state.data.ravines,selected,buffer);
-  const water=areaScreen(state.data.water,selected,buffer);
-  const outfalls=pointsWithin(state.data.outfalls,buffer);
-  const isFootprint=selected.geometry.type!=="Point";
-  const flags=[esa,ravines,water].filter(Boolean);
-  const direct=flags.some(r=>r.direct>0);
-  const nearby=flags.some(r=>r.nearby>0);
-  const incomplete=!(esa&&ravines&&water)||flags.some(r=>r.failed);
-  let html=`<h3>Housing & duck-access screening</h3>${metric("Selected location",`${center.geometry.coordinates[1].toFixed(5)}, ${center.geometry.coordinates[0].toFixed(5)}`)}`;
-  if(isFootprint)html+=metric("Hypothetical footprint area",`${(turf.area(selected)/10000).toFixed(2)} ha`);
-  html+=`<div class="heading-sm">1 · Nature access</div>`;
-  html+=metric("Nearest curated duck-viewing site",nearest?formatDistance(nearest.m):"Unavailable");
-  html+=metric("Within preferred ${formatDistance(preferred)}",nearest?(withinPreference?"Yes, straight-line":"No, straight-line"):"Unknown");
-  html+=`<div id="nearby-sites">${siteMarkup(nearSites)}</div>`;
-  html+=`<div class="heading-sm">2 · Environmental screening (${formatDistance(radius)})</div>`;
-  for(const [title,report] of [["Environmentally significant areas",esa],["Ravine / natural features",ravines],["Waterbodies",water]]){
-    html+=metric(title,report?`${report.direct} direct · ${report.nearby} nearby`:"Unavailable");
-  }
-  html+=metric("Sewer outfalls in screening area",outfalls===null?"Unavailable":`${outfalls} (not a pollution measurement)`);
-  if(direct)html+=`<div class="callout"><strong>Mapped environmental overlap</strong>The selected location intersects one or more mapped natural features. Further environmental review is warranted before considering construction.</div>`;
-  else if(nearby)html+=`<div class="callout"><strong>Natural features nearby</strong>No direct intersection was identified in available layers, but natural features are within the exploratory screening distance.</div>`;
-  else html+=`<div class="callout ok"><strong>No overlap identified in available layers</strong>This does not establish that housing or development is permitted or environmentally suitable.</div>`;
-  if(incomplete)html+=`<p class="small warning"><b>Incomplete environmental assessment:</b> One or more layers or geometries could not be assessed. Missing data must not be interpreted as no conflict.</p>`;
-  html+=`<p class="small">Straight-line proximity is not a walking route. Distances and buffer widths are user preferences, not ecological setbacks. This map does not assess zoning, flood hazards, parcel ownership or building permissions.</p>`;
-  $("screen-output").innerHTML=html;
-  document.querySelectorAll("[data-goto-site]").forEach(b=>b.onclick=()=>showDuckSite(Number(b.dataset.gotoSite)));
-  // Highlight directly intersected polygons. No misleading area sums across overlapping designations.
-  groups.highlight.clearLayers();
-  for(const report of [esa,ravines,water])if(report)for(const f of report.impacted){L.geoJSON(f,{interactive:false,style:{color:"#c83f32",weight:3,fillColor:"#ea6554",fillOpacity:.45}}).addTo(groups.highlight)}
-}
-function clearScreen(){currentReportId++;state.selection=null;state.firstCorner=null;groups.selection.clearLayers();groups.highlight.clearLayers();groups.water.clearLayers();state.data.water=null;setStatus("water","Loads after a selection");$("screen-output").innerHTML='<h3>Ready to explore</h3><p class="small">Click a location inside Toronto to begin.</p>';}
-$("clear-site").onclick=clearScreen;
-$("duck-distance").onchange=()=>{if(state.selection)refreshAnalysis();};
-$("environment-radius").onchange=()=>{if(state.selection)refreshAnalysis();};
-$("selection-mode").onchange=()=>{clearScreen();$("map-instruction").textContent=$("selection-mode").value==="point"?"Click once inside Toronto to select a hypothetical housing location.":"Click two opposite corners inside Toronto to draw a hypothetical building footprint.";};
-map.on("click",e=>{
-  if(state.tab!=="screen")return;
-  if(!state.boundary){$("screen-output").innerHTML='<div class="callout">Toronto municipal boundary is unavailable, so city-only screening cannot proceed. Reload the page and check Data & limits.</div>';return;}
-  const p=turf.point([e.latlng.lng,e.latlng.lat]);
-  if(!inToronto(p)){$("screen-output").innerHTML='<div class="callout">That location is outside the City of Toronto. Please choose a location inside the municipal boundary.</div>';return;}
-  if($("selection-mode").value==="point"){
-    state.firstCorner=null;state.selection=p;refreshAnalysis();return;
-  }
-  if(!state.firstCorner){state.firstCorner=p;groups.selection.clearLayers();L.circleMarker(e.latlng,{radius:6,color:"#c83f32",fillColor:"#ed9e63",fillOpacity:1}).addTo(groups.selection);$("screen-output").innerHTML='<h3>First corner selected</h3><p class="small">Click the opposite corner of the proposed footprint inside Toronto.</p>';return;}
-  const a=state.firstCorner.geometry.coordinates,b=p.geometry.coordinates;
-  state.firstCorner=null;
-  if(Math.abs(a[0]-b[0])<.000015||Math.abs(a[1]-b[1])<.000015){$("screen-output").innerHTML='<div class="callout">Choose corners farther apart.</div>';return;}
-  const footprint=turf.bboxPolygon([Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])]);
-  // All rectangle corners must lie in Toronto; concave boundary intersections are checked next.
-  const vertices=footprint.geometry.coordinates[0].slice(0,-1);
-  if(!vertices.every(c=>inToronto(turf.point(c)))||!inToronto(turf.centroid(footprint))){$("screen-output").innerHTML='<div class="callout">The proposed footprint extends outside Toronto. Draw a smaller footprint inside the city.</div>';return;}
-  // Conservative boundary check: sample grid across rectangle to catch concave-border crossings.
-  const [w,s,ee,n]=turf.bbox(footprint);let inside=true;
-  for(let i=0;i<=5;i++)for(let j=0;j<=5;j++)if(!inToronto(turf.point([w+(ee-w)*i/5,s+(n-s)*j/5])))inside=false;
-  if(!inside){$("screen-output").innerHTML='<div class="callout">The footprint crosses Toronto’s boundary. Choose a smaller rectangle inside the city.</div>';return;}
-  state.selection=footprint;refreshAnalysis();
-});
-// ==============================================================
-// Startup: load available GitHub files independently so one failure
-// does not prevent other geographic layers from appearing.
-// ==============================================================
-(async()=>{await fetchBoundary();})();
-Promise.allSettled(Object.keys(fileNames).map(key=>loadGeoJSON(key)));
-setStatus("water","Loads after a selection");
-</script>
+      const tile = (label, result) => `<button type="button" class="comparison-home ${label === "B" ? "b" : ""}" data-focus-home="${label}" title="Zoom to Home ${label} on the map">
+        <span class="pill">Home ${label}</span>
+        <b>${formatComposite(result)}</b>
+        <small>Combined NestTO Sweet Spot Index</small>
+        ${metric("Established Duck Habitat index · maximum 40 pts", result.access ? `${result.access.score}/100` : "Unavailable")}
+        ${metric("Screened waterside opportunity · max 10", result.watersidePoints === null ? "Unavailable" : `${result.watersidePoints.toFixed(1)} pts`)}
+        ${metric("Shoreline suitability adjustment", result.shorelineFactor === null ? "Unavailable" : `${Math.round(result.shorelineFactor * 100)}%`)}
+        ${metric("Distance to mapped shoreline", result.waterside ? formatDistance(result.waterside.metres) : "No mapped water nearby")}
+        ${metric("GIS deductions (after overlap correction)", result.deduction === null ? "Unavailable" : `−${result.deduction} pts`)}
+        ${metric("Protective cap adjustment", result.capDeduction === null ? "Unavailable" : result.capDeduction ? `−${result.capDeduction} pts` : "0 pts")}
+        ${metric("Habitat Threat", result.habitatBand)}
+        <div class="mini-class ${result.level}">${escapeHTML(result.heading)}</div>
+        ${metric("Closest established duck habitat", result.access?.nearest ? formatDistance(result.access.nearest.metres) : "Unavailable")}
+        ${metric("Sites in preference", result.access?.within ?? "Unavailable")}
+        <small>Click to find Home ${label} on the map</small>
+      </button>`;
+      return `<section class="comparison-card">
+        <h3>Compare two places to live</h3>
+        <p class="home-comparison-hint">A is coral on the map; B is violet. Both locations were selected by you.</p>
+        <div class="comparison-grid">${tile("A", primary)}${tile("B", other)}</div>
+        <div class="report-explainer">${escapeHTML(comparisonNote)}</div>
+        <p class="small">Combined scores prioritize established duck habitats over mapped shoreline opportunity (40 versus 10 available points). Shoreline opportunity is reduced immediately adjacent to water, then the GIS screening subtracts ESAs, ravines, wetlands, waterbody sensitivity and sewer-outfall context. Direct mapped overlap retains its warning and score cap. Missing required data makes the composite unavailable.</p>
+      </section>`;
+    }
+
+    async function analyzeHome() {
+      if (!state.homePoint) return;
+      const id = ++state.homeRequest;
+      const radius = HOME_CONTEXT_RADIUS_METRES;
+      state.homeWater = null;
+      state.nearestWater = null;
+      state.homeWetlands = null;
+      state.nearestWetland = null;
+      state.homeWaterError = "Searching for mapped water...";
+      state.homeWetlandError = "Searching for wetlands...";
+      showHomeOverviewLoading();
+      $("home-report").innerHTML = `<h3>Calculating nature access...</h3><p class="small">Checking duck-viewing proximity, natural features, and TRCA wetlands.</p>`;
+      renderModeOverlays();
+      setStatus("water", "Querying waterbodies...");
+      setStatus("wetlands", "Querying TRCA wetland map...");
+
+      const wetlandTask = queryMappedWetlands(state.homePoint)
+        .then((features) => ({ features, error: null }))
+        .catch((error) => ({ features: null, error }));
+      try {
+        let found = [];
+        for (const searchRadius of [Math.max(radius, 700), 1800, 4500, 8500]) {
+          const features = await queryWaterbodies(state.homePoint, searchRadius);
+          if (id !== state.homeRequest) return;
+          found = features;
+          if (found.length) break;
+        }
+        state.homeWater = found;
+        state.nearestWater = nearestWaterbody(state.homePoint, found);
+        state.homeWaterError = found.length ? "Ready" : "No mapped water found in extended search";
+        setStatus("water", `${found.length} features near home search`);
+      } catch (error) {
+        if (id !== state.homeRequest) return;
+        state.homeWater = null;
+        state.nearestWater = null;
+        state.homeWaterError = "Waterbody service unavailable";
+        setStatus("water", "Unavailable — not assessed");
+        console.warn("Home waterbody search:", error);
+      }
+      const wetlandResult = await wetlandTask;
+      if (id !== state.homeRequest) return;
+      if (wetlandResult.error) {
+        state.homeWetlands = null;
+        state.nearestWetland = null;
+        state.homeWetlandError = "TRCA wetlands unavailable";
+        setStatus("wetlands", "Unavailable — not assessed");
+        console.warn("Wetland query:", wetlandResult.error);
+      } else {
+        state.homeWetlands = wetlandResult.features;
+        state.nearestWetland = nearestWaterbody(state.homePoint, wetlandResult.features);
+        state.homeWetlandError = "Ready";
+        setStatus("wetlands", `${wetlandResult.features.length} mapped features in home search`);
+      }
+      if (id === state.homeRequest) {
+        $("compare-home").disabled = false;
+        renderHomeReport();
+        renderModeOverlays();
+      }
+    }
+
+    function homeNearbySiteMarkup(items) {
+      if (!items) return '<p class="small">Established duck habitats could not be loaded.</p>';
+      if (!items.length) return '<p class="small">No established duck habitats available.</p>';
+      return items.map((item) => `
+        <button class="item-button" data-site-index="${item.index}" type="button">
+          <span>🦆 ${escapeHTML(featureName(item.feature))}</span>
+          <b>${formatDistance(item.metres)}</b>
+        </button>
+      `).join("");
+    }
+
+    function renderHomeReport() {
+      if (!state.homePoint) return;
+      const point = state.homePoint;
+      const radius = HOME_CONTEXT_RADIUS_METRES;
+      const preferred = Number($("home-preference").value);
+      const buffer = turf.buffer(point, radius / 1000, { units: "kilometers" });
+      const duckList = nearestSites(point, 5);
+      const closestDuck = duckList?.[0] || null;
+      const esa = inspectFeatures(state.data.esa, point, buffer);
+      const ravines = inspectFeatures(state.data.ravines, point, buffer);
+      const water = inspectFeatures(state.homeWater, point, buffer);
+      const outfalls = countOutfalls(state.data.outfalls, buffer);
+      const directNatural = [esa, ravines, water].filter(Boolean).some((r) => r.direct > 0);
+      const nearbyNatural = [esa, ravines, water].filter(Boolean).some((r) => r.nearby > 0);
+      const incomplete = !esa || !ravines || !water || [esa, ravines, water]
+        .filter(Boolean).some((r) => r.failed > 0);
+
+      let html = `<h3>Nature access at your chosen location</h3>`;
+      const [longitude, latitude] = point.geometry.coordinates;
+      html += metric("Selected coordinates", `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`);
+      const sweetSpot = evaluateSweetSpot(point, preferred,
+        state.homeWater, state.homeWetlands);
+      state.homeAssessment = sweetSpot;
+      renderHomeOverview(sweetSpot);
+      html += sweetSpotIndicator(sweetSpot);
+      html += `<div class="section-marker">01 · Two ways to be near ducks</div>`;
+      html += metric("💧 Nearest mapped waterbody · possible duck habitat",
+        state.nearestWater ? formatDistance(state.nearestWater.metres) : state.homeWaterError);
+      html += metric("🦆 Nearest established duck habitat",
+        closestDuck ? formatDistance(closestDuck.metres) : "Unavailable");
+      html += metric(`Within preferred ${formatDistance(preferred)} of an established duck habitat`,
+        closestDuck ? (closestDuck.metres <= preferred ? "Yes · straight-line" : "No · straight-line") : "Unknown");
+      html += `<div class="report-explainer">The Sweet Spot Index grants up to <b>40 access points</b> for established duck habitats and up to <b>10 possible waterside points</b>, reduced near the immediate shoreline to discourage disturbance. Separate habitat deductions still apply to nearby water and wetlands. Waterbodies may support ducks but can be inaccessible or unsuitable; habitat sensitivity remains assessed separately.</div>`;
+      html += `<div class="section-marker">Compare the five nearest established duck habitats</div>`;
+      html += `<p class="small">These are the five nearest duck-viewing destinations from your selected location. Compare another home to explore shorter access.</p>`;
+      html += homeNearbySiteMarkup(duckList);
+      if (sweetSpot?.access && sweetSpot.access.within === 0) {
+        html += `<div class="finding info"><strong>Outside your preferred duck-viewing range.</strong>
+          No established duck habitat is close enough from this point. Nearby mapped water can still add a smaller potential duck-access contribution. Use <b>Compare another home</b> to find stronger established-habitat accessibility.</div>`;
+      }
+      html += `<div class="section-marker">02 · Nearby natural features (${formatDistance(radius)})</div>`;
+      for (const [label, result] of [
+        ["Environmentally significant areas", esa], ["Ravine / natural features", ravines],
+        ["Waterbodies", water]
+      ]) {
+        html += metric(label, result ? `${result.direct} at point · ${result.nearby} nearby` : "Unavailable");
+      }
+      html += metric("Sewer outfalls in area", outfalls === null ? "Unavailable" : `${outfalls} mapped`);
+      html += `<div class="section-marker">03 · How to interpret this place</div>`;
+      if (directNatural) {
+        html += `<div class="finding"><strong>The selected point overlaps mapped natural features.</strong>
+          Review the mapped overlap alongside nearby duck-viewing options.</div>`;
+      } else if (nearbyNatural) {
+        html += `<div class="finding info"><strong>Mapped natural features occur within ${formatDistance(radius)}.</strong>
+          The report distinguishes nearby features from direct overlap at your selected location.</div>`;
+      } else {
+        html += `<div class="finding good"><strong>No mapped natural feature intersects this search area in the available layers.</strong></div>`;
+      }
+      if (incomplete) {
+        html += `<p class="small warning"><b>Incomplete environmental data:</b> One or more required datasets could not be assessed.</p>`;
+      }
+      $("home-report").innerHTML = html;
+      document.querySelectorAll("[data-site-index]").forEach((button) => {
+        button.addEventListener("click", () => showDuckSite(Number(button.dataset.siteIndex)));
+      });
+
+      const connectors = [];
+      if (closestDuck && closestDuck.metres > 1) {
+        const line = turf.lineString([
+          point.geometry.coordinates,
+          closestDuck.feature.geometry.coordinates
+        ]);
+        connectors.push({ kind: "duck", line, metres: closestDuck.metres });
+      }
+      if (state.nearestWater && state.nearestWater.metres > 1) {
+        const line = turf.lineString([
+          point.geometry.coordinates,
+          state.nearestWater.coordinates
+        ]);
+        connectors.push({ kind: "water", line, metres: state.nearestWater.metres });
+      }
+      state.homeConnections = connectors;
+      renderModeOverlays();
+    }
+
+    function unionClippedFeatures(clippedFeatures) {
+      if (!clippedFeatures.length) return { area: 0, merged: null, valid: true };
+      if (clippedFeatures.length > 90) return { area: null, merged: null, valid: false };
+      try {
+        let merged = clippedFeatures[0];
+        for (let i = 1; i < clippedFeatures.length; i++) {
+          merged = turf.union(merged, clippedFeatures[i]);
+          if (!merged) throw new Error("Union returned no geometry");
+        }
+        return { area: turf.area(merged), merged, valid: true };
+      } catch (error) {
+        console.warn("Unable to merge overlapping natural areas:", error);
+        return { area: null, merged: null, valid: false };
+      }
+    }
+
+    // Score a fixed 120 m area and reduce the direct-overlap cap by affected footprint share.
+    function environmentalScreening(result) {
+      const polygon = result.footprint;
+      const radius = PROTECT_CONTEXT_RADIUS_METRES;
+      const bands = [30, radius];
+      const buffers = Object.fromEntries(bands.map((metres) =>
+        [metres, turf.buffer(polygon, metres / 1000, { units: "kilometers" })]));
+      const sources = {
+        esa: state.data.esa,
+        ravines: state.data.ravines,
+        water: state.footprintWater[result.label],
+        wetlands: state.footprintWetlands[result.label]
+      };
+      const zones = Object.fromEntries(Object.entries(sources).map(([key, features]) =>
+        [key, Object.fromEntries(bands.map((metres) =>
+          [metres, inspectFeatures(features, polygon, buffers[metres])]))]));
+      const outfallCounts = Object.fromEntries([100, radius]
+        .map((metres) => [metres, countOutfalls(state.data.outfalls,
+          buffers[metres] || turf.buffer(polygon, metres / 1000, { units: "kilometers" }))]));
+      const wet = result.wetlandProximity;
+      const wetlandKnown = Number.isFinite(wet?.metres) ||
+        (Array.isArray(state.footprintWetlands[result.label]) &&
+          state.footprintWetlands[result.label].length === 0);
+      const validZones = Object.values(zones).every((reports) =>
+        Object.values(reports).every((report) => report && report.failed === 0));
+      const validOverlap = result.clippingFailures === 0 && result.combined.valid &&
+        Object.values(result.clipsByLayer).every((clip) => clip.valid);
+      if (!validOverlap || !validZones || !wetlandKnown ||
+          Object.values(outfallCounts).some((count) => count === null)) {
+        return { score: null, deductions: null, cap: null };
+      }
+      const wetlandMetres = Number.isFinite(wet.metres) ? wet.metres : Infinity;
+      const distanceBands = [[30, .80], [120, .60]];
+      const categoryPenalty = (key, maximum) => {
+        if (zones[key][radius].direct > 0) return maximum;
+        for (const [limit, fraction] of distanceBands) {
+          if (zones[key][limit].nearby > 0) {
+            return Math.max(1, Math.round(maximum * fraction));
+          }
+        }
+        return 0;
+      };
+      const wetlandBands = [[30, 18], [120, 14]];
+      const wetlandPenalty = zones.wetlands[radius].direct > 0 ? 24 :
+        (wetlandBands.find(([limit]) =>
+          wetlandMetres <= limit && wetlandMetres <= radius)?.[1] || 0);
+      const outfallBands = [[100, 6], [120, 3]];
+      const outfallPenalty = outfallBands.find(([limit]) =>
+        limit <= radius && outfallCounts[limit] > 0)?.[1] || 0;
+      const deductions = {
+        esa: categoryPenalty("esa", 18),
+        ravines: categoryPenalty("ravines", 14),
+        wetlands: wetlandPenalty,
+        water: categoryPenalty("water", 18),
+        outfalls: outfallPenalty
+      };
+      const total = Object.values(deductions).reduce((sum, points) => sum + points, 0);
+      const direct = ["esa", "ravines", "wetlands", "water"]
+        .some((key) => zones[key][radius].direct > 0);
+      if (direct && !Number.isFinite(result.percent)) {
+        return { score: null, deductions: null, cap: null };
+      }
+      const overlapCap = direct
+        ? Math.max(0, Math.floor(35 * (1 - result.percent / 100))) : 100;
+      const cap = direct ? overlapCap : wetlandMetres <= 30 ? 55 : 100;
+      const uncapped = Math.max(0, 100 - total);
+      const score = Math.min(uncapped, cap);
+      const names = { esa: "ESAs", ravines: "ravines", wetlands: "wetlands",
+        water: "waterbodies" };
+      const nearbyLayers = Object.keys(names)
+        .filter((key) => zones[key][radius].nearby > 0)
+        .map((key) => names[key]);
+      if (outfallCounts[radius] > 0) nearbyLayers.push("sewer outfalls");
+      return { score, uncapped, cap, deductions, total, direct, radius, nearbyLayers };
+    }
+
+    function assessFootprint(label) {
+      const polygon = state.footprints[label];
+      if (!polygon) return null;
+      const radius = PROTECT_CONTEXT_RADIUS_METRES;
+      const buffer = turf.buffer(polygon, radius / 1000, { units: "kilometers" });
+      const assessments = {
+        esa: inspectFeatures(state.data.esa, polygon, buffer),
+        ravines: inspectFeatures(state.data.ravines, polygon, buffer),
+        water: inspectFeatures(state.footprintWater[label], polygon, buffer),
+        wetlands: inspectFeatures(state.footprintWetlands[label], polygon, buffer)
+      };
+      const outfalls = countOutfalls(state.data.outfalls, buffer);
+      const allClips = [];
+      let clippingFailures = 0;
+      const clipsByLayer = {};
+      for (const key of ["esa", "ravines", "water", "wetlands"]) {
+        const report = assessments[key];
+        const clips = [];
+        for (const feature of report?.hits || []) {
+          try {
+            const clipped = turf.intersect(polygon, feature);
+            if (clipped && /Polygon/.test(clipped.geometry.type)) {
+              clips.push(clipped);
+              allClips.push(clipped);
+            }
+          } catch {
+            clippingFailures++;
+          }
+        }
+        clipsByLayer[key] = unionClippedFeatures(clips);
+      }
+      const combined = unionClippedFeatures(allClips);
+      const area = turf.area(polygon);
+      const missing = !assessments.esa || !assessments.ravines || !assessments.water || !assessments.wetlands;
+      const geometryErrors = clippingFailures + ["esa", "ravines", "water", "wetlands"]
+        .reduce((sum, key) => sum + (assessments[key]?.failed || 0), 0);
+      const complete = !missing && geometryErrors === 0 && combined.valid &&
+        Object.values(clipsByLayer).every((value) => value.valid);
+      const wetlandProximity = footprintWetlandDistance(polygon,
+        state.footprintWetlands[label], Math.max(350, radius + 100));
+      const result = {
+        label, footprint: polygon, buffer, area, assessments, outfalls, wetlandProximity,
+        combined, clipsByLayer, complete, clippingFailures, geometryErrors,
+        percent: complete ? Math.min(100, combined.area / area * 100) : null
+      };
+      result.screening = environmentalScreening(result);
+      return result;
+    }
+
+    async function analyzeFootprint(label) {
+      const footprint = state.footprints[label];
+      if (!footprint) return;
+      const id = ++state.footprintRequests[label];
+      state.footprintWater[label] = null;
+      state.footprintWetlands[label] = null;
+      state.footprintWetlandError[label] = "Loading...";
+      state.results[label] = null;
+      setStatus("water", `Querying Proposal ${label} waterbodies...`);
+      setStatus("wetlands", `Querying Proposal ${label} wetlands...`);
+      renderProtectReport();
+      const queries = await Promise.allSettled([
+        queryWaterbodies(footprint, PROTECT_CONTEXT_RADIUS_METRES),
+        queryMappedWetlands(footprint, Math.max(350, PROTECT_CONTEXT_RADIUS_METRES + 100))
+      ]);
+      if (id !== state.footprintRequests[label]) return;
+      const [waterResponse, wetlandResponse] = queries;
+      if (waterResponse.status === "fulfilled") {
+        state.footprintWater[label] = waterResponse.value;
+        setStatus("water", `${waterResponse.value.length} waterbody features near Proposal ${label}`);
+      } else {
+        setStatus("water", `Unavailable for Proposal ${label}`);
+        console.warn(`Proposal ${label} waterbody query:`, waterResponse.reason);
+      }
+      if (wetlandResponse.status === "fulfilled") {
+        state.footprintWetlands[label] = wetlandResponse.value;
+        state.footprintWetlandError[label] = "Ready";
+        setStatus("wetlands", `${wetlandResponse.value.length} mapped wetlands near Proposal ${label}`);
+      } else {
+        state.footprintWetlandError[label] = "TRCA service unavailable";
+        setStatus("wetlands", `Unavailable for Proposal ${label}`);
+        console.warn(`Proposal ${label} wetland query:`, wetlandResponse.reason);
+      }
+      state.results[label] = assessFootprint(label);
+      renderProtectReport();
+      renderModeOverlays();
+    }
+
+    function detailLine(label, report, clipped) {
+      if (!report) return metric(label, "Unavailable");
+      const area = clipped?.valid ? formatArea(clipped.area) : "Area unavailable";
+      return metric(label, `${report.direct} direct · ${report.nearby} nearby · ${area} overlap`);
+    }
+
+    function screeningSummary(result) {
+      const screening = result.screening;
+      if (screening?.score === null || !screening) {
+        return `<div class="screening-summary unknown">
+          <span class="eyebrow">Proposal ${result.label} · Environmental Screening Score</span>
+          <strong>Unavailable</strong>
+          <p>Required mapped data or geometry could not be assessed. Check the impact details below.</p>
+        </div>`;
+      }
+      const tier = screening.direct || screening.score < 40 ? "high" :
+        screening.score < 85 ? "review" : "";
+      const heading = screening.direct ? "Direct mapped overlap" :
+        screening.score < 40 ? "High mapped concern" :
+        screening.score < 65 ? "Habitat review needed" :
+        screening.score < 85 ? "Some nearby habitat" : "Lower mapped concern";
+      const d = screening.deductions;
+      return `<div class="screening-summary ${tier}">
+        <span class="eyebrow">Proposal ${result.label} · Environmental Screening Score</span>
+        <strong>${screening.score}/100 · ${heading}</strong>
+        <p>${screening.nearbyLayers.length
+          ? `Mapped within ${formatDistance(screening.radius)}: ${escapeHTML(screening.nearbyLayers.join(", "))}.`
+          : `No additional mapped features within ${formatDistance(screening.radius)}.`}
+          Higher means fewer mapped conflicts.</p>
+        <details><summary>See score breakdown</summary>
+          ${metric("Starting score", "100")}
+          ${metric("ESA deduction", `−${d.esa}`)}
+          ${metric("Ravine / natural feature deduction", `−${d.ravines}`)}
+          ${metric("Mapped wetland deduction", `−${d.wetlands}`)}
+          ${metric("Mapped waterbody deduction", `−${d.water}`)}
+          ${metric("Sewer outfall context deduction", `−${d.outfalls}`)}
+          ${metric("Before protective cap", `${screening.uncapped}/100`)}
+          ${metric("Protective cap", screening.cap < 100 ? `${screening.cap}/100${screening.direct ? ` · ${result.percent.toFixed(1)}% overlap` : ""}` : "None")}
+        </details>
+      </div>`;
+    }
+
+    function proposalDetail(result) {
+      const col = result.label === "A" ? "#d97653" : "#7864c3";
+      const area = result.complete ? formatArea(result.combined.area) : "Cannot calculate fully";
+      let markup = `<div class="section-marker" style="color:${col}">Proposal ${result.label} · Impact details</div>`;
+      markup += screeningSummary(result);
+      markup += metric("Footprint area", formatArea(result.area));
+      markup += metric("Unique mapped natural-area overlap", area);
+      markup += metric("Share of footprint overlapping", result.complete ? `${result.percent.toFixed(1)}%` : "Incomplete GIS data");
+      if (result.complete) {
+        markup += `<div class="bar" aria-label="${result.percent.toFixed(1)} percent overlap">
+          <div class="bar-fill" style="width:${result.percent.toFixed(2)}%"></div></div>`;
+      }
+      markup += detailLine("Environmentally significant areas", result.assessments.esa, result.clipsByLayer.esa);
+      markup += detailLine("Ravines / natural features", result.assessments.ravines, result.clipsByLayer.ravines);
+      markup += detailLine("Waterbodies", result.assessments.water, result.clipsByLayer.water);
+      markup += detailLine("Mapped wetlands (TRCA)", result.assessments.wetlands, result.clipsByLayer.wetlands);
+      const wet = result.wetlandProximity;
+      const distanceText = wet?.metres !== null && Number.isFinite(wet?.metres)
+        ? formatDistance(wet.metres) : (wet?.status || "Unavailable");
+      markup += metric("Footprint edge → mapped wetland edge", distanceText);
+      if (wet?.metres !== null && Number.isFinite(wet?.metres)) {
+        markup += metric("Within 30 m wetland regulated-area context", wet.metres <= 30 ? "Yes · verify permit requirements" : "No mapped wetland within 30 m");
+        markup += metric("Within 120 m ecological review screen", wet.metres <= 120 ? "Yes · potential nesting-habitat review" : "No mapped wetland within 120 m");
+        if (wet.metres <= 120) {
+          markup += `<div class="finding info"><strong>Wetland-edge review zone.</strong>
+            This proposal lies ${formatDistance(wet.metres)} from a mapped wetland. The 30 m zone illustrates
+            conservation-authority regulated-area context; the 120 m zone is an ecological screening consideration
+            informed by waterfowl nesting habitat guidance.</div>`;
+        }
+      } else {
+        markup += `<p class="small warning">Wetland proximity: ${escapeHTML(distanceText)}.</p>`;
+      }
+
+      markup += metric("Sewer outfalls within 120 m of footprint",
+        result.outfalls === null ? "Unavailable" : `${result.outfalls} mapped`);
+      const hits = Object.values(result.assessments).filter(Boolean).some((r) => r.direct > 0);
+      const near = Object.values(result.assessments).filter(Boolean).some((r) => r.nearby > 0);
+      if (hits) {
+        markup += `<div class="finding"><strong>Mapped natural feature intersects Proposal ${result.label}.</strong>
+          Red shading on the map shows the actual clipped intersection.</div>`;
+      } else if (near) {
+        markup += `<div class="finding info"><strong>Natural features are nearby but do not intersect this footprint in loaded layers.</strong>
+          The dotted outline shows their surrounding context.</div>`;
+      } else {
+        markup += `<div class="finding good"><strong>No direct overlap in loaded geographic layers.</strong></div>`;
+      }
+      if (!result.complete || result.wetlandProximity?.status === "Some wetland geometries failed") {
+        markup += `<p class="small warning"><b>Incomplete assessment:</b> A GIS dataset or geometry operation failed.</p>`;
+      }
+      return markup;
+    }
+
+    function comparisonReport(a, b) {
+      let html = `<div class="section-marker">Compare two alternatives</div>
+        <div class="compare-grid">
+          <div class="compare-tile a"><span class="pill">Proposal A</span>
+            <b>${a.screening?.score ?? "N/A"}${a.screening?.score === null ? "" : "/100"}</b>
+            <small>Environmental Screening Score · ${a.complete ? `${a.percent.toFixed(1)}% overlap` : "overlap unavailable"}</small></div>
+          <div class="compare-tile b"><span class="pill">Proposal B</span>
+            <b>${b.screening?.score ?? "N/A"}${b.screening?.score === null ? "" : "/100"}</b>
+            <small>Environmental Screening Score · ${b.complete ? `${b.percent.toFixed(1)}% overlap` : "overlap unavailable"}</small></div>
+        </div>`;
+      html += metric("Wetland edge distance · Proposal A", a.wetlandProximity?.metres === null ? a.wetlandProximity?.status || "Unavailable" : formatDistance(a.wetlandProximity.metres));
+      html += metric("Wetland edge distance · Proposal B", b.wetlandProximity?.metres === null ? b.wetlandProximity?.status || "Unavailable" : formatDistance(b.wetlandProximity.metres));
+      html += `<p class="small">Both scores check the same 120 m area around each footprint.
+        Nearby features receive smaller deductions than direct overlap.
+        Direct overlap and wetland distance remain visible separately.</p>`;
+      if (a.screening?.score !== null && Number.isFinite(a.screening?.score) &&
+          b.screening?.score !== null && Number.isFinite(b.screening?.score)) {
+        if (a.screening.score === b.screening.score) {
+          const lessOverlap = a.complete && b.complete && a.percent !== b.percent
+            ? a.percent < b.percent ? "A" : "B" : null;
+          html += `<div class="finding info"><strong>Both proposals score ${a.screening.score}/100.</strong>
+            ${lessOverlap ? `Proposal ${lessOverlap} has less mapped footprint overlap (${Math.min(a.percent, b.percent).toFixed(1)}% versus ${Math.max(a.percent, b.percent).toFixed(1)}%).` : "Review their mapped overlap and wetland distances; equal scores can describe different settings."}</div>`;
+        } else {
+          const better = a.screening.score > b.screening.score ? "A" : "B";
+          html += `<div class="finding info"><strong>Proposal ${better} has fewer mapped conflicts in this screening model.</strong>
+            A: ${a.screening.score}/100 · B: ${b.screening.score}/100.</div>`;
+        }
+      } else {
+        html += `<p class="small warning">A score comparison requires complete GIS results for both proposals.</p>`;
+      }
+      return html;
+    }
+
+    function renderProtectReport() {
+      const a = state.results.A;
+      const b = state.results.B;
+      if (!state.footprints.A) {
+        $("protect-report").innerHTML = `<h3>Habitat impact assessment</h3><p class="small">Draw Proposal A with two clicks on the map to begin.</p>`;
+        return;
+      }
+      let html = `<h3>Development footprint screening</h3>`;
+      if (!a) {
+        html += `<p class="small">Checking mapped environmental features for Proposal A...</p>`;
+      } else {
+        if (state.footprints.B && !b) html += `<p class="small">Proposal B is still being analysed...</p>`;
+        if (b) html += comparisonReport(a, b);
+        html += proposalDetail(a);
+        if (b) html += proposalDetail(b);
+      }
+      html += `<p class="small">Detailed research and distance conventions: <b>Map &amp; Data → NestTO Sweet Spot Model</b>.</p>`;
+      $("protect-report").innerHTML = html;
+    }
+
+    function resetProtect() {
+      state.footprintRequests.A++;
+      state.footprintRequests.B++;
+      state.firstCorner = null;
+      state.drawing = "A";
+      state.footprints = { A: null, B: null };
+      state.footprintWater = { A: null, B: null };
+      state.footprintWetlands = { A: null, B: null };
+      state.footprintWetlandError = { A: "Not assessed", B: "Not assessed" };
+      state.results = { A: null, B: null };
+      $("draw-b").disabled = true;
+      $("clear-b").disabled = true;
+      $("protect-instructions").innerHTML = 'Click <b>two opposite corners</b> to draw <b>Proposal A</b> inside Toronto.';
+      renderProtectReport();
+      renderModeOverlays();
+    }
+    $("clear-protect").addEventListener("click", resetProtect);
+    $("redraw-a").addEventListener("click", resetProtect);
+    $("draw-b").addEventListener("click", () => {
+      if (!state.footprints.A) return;
+      state.firstCorner = null;
+      state.drawing = "B";
+      state.footprintRequests.B++;
+      state.footprints.B = null;
+      state.footprintWater.B = null;
+      state.footprintWetlands.B = null;
+      state.footprintWetlandError.B = "Not assessed";
+      state.results.B = null;
+      $("clear-b").disabled = true;
+      $("protect-instructions").innerHTML = 'Draw <b>Proposal B</b>: click two opposite corners to compare an alternative footprint.';
+      renderProtectReport();
+      renderModeOverlays();
+    });
+    $("clear-b").addEventListener("click", () => {
+      state.footprintRequests.B++;
+      state.footprints.B = null;
+      state.footprintWater.B = null;
+      state.footprintWetlands.B = null;
+      state.footprintWetlandError.B = "Not assessed";
+      state.results.B = null;
+      state.drawing = "A";
+      state.firstCorner = null;
+      $("clear-b").disabled = true;
+      $("protect-instructions").innerHTML = 'Proposal B cleared. Select <b>Compare with B</b> to draw a new alternative.';
+      renderProtectReport();
+      renderModeOverlays();
+    });
+    // Redraw selection overlays after each mode, selection, or analysis change.
+    function renderModeOverlays() {
+      layers.selection.clearLayers();
+      layers.overlap.clearLayers();
+      layers.connections.clearLayers();
+      $("legend-footprint-area").hidden = state.mode !== "protect" ||
+        !state.footprints.A && !state.footprints.B;
+      renderWaterbodies();
+      renderWetlands();
+      renderHabitatZones();
+      if (state.mode === "home" && state.homePoint) {
+        const point = state.homePoint;
+        const aCoord = point.geometry.coordinates;
+        L.marker([aCoord[1], aCoord[0]], {
+          icon: labelledHomeIcon("A"), zIndexOffset: 1200
+        }).bindTooltip("Home A · selected location").on("click", () => focusComparedHome("A"))
+          .addTo(layers.selection);
+        if (state.comparePoint) {
+          const other = state.comparePoint;
+          const bCoord = other.geometry.coordinates;
+          L.marker([bCoord[1], bCoord[0]], {
+            icon: labelledHomeIcon("B"), zIndexOffset: 1210
+          }).bindTooltip("Home B · comparison location").on("click", () => focusComparedHome("B"))
+            .addTo(layers.selection);
+          const bestB = nearestSites(other, 1)?.[0];
+          if (bestB && bestB.metres > 1) {
+            L.geoJSON(turf.lineString([
+              other.geometry.coordinates, bestB.feature.geometry.coordinates
+            ]), {
+              interactive: false,
+              style: { color: "#7864c3", weight: 2.5, dashArray: "5 8", opacity: .85 }
+            }).bindTooltip(
+              `Home B to closest established duck habitat: ${formatDistance(bestB.metres)} straight-line`,
+              { sticky: true }
+            ).addTo(layers.connections);
+          }
+        }
+        for (const connection of state.homeConnections) {
+          const isWater = connection.kind === "water";
+          L.geoJSON(connection.line, {
+            interactive: false,
+            style: {
+              color: isWater ? "#298cad" : "#c29433",
+              weight: 3.2, dashArray: isWater ? "7 7" : undefined, opacity: .9
+            }
+          }).bindTooltip(
+            `${isWater ? "Waterbody" : "Established Duck Habitat"}: ${formatDistance(connection.metres)} straight-line distance`,
+            { sticky: true }
+          ).addTo(layers.connections);
+        }
+      }
+      if (state.mode === "protect") {
+        for (const label of ["A", "B"]) {
+          const polygon = state.footprints[label];
+          if (!polygon) continue;
+          const color = label === "A" ? "#d97653" : "#7864c3";
+          const radius = PROTECT_CONTEXT_RADIUS_METRES;
+          const buffer = turf.buffer(polygon, radius / 1000, {
+            units: "kilometers"
+          });
+          L.geoJSON(buffer, {
+            interactive: false,
+            style: { color, weight: 1.4, dashArray: "6 8", fillColor: color, fillOpacity: .055 }
+          }).addTo(layers.selection);
+          const [west, , east, north] = turf.bbox(buffer);
+          L.tooltip({ permanent: true, direction: "center",
+            className: `map-distance-label area-${label.toLowerCase()}` })
+            .setLatLng([north, (west + east) / 2])
+            .setContent(`${formatDistance(radius)} from footprint${state.footprints.B ? ` · ${label}` : ""}`)
+            .addTo(layers.selection);
+          L.geoJSON(polygon, {
+            interactive: false,
+            style: { color, weight: 3.1, fillColor: color, fillOpacity: .28 }
+          }).bindTooltip(`Proposal ${label}`, { sticky: true }).addTo(layers.selection);
+          const clipped = state.results[label]?.combined?.merged;
+          if (clipped) {
+            L.geoJSON(clipped, {
+              interactive: false,
+              style: { color: "#bc322b", weight: 2, fillColor: "#cd4d43", fillOpacity: .70 }
+            }).addTo(layers.overlap);
+          } else {
+            for (const key of ["esa", "ravines", "water", "wetlands"]) {
+              for (const feature of state.results[label]?.assessments[key]?.hits || []) {
+                try {
+                  const clip = turf.intersect(polygon, feature);
+                  if (clip && /Polygon/.test(clip.geometry.type)) {
+                    L.geoJSON(clip, {
+                      interactive: false,
+                      style: { color: "#bc322b", weight: 2, fillColor: "#cd4d43", fillOpacity: .55 }
+                    }).addTo(layers.overlap);
+                  }
+                } catch {  }
+              }
+            }
+          }
+        }
+        if (state.firstCorner) {
+          const [lng, lat] = state.firstCorner.geometry.coordinates;
+          L.circleMarker([lat, lng], {
+            radius: 7, color: "#9f4637", weight: 2,
+            fillColor: state.drawing === "A" ? "#d97653" : "#7864c3", fillOpacity: 1
+          }).addTo(layers.selection);
+        }
+      }
+    }
+
+    function refreshAnalysesAfterDataChange() {
+      if (state.homePoint && state.homeWater !== null) renderHomeReport();
+      for (const label of ["A", "B"]) {
+        if (state.footprints[label] && state.footprintWater[label] !== null) {
+          state.results[label] = assessFootprint(label);
+        }
+      }
+      if (state.footprints.A) renderProtectReport();
+      if (state.mode === "protect") renderModeOverlays();
+    }
+
+    map.on("click", (event) => {
+      if (state.mode === "data") return;
+      if (!state.boundary) {
+        $(state.mode === "home" ? "home-report" : "protect-report").innerHTML =
+          problem("Toronto's municipal boundary has not loaded. Reload and check Map & Data.");
+        return;
+      }
+      const point = turf.point([event.latlng.lng, event.latlng.lat]);
+      if (!insideToronto(point)) {
+        $(state.mode === "home" ? "home-report" : "protect-report").innerHTML =
+          problem("Choose a location entirely inside the City of Toronto.");
+        return;
+      }
+      if (state.mode === "home") {
+        if (state.compareHomeNextClick && state.homePoint) {
+          analyzeSecondHome(point);
+          return;
+        }
+        resetHomeComparison();
+        state.homePoint = point;
+        $("compare-home").disabled = false;
+        state.homeConnections = [];
+        analyzeHome();
+        return;
+      }
+      const label = state.drawing;
+      if (!state.firstCorner) {
+        state.firstCorner = point;
+        $("protect-instructions").innerHTML = `First corner for <b>Proposal ${label}</b> selected.
+          Click the opposite corner to finish the footprint.`;
+        renderModeOverlays();
+        return;
+      }
+      const a = state.firstCorner.geometry.coordinates;
+      const b = point.geometry.coordinates;
+      state.firstCorner = null;
+      if (Math.abs(a[0] - b[0]) < .000015 || Math.abs(a[1] - b[1]) < .000015) {
+        $("protect-report").innerHTML = problem("Choose two corners farther apart.");
+        renderModeOverlays();
+        return;
+      }
+      const polygon = turf.bboxPolygon([
+        Math.min(a[0], b[0]), Math.min(a[1], b[1]),
+        Math.max(a[0], b[0]), Math.max(a[1], b[1])
+      ]);
+      if (!polygonInsideToronto(polygon)) {
+        $("protect-report").innerHTML = problem(
+          "The entire rectangular footprint must be within Toronto's municipal boundary."
+        );
+        renderModeOverlays();
+        return;
+      }
+      state.footprints[label] = polygon;
+      state.footprintWater[label] = null;
+      state.results[label] = null;
+      if (label === "A") {
+        $("draw-b").disabled = false;
+        $("protect-instructions").innerHTML = 'Proposal A selected. Choose <b>Compare with B</b> to assess a second footprint.';
+      } else {
+        $("clear-b").disabled = false;
+        state.drawing = "A";
+        $("protect-instructions").innerHTML = 'Proposal B selected. Compare both footprints in the report below.';
+      }
+      renderModeOverlays();
+      analyzeFootprint(label);
+    });
+
+    if (window.matchMedia("(max-width: 660px)").matches) {
+      document.querySelector(".legend").open = false;
+    }
+    loadMunicipalBoundary();
+    Promise.allSettled(Object.keys(filenames).map((key) => loadRepositoryLayer(key)));
+    scheduleMapViewLoad(true);
+
+  </script>
 </body>
 </html>
